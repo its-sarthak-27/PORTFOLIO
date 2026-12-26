@@ -1,0 +1,141 @@
+/* Final layout and color refinements: no new animation or continuous rendering. */
+:root{
+ --section-seam:#050b14;
+ --seam-line:rgba(153,242,76,.26);
+ --section-a:rgba(44,103,175,.15);
+ --section-b:rgba(97,156,40,.10);
+}
+html[data-theme="light"]{
+ --section-seam:#eef1fa;
+ --seam-line:rgba(77,155,89,.28);
+ --page-bg:#eef1fa;
+ --page-bg-secondary:#e8ecf7;
+ --universe-bg:#eef1fa;
+ --universe-surface:#f0f4fc;
+ --universe-line:#9bacce80;
+ --text-primary:#17273c;
+ --text-secondary:#34465e;
+ --text-tertiary:#475d76;
+ --text-muted:#52687e;
+ --readable-accent:#347908;
+}
+[data-home-root] [data-home-section]{
+ position:relative;isolation:isolate;background:var(--section-seam);
+}
+[data-home-root] [data-home-section]>section{
+ background:radial-gradient(ellipse at 12% 42%,var(--section-a),transparent 64%),radial-gradient(ellipse at 91% 60%,var(--section-b),transparent 60%),var(--section-seam)!important;
+ border-top:0!important;border-bottom:0!important;
+}
+[data-home-section]::before,[data-home-section]::after{
+ content:"";position:absolute;left:0;right:0;height:34px;pointer-events:none;z-index:5;
+}
+[data-home-section]::before{
+ top:0;background:linear-gradient(90deg,transparent,var(--seam-line) 50%,transparent) top center/84% 1px no-repeat,linear-gradient(to bottom,var(--section-seam),transparent);
+}
+[data-home-section]::after{bottom:0;background:linear-gradient(to top,var(--section-seam),transparent)}
+[data-home-section="home"]::before{display:none}
+[data-home-section="home"]{--section-a:rgba(107,88,226,.14);--section-b:rgba(132,221,49,.09)}
+[data-home-section="about"]{--section-a:rgba(105,91,207,.13);--section-b:rgba(87,151,76,.06)}
+[data-home-section="journey"]{--section-a:rgba(49,111,159,.13);--section-b:rgba(89,161,57,.12)}
+[data-home-section="photography"]{--section-a:rgba(89,65,166,.15);--section-b:rgba(41,122,163,.12)}
+html[data-theme="light"] [data-home-section="home"]{--section-a:#b9d8ffb5;--section-b:#c9baf9a6}
+html[data-theme="light"] [data-home-section="about"]{--section-a:#e2c5f8ab;--section-b:#b3e6e1a6}
+html[data-theme="light"] [data-home-section="skills"]{--section-a:#b7daffb5;--section-b:#bedff4ce}
+html[data-theme="light"] [data-home-section="projects"]{--section-a:#d1c1f9b3;--section-b:#c1e8d5c4}
+html[data-theme="light"] [data-home-section="journey"]{--section-a:#f7d3b5b3;--section-b:#c1d9f8cb}
+html[data-theme="light"] [data-home-section="coding"]{--section-a:#b9e6e5b3;--section-b:#ccd2fac4}
+html[data-theme="light"] [data-home-section="photography"]{--section-a:#f1c9e2b5;--section-b:#bfd7ffb5}
+html[data-theme="light"] [data-home-section="contact"]{--section-a:#cae6f8bc;--section-b:#e2d0f9b5}
+/* Colored page surfaces and alternating pastel cards, while retaining the green brand controls. */
+html[data-theme="light"] :is(.projects-page,.journey-page,.photo-archive){
+ background:radial-gradient(ellipse at 11% 18%,#d2c5f8a6,transparent 55%),radial-gradient(ellipse at 92% 62%,#b2dbf7a6,transparent 60%),#edf0f8!important;
+}
+html[data-theme="light"] :is(.projects-page-hero,.journey-page-hero,.projects-page-content,.journey-page-content){background:transparent!important}
+html[data-theme="light"] :is(.about-card,.project-card,.journey-card,.coding-panel,.photography-card-frame,.contact-clean-form,.projects-page-card,.journey-page-card-inner,.photo-card,.certification-card){--pastel:#e0ebff;--pastel-border:#a9bfe7;background:linear-gradient(145deg,var(--pastel),#f5f6fb 115%)!important;border-color:var(--pastel-border)!important}
+html[data-theme="light"] :is(.about-card,.project-card,.journey-card,.coding-panel,.photography-card-frame,.projects-page-card,.photo-card,.certification-card):nth-child(3n+2){--pastel:#eddef9;--pastel-border:#cbb4e5}
+html[data-theme="light"] :is(.about-card,.project-card,.journey-card,.coding-panel,.photography-card-frame,.projects-page-card,.photo-card,.certification-card):nth-child(3n){--pastel:#d9f0eb;--pastel-border:#a8d7cc}
+html[data-theme="light"] .journey-item:nth-child(3n+2) .journey-card,html[data-theme="light"] .journey-page-card:nth-child(3n+2) .journey-page-card-inner{--pastel:#f8e4d4;--pastel-border:#e2bd9f}
+html[data-theme="light"] .journey-item:nth-child(3n) .journey-card,html[data-theme="light"] .journey-page-card:nth-child(3n) .journey-page-card-inner{--pastel:#e5dbfa;--pastel-border:#c7b1e8}
+html[data-theme="light"] #skills .universe-frontend .universe-node{background:#d9e9fc;border-color:#a2bfea;color:#245485}
+html[data-theme="light"] #skills .universe-backend .universe-node{background:#d8f1e9;border-color:#9bcdbb;color:#216b58}
+html[data-theme="light"] #skills .universe-database .universe-node{background:#f6e4d2;border-color:#dcb99b;color:#895323}
+html[data-theme="light"] #skills .universe-tools .universe-node{background:#e9ddf9;border-color:#c6b2e7;color:#68409d}
+html[data-theme="light"] #skills .universe-node{background-color:#e4e8fa}
+html[data-theme="light"] :is(.project-tech-tag,.journey-tags span,.certification-skills span,.journey-card-tags span){background:#e7e3f9!important;border-color:#c5bde5!important;color:#493873!important}
+html[data-theme="light"] :is(.project-category,.projects-page-type,.journey-page-type,.certification-issuer){color:#365e92!important}
+html[data-theme="light"] :is(.certification-card,.journey-page-card-inner,.project-card,.projects-page-card,.photo-card,.about-card) :is(h2,h3,h4,strong){color:#17273c!important}
+html[data-theme="light"] :is(.certification-card,.journey-page-card-inner,.project-card,.projects-page-card,.photo-card,.about-card) p{color:#34465e!important}
+/* Comfortable text rhythm throughout the site. Keep the original display font and identity. */
+#root main :is(h1,h2,h3,h4){letter-spacing:-.012em!important;line-height:1.23!important;text-wrap:balance}
+#root main :is(p,.project-description,.journey-description,.journey-card-description,.certification-description,.about-description,.projects-card-description){line-height:1.68!important;letter-spacing:.009em!important}
+#root main :is(.project-title,.journey-card h3,.journey-card-heading h2,.certification-card h3,.projects-page-title){line-height:1.3!important;letter-spacing:.002em!important}
+#root main :is(.hero-title,.hero-name){letter-spacing:-.025em!important;line-height:1.04!important}
+#root main :is(.project-tech-tag,.journey-tags span,.journey-card-tags span,.certification-skills span,.certification-issuer,.journey-card-subtitle,.projects-page-type,.project-status){letter-spacing:.015em!important;line-height:1.5!important}
+#root main :is(.project-tech-tag,.journey-tags span,.journey-card-tags span,.certification-skills span){padding:6px 10px!important}
+#root main :is(.project-tech,.project-technologies,.journey-tags,.journey-card-tags,.certification-skills){gap:8px!important}
+[data-home-root] [data-home-section]>section:not(#home):not(#about):not(#skills):not(#contact){padding-top:70px!important;padding-bottom:70px!important}
+[data-home-root] :is(.projects-heading,.journey-heading,.photography-header,.coding-heading,.skill-stack-header){margin-bottom:32px!important}
+[data-home-root] :is(.projects-heading,.journey-heading,.photography-header,.coding-heading,.skill-stack-header) h2{font-size:clamp(31px,3.5vw,48px)!important;line-height:1.22!important;margin-bottom:12px!important}
+#root main :is(.projects-page-hero,.journey-page-hero){padding:125px 24px 38px!important}
+#root main :is(.projects-page-hero,.journey-page-hero,.photo-archive) h1{font-size:clamp(34px,4.8vw,60px)!important;line-height:1.23!important;letter-spacing:-.012em!important;margin-bottom:16px!important}
+#root main :is(.projects-page-hero-inner,.journey-page-hero-inner,.photo-archive-heading) p{font-size:clamp(16px,1.3vw,18px)!important;line-height:1.65!important;margin-block:10px 20px!important}
+#root main :is(.projects-page-stats,.journey-page-stats){margin-top:24px!important}
+#root main .photo-archive-heading{padding-bottom:30px!important;margin-bottom:30px!important;gap:20px!important}
+#root main .journey-page-filters{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+#root main .journey-page-filters button{padding:11px 18px!important;min-height:44px;font-size:15px!important;line-height:1.35!important;letter-spacing:.012em!important}
+#root main .journey-page-controls{gap:18px!important}
+#root main .journey-page-search input{font-size:15px!important;line-height:1.5!important}
+#root main .certifications-section.certification-filter-only{margin-top:24px!important;padding-top:12px!important}
+#root main .certificate-manage-link{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--universe-line);border-radius:10px;color:var(--text-primary);font-size:15px;line-height:1.5;margin-top:16px}
+#root main .certificate-manage-link:hover{border-color:var(--readable-accent);color:var(--readable-accent)}
+#root main .certification-actions{gap:10px!important;flex-wrap:wrap!important}
+#root main .certification-actions a,#root main .journey-card-actions a{padding:11px 13px!important;line-height:1.45!important}
+@media(max-width:768px){
+ [data-home-root] [data-home-section]>section:not(#home):not(#about):not(#skills):not(#contact){padding-block:54px!important}
+ #root main :is(.projects-page-hero,.journey-page-hero){padding:94px 16px 28px!important}
+ #root main .journey-page-filters{flex-wrap:nowrap!important;gap:8px!important}
+ #root main .journey-page-filters button{padding:9px 12px!important;font-size:14px!important}
+ [data-home-section]::before,[data-home-section]::after{height:24px}
+}
+/* Strong specificity against legacy per-section !important declarations. */
+#root main [data-home-root] [data-home-section]>:is(#home,#about,#skills,#projects,#journey,#coding,#photography,#contact){
+ background:radial-gradient(ellipse at 12% 45%,var(--section-a),transparent 65%),radial-gradient(ellipse at 91% 58%,var(--section-b),transparent 65%),var(--section-seam)!important;
+}
+#root main [data-home-section]::before,#root main [data-home-section]::after{height:46px}
+#root main [data-home-section]::before{background:linear-gradient(90deg,transparent,var(--seam-line) 50%,transparent) top center/84% 1px no-repeat,linear-gradient(to bottom,var(--section-seam) 3%,transparent)}
+#root main [data-home-section]::after{background:linear-gradient(to top,var(--section-seam) 3%,transparent)}
+#root main #home .hero-background,#root main #home .hero-background__base{background:transparent!important}
+html[data-theme="light"] #root main #home .hero-title__line:not(.hero-title__line--accent){color:#17273c!important;text-shadow:none!important}
+html[data-theme="light"] #root main #home .hero-title__line--accent{color:#347908!important}
+html[data-theme="light"] #root main #home .hero-description{color:#34465e!important;font-size:clamp(15px,1.16vw,17px)!important}
+html[data-theme="light"] #root main #home .hero-feature-card:nth-of-type(3n+1){background:#e5e0faeb!important;border-color:#cabce5!important}
+html[data-theme="light"] #root main #home .hero-feature-card:nth-of-type(3n+2){background:#d9eafbeb!important;border-color:#b2c9e9!important}
+html[data-theme="light"] #root main #home .hero-feature-card:nth-of-type(3n){background:#d7f0e9eb!important;border-color:#a3d4c5!important}
+html[data-theme="light"] #root main #home .hero-terminal{background:#e3e6f9ef!important;border-color:#b4bee0!important}
+html[data-theme="light"] #root main :is(.about-card,.project-card,.journey-card,.coding-panel,.photography-card-frame,.contact-clean-form,.projects-page-card,.journey-page-card-inner,.photo-card,.certification-card){background:linear-gradient(145deg,var(--pastel,#e0ebff),#f5f6fb 125%)!important;border-color:var(--pastel-border,#a9bfe7)!important}
+html[data-theme="light"] #root main :is(.projects-page,.journey-page,.photo-archive){
+ background:radial-gradient(ellipse at 12% 16%,#d5c5f8b0,transparent 60%),radial-gradient(ellipse at 91% 68%,#b9d8f5b0,transparent 57%),#eef1fa!important;
+}
+html[data-theme="light"] #root main .photo-archive{background:radial-gradient(ellipse at 7% 20%,#b9d8f5c7,transparent 56%),radial-gradient(ellipse at 95% 40%,#f3c8e5be,transparent 60%),#eef1fa!important}
+html[data-theme="light"] #root main :is(.journey-orb-one,.projects-glow-one){background:#b4a0eb82!important}
+html[data-theme="light"] #root main :is(.journey-orb-two,.projects-glow-two){background:#9ed0f190!important}
+html[data-theme="light"] #root main .projects-aurora-one{background:#b2d6f9a0!important}
+html[data-theme="light"] #root main .projects-aurora-two{background:#d1b3ef70!important}
+html[data-theme="light"] #root main .projects-aurora-three{background:#abdacb70!important}
+html[data-theme="light"] #root main .projects-aurora-four{background:#f3bddc60!important}
+#root main :is(.journey-orb,.projects-glow){mask-image:linear-gradient(to bottom,black 30%,transparent 95%);opacity:.54!important}
+#root main :is(.projects-page-hero,.journey-page-hero){border-bottom:1px solid var(--seam-line)!important;background:transparent!important}
+#root main :is(.projects-page-content,.journey-page-content){background:transparent!important}
+#root main :is(.projects-back,.journey-page-back){position:static!important;display:flex!important;width:max-content;margin:0 0 22px!important;font-size:15px!important;min-height:28px}
+#root main :is(.projects-page-hero,.journey-page-hero){padding-top:112px!important}
+html[data-theme="light"] #root main :is(.journey-page-eyebrow,.journey-active-filter,.journey-page-stats strong,.certifications-count strong,.journey-card-year,.journey-card-date,.projects-eyebrow,.projects-featured-label,.photography-stat-label){color:#34682c!important;text-shadow:none!important}
+html[data-theme="light"] #root main .journey-page-filters button.active{color:#16300b!important;background:#b4e97e!important;border-color:#8dbd5d!important}
+html[data-theme="light"] #root main .journey-active-filter{background:#d7eacb!important;border-color:#a9cea1!important}
+#root main .journey-page-search input{outline:none}
+@media(max-width:768px){#root main [data-home-section]::before,#root main [data-home-section]::after{height:28px}#root main :is(.projects-page-hero,.journey-page-hero){padding-top:90px!important}#root main :is(.projects-back,.journey-page-back){font-size:14px!important;margin-bottom:14px!important}}
+@media(min-width:950px){
+ #root main #home .hero-feature-card__text strong{font-size:13px!important;line-height:1.35!important}
+ #root main #home .hero-feature-card__text span{font-size:11px!important;line-height:1.5!important}
+ #root main #home .hero-terminal__body code{font-size:11px!important;line-height:1.5!important}
+}
+#root main :is(.certification-date,.certification-issuer,.project-status,.projects-page-type,.journey-card-subtitle,.photo-card-info span){line-height:1.5!important}

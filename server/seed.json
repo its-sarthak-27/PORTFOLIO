@@ -1,0 +1,1236 @@
+{
+  "profile": [
+    {
+      "id": "profile-1",
+      "name": "Sarthak Kumar Srivastav",
+      "firstName": "SARTHAK",
+      "middleName": "KUMAR",
+      "lastName": "SRIVASTAV",
+      "role": "Full Stack Developer",
+      "intro": "I'm a Full Stack Developer who builds modern, responsive and interactive web applications that are fast, scalable and user-focused.",
+      "bio": "a developer passionate about turning ideas into modern, responsive and interactive digital experiences. I enjoy building clean, scalable applications where thoughtful design meets reliable engineering.",
+      "location": "India",
+      "available": true,
+      "availability": "Available for new opportunities",
+      "image": "",
+      "resume": "",
+      "aboutImage": ""
+    }
+  ],
+  "header": [
+    {
+      "id": "header-1",
+      "brand": "SARTHAK",
+      "tagline": "Hey I'm",
+      "initials": "SK",
+      "brandSubtitle": "Kumar Srivastav",
+      "brandNameSize": 19,
+      "brandSubtitleSize": 11,
+      "showTheme": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "key": "about",
+      "title": "About",
+      "order": 0
+    },
+    {
+      "id": "skills",
+      "key": "skills",
+      "title": "Skills",
+      "order": 1
+    },
+    {
+      "id": "projects",
+      "key": "projects",
+      "title": "Projects",
+      "order": 2
+    },
+    {
+      "id": "journey",
+      "key": "journey",
+      "title": "Journey",
+      "order": 3
+    },
+    {
+      "id": "activity",
+      "key": "activity",
+      "title": "Activity",
+      "order": 4
+    },
+    {
+      "id": "photography",
+      "key": "photography",
+      "title": "Photography",
+      "order": 5
+    },
+    {
+      "id": "contact",
+      "key": "contact",
+      "title": "Contact",
+      "order": 6
+    }
+  ],
+  "navigation": [
+    {
+      "id": "nav-0",
+      "title": "Home",
+      "href": "#home",
+      "order": 0
+    },
+    {
+      "id": "nav-1",
+      "title": "About",
+      "href": "#about",
+      "order": 1
+    },
+    {
+      "id": "nav-2",
+      "title": "Skills",
+      "href": "#skills",
+      "order": 2
+    },
+    {
+      "id": "nav-3",
+      "title": "Projects",
+      "href": "#projects",
+      "order": 3
+    },
+    {
+      "id": "nav-4",
+      "title": "Journey",
+      "href": "#journey",
+      "order": 4
+    },
+    {
+      "id": "nav-5",
+      "title": "Photography",
+      "href": "#photography",
+      "order": 5
+    },
+    {
+      "id": "nav-6",
+      "title": "Contact",
+      "href": "#contact",
+      "order": 6
+    }
+  ],
+  "projects": [
+    {
+      "id": "dreamy-drapes",
+      "number": "01",
+      "title": "Dreamy Drapes",
+      "shortTitle": "Dreamy Drapes",
+      "category": "Full Stack",
+      "type": "Fashion Affiliate Platform",
+      "year": "2026",
+      "featured": true,
+      "status": "In Development",
+      "description": "A modern fashion affiliate platform built around outfit inspiration, product discovery and a premium shopping experience.",
+      "longDescription": "Dreamy Drapes is a Pinterest-inspired fashion affiliate platform where users can discover curated outfits, explore individual products and navigate to external stores through affiliate links. The project focuses on modern UI/UX, responsive layouts, scalable product architecture and a smooth discovery experience.",
+      "image": "dreamy-drapes.png",
+      "gallery": [
+        "dreamy-drapes.png"
+      ],
+      "technologies": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "highlights": [
+        "Pinterest-style outfit discovery",
+        "Responsive fashion-focused UI",
+        "Affiliate product architecture",
+        "Dynamic product and outfit system",
+        "Full-stack MERN architecture"
+      ],
+      "github": "https://github.com/its-sarthak-27/Dreamy-Drapes",
+      "live": "https://dreamy-drapes-klgx.vercel.app",
+      "order": 1
+    },
+    {
+      "id": "portfolio",
+      "number": "02",
+      "title": "Developer Portfolio",
+      "shortTitle": "Portfolio",
+      "category": "Frontend",
+      "type": "Personal Portfolio",
+      "year": "2026",
+      "featured": true,
+      "status": "In Development",
+      "description": "An immersive developer portfolio combining modern UI, motion, interactive components and responsive design.",
+      "longDescription": "A personal developer portfolio designed to showcase my projects, skills and development journey through an immersive interface. It combines glassmorphism, interactive animations, responsive layouts, 3D-inspired elements and reusable React components.",
+      "image": "portfolio.png",
+      "gallery": [
+        "portfolio.png"
+      ],
+      "technologies": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "highlights": [
+        "Animated hero experience",
+        "Interactive technology universe",
+        "Responsive project showcase",
+        "Reusable React architecture",
+        "Modern motion-driven UI"
+      ],
+      "github": "#",
+      "live": "#",
+      "order": 2
+    },
+    {
+      "id": "malaria-detection-system",
+      "number": "0",
+      "title": "Malaria Detection System",
+      "shortTitle": "Malaria Detection",
+      "category": "Machine Learning",
+      "type": "Medical Image Classification",
+      "year": "2026",
+      "featured": true,
+      "status": "Completed",
+      "description": "A CNN-based malaria detection system that classifies blood cell images as infected or uninfected.",
+      "longDescription": "A machine learning project designed to detect malaria from blood cell images using a Convolutional Neural Network. The system classifies cell images as infected or uninfected and includes a Streamlit interface for image upload and instant prediction display.",
+      "image": "malaria-detection.png",
+      "gallery": [
+        "malaria-detection.png"
+      ],
+      "technologies": [
+        "Python",
+        "TensorFlow",
+        "CNN",
+        "Streamlit"
+      ],
+      "highlights": [
+        "CNN-based blood cell image classification",
+        "Infected and uninfected cell prediction",
+        "Interactive Streamlit interface",
+        "Image upload and instant prediction",
+        "Machine learning based healthcare application"
+      ],
+      "github": "",
+      "live": "",
+      "order": 5
+    },
+    {
+      "id": "student-management-system",
+      "number": "04",
+      "title": "Student Management System",
+      "shortTitle": "Student Management",
+      "category": "Java",
+      "type": "Management System",
+      "year": "2025",
+      "featured": true,
+      "status": "Completed",
+      "description": "A role-based Java management system designed for Admin, Teacher, Student and Director modules.",
+      "longDescription": "A Java-based Student Management System developed using Object Oriented Programming concepts. The application provides dedicated modules for Admin, Teacher, Student and Director roles while supporting attendance, assignments, results, fees and notices.",
+      "image": "student-management.png",
+      "gallery": [
+        "student-management.png"
+      ],
+      "technologies": [
+        "Java",
+        "OOP"
+      ],
+      "highlights": [
+        "Role-based user modules",
+        "Admin, Teacher, Student and Director access",
+        "Attendance management",
+        "Assignments and result management",
+        "Fees and notice management"
+      ],
+      "github": "",
+      "live": "",
+      "order": 4
+    },
+    {
+      "id": "sehat-saathi",
+      "number": "03",
+      "title": "Sehat Saathi - AI Health Chatbot",
+      "shortTitle": "Sehat Saathi",
+      "category": "AI",
+      "type": "Healthcare Chatbot",
+      "year": "2025",
+      "featured": true,
+      "status": "Completed",
+      "description": "A healthcare support chatbot designed to provide doctor support, hospital information and emergency assistance.",
+      "longDescription": "Sehat Saathi is an AI-powered healthcare chatbot developed to provide accessible health-related support through an interactive web experience. It includes doctor support, hospital information, emergency assistance, reminders, yoga guidance, quizzes and interactive user pages using APIs and JavaScript.",
+      "image": "sehat-saathi.png",
+      "gallery": [
+        "sehat-saathi.png"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "API"
+      ],
+      "highlights": [
+        "Healthcare support chatbot",
+        "Doctor and hospital information",
+        "Emergency assistance features",
+        "Reminders and yoga guidance",
+        "Interactive quizzes and user pages"
+      ],
+      "github": "",
+      "live": "",
+      "order": 3
+    },
+    {
+      "id": "employee-management-gui",
+      "number": "06",
+      "title": "Employee Management GUI",
+      "shortTitle": "Employee Management",
+      "category": "Python",
+      "type": "Desktop Management Application",
+      "year": "2025",
+      "featured": false,
+      "status": "Completed",
+      "description": "A GUI-based employee management system built using Python, OOP concepts, NumPy and Pandas.",
+      "longDescription": "A Python-based GUI employee management application developed to manage employee records efficiently. The project applies Object Oriented Programming concepts and uses Pandas for employee record handling and salary calculations, along with NumPy for data operations.",
+      "image": "employee-management.png",
+      "gallery": [
+        "employee-management.png"
+      ],
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "OOP"
+      ],
+      "highlights": [
+        "GUI-based employee management",
+        "Employee record handling",
+        "Salary calculation",
+        "Object Oriented Programming",
+        "Pandas-based data management"
+      ],
+      "github": "",
+      "live": "",
+      "order": 6
+    },
+    {
+      "id": "electricity-bill-generator",
+      "number": "07",
+      "title": "Electricity Bill Generator",
+      "shortTitle": "Bill Generator",
+      "category": "Java",
+      "type": "Utility Application",
+      "year": "2025",
+      "featured": false,
+      "status": "Completed",
+      "description": "A Java-based application designed to calculate and generate electricity bills using slab-based unit rates.",
+      "longDescription": "A Java utility application developed to calculate electricity charges and generate bills based on slab-based unit rates. The project applies core Java programming concepts to process electricity consumption and determine the corresponding bill amount.",
+      "image": "electricity-bill.png",
+      "gallery": [
+        "electricity-bill.png"
+      ],
+      "technologies": [
+        "Java"
+      ],
+      "highlights": [
+        "Electricity bill calculation",
+        "Slab-based unit rates",
+        "Consumption-based billing",
+        "Automated bill generation",
+        "Core Java implementation"
+      ],
+      "github": "",
+      "live": "",
+      "order": 7
+    }
+  ],
+  "certifications": [
+    {
+      "id": "next-gen-technologies",
+      "order": 1,
+      "title": "Next Gen Technologies",
+      "issuer": "Infosys Springboard",
+      "date": "October 27, 2024",
+      "year": "2024",
+      "description": "Completed the Next Gen Technologies course, gaining exposure to emerging technologies and modern digital concepts.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Emerging Technologies",
+        "Technology Fundamentals",
+        "Digital Skills"
+      ]
+    },
+    {
+      "id": "programming-fundamentals-python",
+      "order": 2,
+      "title": "Programming Fundamentals using Python",
+      "issuer": "Infosys Springboard",
+      "date": "October 27, 2024",
+      "year": "2024",
+      "description": "Completed foundational training in Python programming, strengthening programming fundamentals and problem-solving skills.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Python",
+        "Programming Fundamentals",
+        "Problem Solving"
+      ]
+    },
+    {
+      "id": "productivity-time-management",
+      "order": 3,
+      "title": "Productivity and Time Management",
+      "issuer": "Udemy",
+      "date": "February 28, 2025",
+      "year": "2025",
+      "description": "Completed training focused on productivity, effective time management and organizing work efficiently.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Time Management",
+        "Productivity",
+        "Organization"
+      ]
+    },
+    {
+      "id": "programming-in-c",
+      "order": 4,
+      "title": "Programming in C",
+      "issuer": "Infosys Springboard",
+      "date": "April 6, 2025",
+      "year": "2025",
+      "description": "Completed training in C programming fundamentals and strengthened core programming and problem-solving skills.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "C",
+        "Programming Fundamentals",
+        "Problem Solving"
+      ]
+    },
+    {
+      "id": "microsoft-office-2016",
+      "order": 5,
+      "title": "Microsoft Office 2016",
+      "issuer": "Infosys Springboard",
+      "date": "April 17, 2025",
+      "year": "2025",
+      "description": "Completed training in Microsoft Office 2016 and essential productivity tools for academic and professional work.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Microsoft Office",
+        "Productivity Tools",
+        "Digital Skills"
+      ]
+    },
+    {
+      "id": "oop-using-python",
+      "order": 6,
+      "title": "Object Oriented Programming using Python",
+      "issuer": "Infosys Springboard",
+      "date": "September 23, 2025",
+      "year": "2025",
+      "description": "Completed training in Object Oriented Programming using Python, strengthening understanding of object-oriented programming concepts.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Python",
+        "OOP",
+        "Object-Oriented Programming"
+      ]
+    },
+    {
+      "id": "dsa-using-python-part-1",
+      "order": 7,
+      "title": "Data Structures and Algorithms using Python - Part 1",
+      "issuer": "Infosys Springboard",
+      "date": "September 23, 2025",
+      "year": "2025",
+      "description": "Completed foundational training in Data Structures and Algorithms using Python, strengthening algorithmic thinking and problem-solving skills.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Data Structures",
+        "Algorithms",
+        "Python"
+      ]
+    },
+    {
+      "id": "probability-statistics-python",
+      "order": 8,
+      "title": "Probability and Statistics using Python",
+      "issuer": "Infosys Springboard",
+      "date": "September 23, 2025",
+      "year": "2025",
+      "description": "Completed training in probability and statistics using Python, building mathematical foundations for data analysis and machine learning.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Probability",
+        "Statistics",
+        "Python"
+      ]
+    },
+    {
+      "id": "english-master-course",
+      "order": 9,
+      "title": "The English Master Course",
+      "issuer": "Udemy",
+      "date": "September 26, 2025",
+      "year": "2025",
+      "description": "Completed comprehensive training in English grammar and spoken English to strengthen communication skills.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "English Grammar",
+        "English Speaking",
+        "Communication"
+      ]
+    },
+    {
+      "id": "quantitative-aptitude",
+      "order": 10,
+      "title": "Quantitative Aptitude for Placements",
+      "issuer": "Udemy",
+      "date": "November 21, 2025",
+      "year": "2025",
+      "description": "Completed quantitative aptitude training focused on placement preparation, numerical reasoning and problem-solving techniques.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Quantitative Aptitude",
+        "Numerical Reasoning",
+        "Problem Solving"
+      ]
+    },
+    {
+      "id": "sql-bootcamp",
+      "order": 11,
+      "title": "The Complete SQL Bootcamp",
+      "issuer": "Udemy",
+      "date": "February 2, 2026",
+      "year": "2026",
+      "description": "Completed practical SQL training covering database querying and essential relational database concepts.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "SQL",
+        "Database",
+        "Data Querying"
+      ]
+    },
+    {
+      "id": "data-structures-algorithms",
+      "order": 12,
+      "title": "Mastering Data Structures & Algorithms using C and C++",
+      "issuer": "Udemy",
+      "date": "March 19, 2026",
+      "year": "2026",
+      "description": "Completed comprehensive training in Data Structures and Algorithms using C and C++, strengthening algorithmic thinking and problem-solving skills.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Data Structures",
+        "Algorithms",
+        "C",
+        "C++"
+      ]
+    },
+    {
+      "id": "ml-systems-tensorflow",
+      "order": 13,
+      "title": "Building Machine Learning Systems with TensorFlow",
+      "issuer": "Infosys Springboard",
+      "date": "March 19, 2026",
+      "year": "2026",
+      "description": "Completed training focused on building Machine Learning systems with TensorFlow and applying ML concepts to practical development workflows.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Machine Learning",
+        "TensorFlow",
+        "Python"
+      ]
+    },
+    {
+      "id": "unix-linux-os-fundamentals",
+      "order": 14,
+      "title": "Comprehensive Training on Unix and Linux OS Fundamentals",
+      "issuer": "Infosys Springboard",
+      "date": "March 19, 2026",
+      "year": "2026",
+      "description": "Completed comprehensive training in Unix and Linux operating system fundamentals and command-line environments.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Linux",
+        "Unix",
+        "Operating Systems"
+      ]
+    },
+    {
+      "id": "logical-reasoning",
+      "order": 15,
+      "title": "Reasoning Aptitude for Placements 2026",
+      "issuer": "Udemy",
+      "date": "June 3, 2026",
+      "year": "2026",
+      "description": "Completed logical reasoning training focused on placement preparation and strengthening analytical problem-solving abilities.",
+      "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+      "credentialUrl": "",
+      "skills": [
+        "Logical Reasoning",
+        "Analytical Thinking",
+        "Problem Solving"
+      ]
+    }
+  ],
+  "journey": [
+    {
+      "id": "high-school",
+      "order": 1,
+      "type": "education",
+      "year": "2021",
+      "date": "",
+      "title": "High School",
+      "subtitle": "St. Stephen's School, Varanasi",
+      "description": "Completed High School with a strong academic foundation across Mathematics, Science, Social Studies and English.",
+      "organization": "St. Stephen's School",
+      "location": "Varanasi",
+      "icon": "school",
+      "featured": true,
+      "status": "completed",
+      "tags": [
+        "Mathematics",
+        "Science",
+        "Social Studies",
+        "English"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    },
+    {
+      "id": "intermediate",
+      "order": 2,
+      "type": "education",
+      "year": "2023",
+      "date": "",
+      "title": "Intermediate",
+      "subtitle": "Tulsi Vidya Niketan, Varanasi",
+      "description": "Completed Intermediate with Mathematics, Physics, Chemistry and English, strengthening my analytical and problem-solving foundation.",
+      "organization": "Tulsi Vidya Niketan",
+      "location": "Varanasi",
+      "icon": "graduation",
+      "featured": true,
+      "status": "completed",
+      "tags": [
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "English"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    },
+    {
+      "id": "undergraduate",
+      "order": 3,
+      "type": "education",
+      "year": "2024",
+      "date": "2024 - Present",
+      "title": "B.Tech CSE - AIML",
+      "subtitle": "Noida Institute of Engineering & Technology",
+      "description": "Pursuing B.Tech in Computer Science and Engineering with specialization in Artificial Intelligence and Machine Learning, building a strong foundation in core computer science and AI technologies.",
+      "organization": "Noida Institute of Engineering & Technology",
+      "location": "Greater Noida",
+      "icon": "college",
+      "featured": true,
+      "status": "ongoing",
+      "tags": [
+        "AIML",
+        "DBMS",
+        "Deep Learning",
+        "DSA"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    },
+    {
+      "id": "katalyst-women-in-stem",
+      "order": 4,
+      "type": "scholarship",
+      "year": "2025",
+      "date": "Feb 2025 - Present",
+      "title": "Women in STEM Scholar & Leadership Development",
+      "subtitle": "KATALYST India",
+      "description": "Selected for leadership development, mentorship and industry exposure under the prestigious Women in STEM initiative.",
+      "organization": "KATALYST India",
+      "location": "",
+      "icon": "leadership",
+      "featured": true,
+      "status": "ongoing",
+      "tags": [
+        "Leadership Program",
+        "Mentorship",
+        "Women in STEM",
+        "Industry Exposure"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    },
+    {
+      "id": "codsoft-python-internship",
+      "order": 5,
+      "type": "internship",
+      "year": "2025",
+      "date": "July 2025",
+      "title": "Python Programming Intern",
+      "subtitle": "CodSoft",
+      "description": "Worked on Python projects while improving programming logic, OOP concepts and practical software development skills.",
+      "organization": "CodSoft",
+      "location": "",
+      "icon": "code",
+      "featured": true,
+      "status": "completed",
+      "tags": [
+        "Python",
+        "OOP",
+        "Programming Logic",
+        "Software Development"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    },
+    {
+      "id": "smart-india-hackathon-2025",
+      "order": 6,
+      "type": "hackathon",
+      "year": "2025",
+      "date": "September 2025",
+      "title": "Smart India Hackathon (SIH) 2025",
+      "subtitle": "AI Powered Health Chatbot",
+      "description": "Built an intelligent healthcare chatbot focused on improving medical assistance using Artificial Intelligence and Natural Language Processing.",
+      "organization": "Smart India Hackathon",
+      "location": "",
+      "icon": "hackathon",
+      "featured": true,
+      "status": "completed",
+      "tags": [
+        "Artificial Intelligence",
+        "NLP",
+        "Healthcare",
+        "Chatbot"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    },
+    {
+      "id": "codealpha-ml-internship",
+      "order": 7,
+      "type": "internship",
+      "year": "2026",
+      "date": "June 2026",
+      "title": "Machine Learning Intern",
+      "subtitle": "CodeAlpha",
+      "description": "Worked on real-world Machine Learning projects while strengthening model development, evaluation and deployment skills.",
+      "organization": "CodeAlpha",
+      "location": "",
+      "icon": "brain",
+      "featured": true,
+      "status": "completed",
+      "tags": [
+        "Machine Learning",
+        "Python",
+        "Model Development",
+        "Model Deployment"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    },
+    {
+      "id": "dreamy-drapes",
+      "order": 8,
+      "type": "milestone",
+      "year": "2026",
+      "date": "Ongoing",
+      "title": "Building Dreamy Drapes",
+      "subtitle": "Turning an idea into a real product",
+      "description": "Started building Dreamy Drapes, a fashion affiliate platform focused on outfit inspiration, product discovery, modern UI/UX and scalable full-stack architecture.",
+      "organization": "Dreamy Drapes",
+      "location": "",
+      "icon": "rocket",
+      "featured": true,
+      "status": "ongoing",
+      "tags": [
+        "MERN",
+        "Product Development",
+        "UI/UX"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    },
+    {
+      "id": "portfolio",
+      "order": 9,
+      "type": "achievement",
+      "year": "2026",
+      "date": "Ongoing",
+      "title": "Creating My Digital Space",
+      "subtitle": "Designing more than a portfolio",
+      "description": "Designed and developed an interactive portfolio to bring together my projects, skills, experiments and development journey in one experience.",
+      "organization": "",
+      "location": "",
+      "icon": "spark",
+      "featured": true,
+      "status": "ongoing",
+      "tags": [
+        "React",
+        "Framer Motion",
+        "Creative Development"
+      ],
+      "certificate": "",
+      "credentialUrl": ""
+    }
+  ],
+  "photography": [
+    {
+      "id": "capture-01",
+      "number": "01",
+      "title": "Captured Moment 01",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art1.jpeg",
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "capture-02",
+      "number": "02",
+      "title": "Captured Moment 02",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art2.jpeg",
+      "featured": true,
+      "order": 2
+    },
+    {
+      "id": "capture-03",
+      "number": "03",
+      "title": "Captured Moment 03",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art3.jpeg",
+      "featured": true,
+      "order": 3
+    },
+    {
+      "id": "capture-04",
+      "number": "04",
+      "title": "Captured Moment 04",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art4.jpeg",
+      "featured": true,
+      "order": 4
+    },
+    {
+      "id": "capture-05",
+      "number": "05",
+      "title": "Captured Moment 05",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art5.jpeg",
+      "featured": true,
+      "order": 5
+    },
+    {
+      "id": "capture-06",
+      "number": "06",
+      "title": "Captured Moment 06",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art6.jpeg",
+      "featured": true,
+      "order": 6
+    },
+    {
+      "id": "capture-07",
+      "number": "07",
+      "title": "Captured Moment 07",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art7.jpeg",
+      "featured": true,
+      "order": 7
+    },
+    {
+      "id": "capture-08",
+      "number": "08",
+      "title": "Captured Moment 08",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art8.jpeg",
+      "featured": true,
+      "order": 8
+    },
+    {
+      "id": "capture-09",
+      "number": "09",
+      "title": "Captured Moment 09",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art9.jpeg",
+      "featured": true,
+      "order": 9
+    },
+    {
+      "id": "capture-10",
+      "number": "10",
+      "title": "Captured Moment 10",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art10.jpeg",
+      "featured": true,
+      "order": 10
+    },
+    {
+      "id": "capture-11",
+      "number": "11",
+      "title": "Captured Moment 11",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art11.jpeg",
+      "featured": true,
+      "order": 11
+    },
+    {
+      "id": "capture-12",
+      "number": "12",
+      "title": "Captured Moment 12",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art12.jpeg",
+      "featured": true,
+      "order": 12
+    },
+    {
+      "id": "capture-13",
+      "number": "13",
+      "title": "Captured Moment 13",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art13.jpeg",
+      "featured": true,
+      "order": 13
+    },
+    {
+      "id": "capture-14",
+      "number": "14",
+      "title": "Captured Moment 14",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art14.jpeg",
+      "featured": true,
+      "order": 14
+    },
+    {
+      "id": "capture-15",
+      "number": "15",
+      "title": "Captured Moment 15",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art15.jpeg",
+      "featured": true,
+      "order": 15
+    },
+    {
+      "id": "capture-16",
+      "number": "16",
+      "title": "Captured Moment 16",
+      "type": "photo",
+      "category": "Photography",
+      "year": "2025",
+      "image": "art16.jpeg",
+      "featured": true,
+      "order": 16
+    }
+  ],
+  "achievements": [],
+  "skills": [
+    {
+      "id": "react",
+      "title": "React",
+      "category": "Frontend",
+      "type": "Frontend Library",
+      "order": 1
+    },
+    {
+      "id": "nextjs",
+      "title": "Next.js",
+      "category": "Frontend",
+      "type": "React Framework",
+      "order": 2
+    },
+    {
+      "id": "tailwind",
+      "title": "Tailwind CSS",
+      "category": "Frontend",
+      "type": "CSS Framework",
+      "order": 3
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "category": "Frontend",
+      "type": "Programming Language",
+      "order": 4
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "category": "Frontend",
+      "type": "Typed JavaScript",
+      "order": 5
+    },
+    {
+      "id": "html",
+      "title": "HTML5",
+      "category": "Languages",
+      "type": "Markup Language",
+      "order": 6
+    },
+    {
+      "id": "css",
+      "title": "CSS3",
+      "category": "Languages",
+      "type": "Style Language",
+      "order": 7
+    },
+    {
+      "id": "cplusplus",
+      "title": "C++",
+      "category": "Languages",
+      "type": "Programming Language",
+      "order": 8
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "category": "Languages",
+      "type": "Programming Language",
+      "order": 9
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "category": "Languages",
+      "type": "Programming Language",
+      "order": 10
+    },
+    {
+      "id": "node",
+      "title": "Node.js",
+      "category": "Backend",
+      "type": "Backend Runtime",
+      "order": 11
+    },
+    {
+      "id": "express",
+      "title": "Express.js",
+      "category": "Backend",
+      "type": "Backend Framework",
+      "order": 12
+    },
+    {
+      "id": "rest-api",
+      "title": "REST API",
+      "category": "Backend",
+      "type": "API Architecture",
+      "order": 13
+    },
+    {
+      "id": "mongodb",
+      "title": "MongoDB",
+      "category": "Databases",
+      "type": "NoSQL Database",
+      "order": 14
+    },
+    {
+      "id": "mysql",
+      "title": "MySQL",
+      "category": "Databases",
+      "type": "Relational Database",
+      "order": 15
+    },
+    {
+      "id": "firebase",
+      "title": "Firebase",
+      "category": "Databases",
+      "type": "Backend Platform",
+      "order": 16
+    },
+    {
+      "id": "sqlite",
+      "title": "SQLite",
+      "category": "Databases",
+      "type": "Embedded Database",
+      "order": 17
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "category": "Tools",
+      "type": "Version Control",
+      "order": 18
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "category": "Tools",
+      "type": "Code Hosting",
+      "order": 19
+    },
+    {
+      "id": "vscode",
+      "title": "VS Code",
+      "category": "Tools",
+      "type": "Code Editor",
+      "order": 20
+    },
+    {
+      "id": "postman",
+      "title": "Postman",
+      "category": "Tools",
+      "type": "API Platform",
+      "order": 21
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "category": "Tools",
+      "type": "Containers",
+      "order": 22
+    },
+    {
+      "id": "figma",
+      "title": "Figma",
+      "category": "Tools",
+      "type": "Design Tool",
+      "order": 23
+    },
+    {
+      "id": "vercel",
+      "title": "Vercel",
+      "category": "Tools",
+      "type": "Deployment Platform",
+      "order": 24
+    },
+    {
+      "id": "netlify",
+      "title": "Netlify",
+      "category": "Tools",
+      "type": "Deployment Platform",
+      "order": 25
+    }
+  ],
+  "contact": [
+    {
+      "id": "contact-1",
+      "headingAccent": "Let's talk.",
+      "description": "Have a question, project idea or opportunity? Send me a message and I'll get back to you.",
+      "formEnabled": true,
+      "responseTime_value": "Usually within 24–48 hours"
+    }
+  ],
+  "socials": [
+    {
+      "id": "social-1",
+      "title": "GitHub",
+      "href": "https://github.com/its-sarthak-27",
+      "order": 1
+    },
+    {
+      "id": "social-2",
+      "title": "LinkedIn",
+      "href": "https://www.linkedin.com/",
+      "order": 2
+    },
+    {
+      "id": "social-3",
+      "title": "X",
+      "href": "https://x.com/",
+      "order": 3
+    },
+    {
+      "id": "social-4",
+      "title": "Email",
+      "href": "mailto:your-email@example.com",
+      "order": 4
+    },
+    {
+      "id": "social-5",
+      "title": "Instagram",
+      "href": "mailto:your-email@example.com",
+      "order": 5
+    }
+  ],
+  "activity": [
+    {
+      "id": "activity-1",
+      "title": "GitHub",
+      "value": "its-sarthak-27",
+      "githubUsername": "its-sarthak-27",
+      "href": "https://github.com/its-sarthak-27",
+      "order": 1
+    },
+    {
+      "id": "activity-2",
+      "title": "LeetCode",
+      "value": "priyaayadav",
+      "href": "https://leetcode.com/u/priyaayadav/",
+      "order": 2
+    }
+  ],
+  "footer": [
+    {
+      "id": "footer-1",
+      "text": "curiosity.",
+      "copyright": "SARTHAK KUMAR SRIVASTAV",
+      "brand": "SARTHAK",
+      "initials": "SK",
+      "subtitle": "DEVELOPER / PORTFOLIO"
+    }
+  ],
+  "settings": [
+    {
+      "id": "settings-1",
+      "title": "Sarthak | Portfolio",
+      "description": "Developer portfolio of Sarthak Kumar Srivastav",
+      "seoImage": "/seo-share.png",
+      "accent": "#9dff00",
+      "defaultTheme": "dark",
+      "indexable": true,
+      "performanceMode": "auto"
+    }
+  ]
+}

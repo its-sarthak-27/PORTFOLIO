@@ -1,0 +1,4720 @@
+/* =========================================================
+   JOURNEY PAGE
+   Futuristic Temporal Timeline
+========================================================= */
+
+.journey-page {
+  position: relative;
+
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  color: #f8fafc;
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(105, 237, 58, 0.13),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 40%,
+      rgba(102, 235, 37, 0.09),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 50% 90%,
+      rgba(126, 247, 85, 0.08),
+      transparent 35%
+    ),
+    #05060d;
+}
+
+
+/* =========================================================
+   GLOBAL BACKGROUND
+========================================================= */
+
+.journey-background {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+
+.journey-bg-grid {
+  position: absolute;
+
+  inset: -100px;
+
+  opacity: 0.28;
+
+  background-image:
+    linear-gradient(
+      rgba(134, 246, 92, 0.075) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(134, 246, 92, 0.075) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    55px 55px;
+
+  animation:
+    none;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      rgba(0, 0, 0, 0.65) 65%,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   AURORAS
+========================================================= */
+
+.journey-bg-aurora {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(105px);
+
+  opacity: 0.35;
+
+  will-change: transform;
+}
+
+
+.journey-bg-aurora-one {
+  top: 3%;
+  left: -220px;
+
+  width: 580px;
+  height: 580px;
+
+  background:
+    rgba(105, 237, 58, 0.34);
+
+  animation:
+    none;
+}
+
+
+.journey-bg-aurora-two {
+  top: 35%;
+  right: -260px;
+
+  width: 620px;
+  height: 620px;
+
+  background:
+    rgba(102, 235, 37, 0.22);
+
+  animation:
+    none;
+}
+
+
+.journey-bg-aurora-three {
+  bottom: 4%;
+  left: 25%;
+
+  width: 540px;
+  height: 540px;
+
+  background:
+    rgba(75, 211, 38, 0.16);
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   BACKGROUND TIME RINGS
+========================================================= */
+
+.journey-time-ring {
+  position: absolute;
+
+  border:
+    1px solid
+    rgba(134, 246, 92, 0.12);
+
+  border-radius: 50%;
+
+  opacity: 0.55;
+}
+
+
+.journey-time-ring::before,
+.journey-time-ring::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+}
+
+
+.journey-time-ring::before {
+  inset: 12%;
+
+  border:
+    1px dashed
+    rgba(149, 250, 96, 0.13);
+}
+
+
+.journey-time-ring::after {
+  inset: 30%;
+
+  border:
+    1px solid
+    rgba(162, 252, 132, 0.12);
+}
+
+
+.journey-time-ring-one {
+  top: 24%;
+  right: -210px;
+
+  width: 520px;
+  height: 520px;
+
+  animation:
+    none;
+}
+
+
+.journey-time-ring-two {
+  bottom: 15%;
+  left: -190px;
+
+  width: 430px;
+  height: 430px;
+
+  animation:
+    none;
+}
+
+
+.journey-time-ring span {
+  position: absolute;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #aafa8b;
+
+  box-shadow:
+    0 0 15px
+    rgba(170, 250, 139, 0.9);
+}
+
+
+.journey-time-ring span:nth-child(1) {
+  top: -4px;
+  left: 50%;
+}
+
+
+.journey-time-ring span:nth-child(2) {
+  top: 50%;
+  right: -4px;
+}
+
+
+.journey-time-ring span:nth-child(3) {
+  bottom: 8%;
+  left: 18%;
+}
+
+
+/* =========================================================
+   TEMPORAL LINES
+========================================================= */
+
+.journey-bg-line {
+  position: absolute;
+
+  width: 1px;
+  height: 450px;
+
+  opacity: 0.25;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(170, 250, 139, 0.8),
+      transparent
+    );
+
+  transform:
+    rotate(25deg);
+}
+
+
+.journey-bg-line::after {
+  content: "";
+
+  position: absolute;
+
+  left: -2px;
+
+  width: 5px;
+  height: 55px;
+
+  border-radius: 99px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #c9fdb5,
+      transparent
+    );
+
+  filter:
+    blur(1px);
+
+  animation:
+    none;
+}
+
+
+.journey-bg-line-one {
+  top: 10%;
+  left: 15%;
+}
+
+
+.journey-bg-line-two {
+  top: 48%;
+  right: 14%;
+
+  transform:
+    rotate(-22deg);
+}
+
+
+.journey-bg-line-three {
+  bottom: 5%;
+  left: 45%;
+
+  transform:
+    rotate(12deg);
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.journey-time-particle {
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #aafa8b;
+
+  box-shadow:
+    0 0 18px
+    rgba(170, 250, 139, 0.9);
+
+  opacity: 0;
+
+  animation:
+    none;
+}
+
+
+.journey-time-particle-one {
+  top: 16%;
+  left: 8%;
+
+  animation-delay: 0s;
+}
+
+
+.journey-time-particle-two {
+  top: 28%;
+  left: 78%;
+
+  animation-delay: -3s;
+}
+
+
+.journey-time-particle-three {
+  top: 48%;
+  left: 20%;
+
+  animation-delay: -6s;
+}
+
+
+.journey-time-particle-four {
+  top: 64%;
+  left: 88%;
+
+  animation-delay: -8s;
+}
+
+
+.journey-time-particle-five {
+  top: 80%;
+  left: 33%;
+
+  animation-delay: -4s;
+}
+
+
+.journey-time-particle-six {
+  top: 92%;
+  left: 72%;
+
+  animation-delay: -9s;
+}
+
+
+/* =========================================================
+   NOISE
+========================================================= */
+
+.journey-background-noise {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0.025;
+
+  background-image:
+    radial-gradient(
+      rgba(255, 255, 255, 0.8)
+      0.6px,
+      transparent 0.6px
+    );
+
+  background-size:
+    9px 9px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.journey-page-hero {
+  position: relative;
+
+  z-index: 1;
+
+  min-height: 690px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    150px 24px
+    100px;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  border-bottom:
+    1px solid
+    rgba(255, 255, 255, 0.07);
+}
+
+
+.journey-page-grid {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -3;
+
+  opacity: 0.28;
+
+  background-image:
+    linear-gradient(
+      rgba(134, 246, 92, 0.075) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(134, 246, 92, 0.075) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    46px 46px;
+
+  mask-image:
+    radial-gradient(
+      ellipse at center,
+      black 10%,
+      transparent 72%
+    );
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   HERO ORBS
+========================================================= */
+
+.journey-orb {
+  position: absolute;
+
+  z-index: -2;
+
+  border-radius: 50%;
+
+  filter:
+    blur(110px);
+
+  pointer-events: none;
+}
+
+
+.journey-orb-one {
+  top: -190px;
+  left: -160px;
+
+  width: 570px;
+  height: 570px;
+
+  background:
+    rgba(105, 237, 58, 0.22);
+
+  animation:
+    none;
+}
+
+
+.journey-orb-two {
+  right: -160px;
+  bottom: -210px;
+
+  width: 560px;
+  height: 560px;
+
+  background:
+    rgba(102, 235, 37, 0.16);
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   HERO CLOCK
+========================================================= */
+
+.journey-hero-clock {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  z-index: -1;
+
+  width: 570px;
+  height: 570px;
+
+  opacity: 0.24;
+
+  transform:
+    translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+
+.journey-clock-ring {
+  position: absolute;
+
+  border-radius: 50%;
+}
+
+
+.journey-clock-ring-outer {
+  inset: 0;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.24);
+
+  animation:
+    none;
+}
+
+
+.journey-clock-ring-outer::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 9%;
+
+  border:
+    1px dashed
+    rgba(149, 250, 96, 0.22);
+
+  border-radius: 50%;
+}
+
+
+.journey-clock-ring-inner {
+  inset: 26%;
+
+  border:
+    1px solid
+    rgba(162, 252, 132, 0.22);
+
+  animation:
+    none;
+}
+
+
+.journey-clock-ring-outer span {
+  position: absolute;
+
+  width: 9px;
+  height: 9px;
+
+  border:
+    2px solid
+    rgba(201, 253, 181, 0.75);
+
+  border-radius: 50%;
+
+  background: #0c1408;
+}
+
+
+.journey-clock-ring-outer span:nth-child(1) {
+  top: -5px;
+  left: calc(50% - 4px);
+}
+
+
+.journey-clock-ring-outer span:nth-child(2) {
+  top: calc(50% - 4px);
+  right: -5px;
+}
+
+
+.journey-clock-ring-outer span:nth-child(3) {
+  bottom: -5px;
+  left: calc(50% - 4px);
+}
+
+
+.journey-clock-ring-outer span:nth-child(4) {
+  top: calc(50% - 4px);
+  left: -5px;
+}
+
+
+.journey-clock-hand {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 2px;
+
+  border-radius: 99px;
+
+  transform-origin:
+    center bottom;
+}
+
+
+.journey-clock-hand-one {
+  height: 135px;
+
+  background:
+    linear-gradient(
+      to top,
+      #86f65c,
+      transparent
+    );
+
+  animation:
+    none;
+}
+
+
+.journey-clock-hand-two {
+  height: 95px;
+
+  background:
+    linear-gradient(
+      to top,
+      #95fa60,
+      transparent
+    );
+
+  animation:
+    none;
+}
+
+
+.journey-clock-center {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+
+  background: #c9fdb5;
+
+  box-shadow:
+    0 0 25px
+    rgba(201, 253, 181, 0.9);
+
+  transform:
+    translate(-50%, -50%);
+}
+
+
+/* =========================================================
+   HERO INNER
+========================================================= */
+
+.journey-page-hero-inner {
+  position: relative;
+
+  width:
+    min(1120px, 100%);
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.journey-page-back {
+  position: absolute;
+
+  top: -52px;
+  left: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color:
+    rgba(211, 225, 203, 0.78);
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.journey-page-back svg {
+  font-size: 18px;
+}
+
+
+.journey-page-back:hover {
+  color: #c9fdb5;
+
+  transform:
+    translateX(-4px);
+}
+
+
+/* =========================================================
+   HERO EYEBROW
+========================================================= */
+
+.journey-page-eyebrow {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 11px;
+
+  margin-bottom: 23px;
+
+  color: #aafa8b;
+
+  font-size: 12px;
+  font-weight: 850;
+
+  letter-spacing: 0.22em;
+}
+
+
+.journey-page-eyebrow svg {
+  font-size: 16px;
+}
+
+
+.journey-eyebrow-line {
+  width: 34px;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      rgba(170, 250, 139, 0.8)
+    );
+}
+
+
+.journey-eyebrow-line:last-child {
+  transform:
+    scaleX(-1);
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.journey-page-hero h1 {
+  max-width: 1050px;
+
+  margin: 0 auto;
+
+  color: #f8fafc;
+
+  font-size:
+    clamp(
+      56px,
+      7vw,
+      100px
+    );
+
+  font-weight: 850;
+
+  line-height: 0.98;
+
+  letter-spacing:
+    -0.06em;
+}
+
+
+.journey-page-hero h1 span {
+  background:
+    linear-gradient(
+      110deg,
+      #69ed3a 0%,
+      #7ef755 35%,
+      #95fa60 70%,
+      #c7feb4 100%
+    );
+
+  background-size:
+    200% 200%;
+
+  -webkit-background-clip:
+    text;
+
+  background-clip:
+    text;
+
+  color: transparent;
+
+  animation:
+    none;
+}
+
+
+.journey-page-hero-inner > p {
+  max-width: 720px;
+
+  margin:
+    30px auto 0;
+
+  color:
+    rgba(231, 240, 226, 0.76);
+
+  font-size: 17px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.journey-page-stats {
+  width:
+    min(790px, 100%);
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  margin:
+    46px auto 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(25, 38, 20, 0.66),
+      rgba(14, 22, 10, 0.45)
+    );
+
+  backdrop-filter:
+    blur(22px);
+
+  -webkit-backdrop-filter:
+    blur(22px);
+
+  box-shadow:
+    0 25px 70px
+    rgba(0, 0, 0, 0.2);
+}
+
+
+.journey-page-stats > div {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding:
+    24px 12px;
+}
+
+
+.journey-page-stats > div::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0;
+
+  background:
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(134, 246, 92, 0.15),
+      transparent 65%
+    );
+
+  transition:
+    opacity 0.3s ease;
+}
+
+
+.journey-page-stats > div:hover::before {
+  opacity: 1;
+}
+
+
+.journey-page-stats > div:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: 20%;
+  right: 0;
+
+  width: 1px;
+  height: 60%;
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(170, 250, 139, 0.2),
+      transparent
+    );
+}
+
+
+.journey-page-stats strong {
+  position: relative;
+
+  font-size: 31px;
+  font-weight: 850;
+
+  line-height: 1;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #c9fdb5
+    );
+
+  -webkit-background-clip:
+    text;
+
+  background-clip:
+    text;
+
+  color: transparent;
+}
+
+
+.journey-page-stats span {
+  position: relative;
+
+  color:
+    rgba(211, 225, 203, 0.72);
+
+  font-size: 12px;
+  font-weight: 750;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.1em;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.journey-page-content {
+  position: relative;
+
+  z-index: 1;
+
+  padding:
+    65px 24px
+    130px;
+}
+
+
+.journey-page-container {
+  position: relative;
+
+  width:
+    min(1140px, 100%);
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   CONTENT ORBITS
+========================================================= */
+
+.journey-content-orbit {
+  position: absolute;
+
+  border:
+    1px dashed
+    rgba(134, 246, 92, 0.09);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+.journey-content-orbit-one {
+  top: 20%;
+  right: -240px;
+
+  width: 470px;
+  height: 470px;
+
+  animation:
+    none;
+}
+
+
+.journey-content-orbit-two {
+  bottom: 18%;
+  left: -220px;
+
+  width: 390px;
+  height: 390px;
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+
+.journey-page-controls {
+  position: sticky;
+
+  top: 90px;
+
+  z-index: 50;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  padding: 14px;
+
+  margin-bottom: 24px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 18px;
+
+  background:
+    rgba(12, 20, 8, 0.73);
+
+  backdrop-filter:
+    blur(24px)
+    saturate(145%);
+
+  -webkit-backdrop-filter:
+    blur(24px)
+    saturate(145%);
+
+  box-shadow:
+    0 18px 55px
+    rgba(0, 0, 0, 0.22);
+}
+
+
+.journey-filter-scroll {
+  min-width: 0;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+}
+
+
+.journey-filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+
+.journey-page-filters {
+  width: max-content;
+
+  display: flex;
+
+  gap: 8px;
+}
+
+
+.journey-page-filters button {
+  flex-shrink: 0;
+
+  padding:
+    10px 15px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.075);
+
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  color:
+    rgba(231, 240, 226, 0.76);
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.journey-page-filters button:hover {
+  color: #fff;
+
+  border-color:
+    rgba(170, 250, 139, 0.3);
+
+  background:
+    rgba(105, 237, 58, 0.12);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.journey-page-filters button.active {
+  color: #fff;
+
+  border-color:
+    rgba(170, 250, 139, 0.4);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(105, 237, 58, 0.34),
+      rgba(122, 246, 59, 0.14)
+    );
+
+  box-shadow:
+    inset 0 0 20px
+    rgba(134, 246, 92, 0.07);
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.journey-page-search {
+  flex:
+    0 0 250px;
+
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding:
+    0 13px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.09);
+
+  border-radius: 11px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.journey-page-search:focus-within {
+  border-color:
+    rgba(170, 250, 139, 0.35);
+
+  background:
+    rgba(105, 237, 58, 0.06);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(134, 246, 92, 0.06);
+}
+
+
+.journey-page-search > svg {
+  flex-shrink: 0;
+
+  color: #aafa8b;
+
+  font-size: 18px;
+}
+
+
+.journey-page-search input {
+  width: 100%;
+  min-width: 0;
+
+  border: 0;
+  outline: 0;
+
+  background:
+    transparent;
+
+  color: #f8fafc;
+
+  font-family:
+    inherit;
+
+  font-size: 13px;
+}
+
+
+.journey-page-search input::placeholder {
+  color:
+    rgba(148, 163, 184, 0.62);
+}
+
+
+.journey-page-search button {
+  display: grid;
+
+  place-items: center;
+
+  padding: 2px;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  color:
+    rgba(231, 240, 226, 0.72);
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   RESULTS
+========================================================= */
+
+.journey-results {
+  min-height: 44px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 23px;
+
+  color:
+    rgba(211, 225, 203, 0.7);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.journey-results > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+.journey-results svg {
+  color: #aafa8b;
+
+  font-size: 17px;
+}
+
+
+.journey-active-filter {
+  padding:
+    7px 11px;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.22);
+
+  border-radius: 999px;
+
+  color: #c9fdb5;
+
+  background:
+    rgba(105, 237, 58, 0.1);
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   TIMELINE
+========================================================= */
+
+.journey-page-timeline {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 26px;
+
+  padding-left: 82px;
+}
+
+
+.journey-page-timeline::before {
+  content: "";
+
+  position: absolute;
+
+  top: 28px;
+  bottom: 28px;
+
+  left: 27px;
+
+  width: 2px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(134, 246, 92, 0.7) 7%,
+      rgba(149, 250, 96, 0.42) 48%,
+      rgba(162, 252, 132, 0.28) 87%,
+      transparent
+    );
+
+  box-shadow:
+    0 0 15px
+    rgba(134, 246, 92, 0.18);
+}
+
+
+/* =========================================================
+   MOVING TIMELINE ENERGY
+========================================================= */
+
+.journey-timeline-energy {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: 26px;
+
+  z-index: 1;
+
+  width: 4px;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+
+.journey-timeline-energy::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  width: 4px;
+  height: 90px;
+
+  border-radius: 99px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #c9fdb5,
+      #95fa60,
+      transparent
+    );
+
+  filter:
+    drop-shadow(
+      0 0 7px
+      #86f65c
+    );
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   JOURNEY CARD
+========================================================= */
+
+.journey-page-card {
+  position: relative;
+}
+
+
+/* =========================================================
+   NODE
+========================================================= */
+
+.journey-page-dot {
+  position: absolute;
+
+  top: 29px;
+  left: -82px;
+
+  z-index: 4;
+
+  width: 56px;
+  height: 56px;
+}
+
+
+.journey-dot-icon {
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.38);
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(36, 65, 25, 0.97),
+      rgba(14, 23, 10, 0.97)
+    );
+
+  color: #c9fdb5;
+
+  box-shadow:
+    0 0 0 7px #05060d,
+    0 13px 32px
+    rgba(0, 0, 0, 0.34),
+    inset 0 0 22px
+    rgba(134, 246, 92, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+.journey-dot-icon svg {
+  font-size: 22px;
+}
+
+
+.journey-page-card:hover
+.journey-dot-icon {
+  transform:
+    scale(1.06)
+    rotate(-3deg);
+
+  border-color:
+    rgba(201, 253, 181, 0.65);
+}
+
+
+.journey-dot-pulse {
+  position: absolute;
+
+  inset: 3px;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.55);
+
+  border-radius: 17px;
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   CONNECTOR
+========================================================= */
+
+.journey-card-connector {
+  position: absolute;
+
+  top: 56px;
+  left: -27px;
+
+  width: 27px;
+  height: 1px;
+
+  overflow: hidden;
+
+  background:
+    rgba(134, 246, 92, 0.25);
+}
+
+
+.journey-card-connector span {
+  position: absolute;
+
+  top: 0;
+
+  width: 13px;
+  height: 1px;
+
+  background: #c9fdb5;
+
+  box-shadow:
+    0 0 8px
+    rgba(201, 253, 181, 0.8);
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   CARD INNER
+========================================================= */
+
+.journey-page-card-inner {
+  position: relative;
+
+  padding:
+    28px 30px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.09);
+
+  border-radius: 21px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(25, 38, 20, 0.72),
+      rgba(13, 21, 9, 0.82)
+    );
+
+  backdrop-filter:
+    blur(18px)
+    saturate(125%);
+
+  -webkit-backdrop-filter:
+    blur(18px)
+    saturate(125%);
+
+  box-shadow:
+    0 20px 60px
+    rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+.journey-page-card-inner::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 10%;
+
+  width: 50%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      rgba(201, 253, 181, 0.7),
+      transparent
+    );
+
+  opacity: 0.45;
+}
+
+
+.journey-page-card-inner::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0;
+
+  background:
+    linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.035) 45%,
+      transparent 65%
+    );
+
+  transform:
+    translateX(-100%);
+
+  pointer-events: none;
+}
+
+
+.journey-page-card:hover
+.journey-page-card-inner {
+  transform:
+    translateY(-5px);
+
+  border-color:
+    rgba(170, 250, 139, 0.25);
+
+  box-shadow:
+    0 28px 75px
+    rgba(0, 0, 0, 0.28);
+}
+
+
+.journey-page-card:hover
+.journey-page-card-inner::after {
+  animation:
+    journeyCardShine
+    1s ease;
+}
+
+
+@keyframes journeyCardShine {
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(100%);
+  }
+}
+
+
+/* =========================================================
+   CARD GLOW
+========================================================= */
+
+.journey-card-glow {
+  position: absolute;
+
+  top: -110px;
+  right: -100px;
+
+  width: 250px;
+  height: 250px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(105, 237, 58, 0.09);
+
+  filter:
+    blur(45px);
+
+  pointer-events: none;
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.journey-card-top {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 17px;
+}
+
+
+.journey-card-date {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color:
+    rgba(211, 225, 203, 0.7);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.journey-card-date > svg {
+  color: #aafa8b;
+
+  font-size: 17px;
+}
+
+
+.journey-card-year {
+  color: #c9fdb5;
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+
+.journey-date-divider {
+  color:
+    rgba(148, 163, 184, 0.42);
+}
+
+
+/* =========================================================
+   TYPE
+========================================================= */
+
+.journey-page-type {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding:
+    7px 11px;
+
+  border:
+    1px solid
+    rgba(134, 246, 92, 0.2);
+
+  border-radius: 999px;
+
+  background:
+    rgba(105, 237, 58, 0.09);
+
+  color: #c7feb4;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+}
+
+
+.journey-page-type svg {
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.journey-card-heading {
+  position: relative;
+
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 22px;
+}
+
+
+.journey-card-title-area {
+  min-width: 0;
+}
+
+
+.journey-card-heading h2 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size:
+    clamp(
+      23px,
+      2.4vw,
+      30px
+    );
+
+  font-weight: 780;
+
+  line-height: 1.2;
+
+  letter-spacing:
+    -0.025em;
+}
+
+
+.journey-card-subtitle {
+  margin:
+    8px 0 0;
+
+  color:
+    rgba(231, 240, 226, 0.76);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.journey-page-status {
+  flex-shrink: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding:
+    7px 11px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.07em;
+}
+
+
+.journey-page-status svg {
+  font-size: 15px;
+}
+
+
+.journey-page-status.ongoing {
+  color: #25db00;
+
+  border:
+    1px solid
+    rgba(134, 246, 92, 0.3);
+
+  background:
+    rgba(105, 237, 58, 0.12);
+}
+
+
+.journey-page-status.completed {
+  color: #3e8f00;
+
+  border:
+    1px solid
+    rgba(88, 185, 16, 0.28);
+
+  background:
+    rgba(88, 185, 16, 0.1);
+}
+
+
+/* =========================================================
+   ORGANIZATION
+========================================================= */
+
+.journey-card-organization {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 17px;
+
+  color:
+    rgba(211, 225, 203, 0.72);
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+.journey-card-organization strong {
+  color: #c7feb4;
+
+  font-weight: 700;
+}
+
+
+.journey-org-divider {
+  color:
+    rgba(170, 250, 139, 0.6);
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.journey-card-description {
+  position: relative;
+
+  max-width: 930px;
+
+  margin:
+    17px 0 0;
+
+  color:
+    rgba(231, 240, 226, 0.76);
+
+  font-size: 14px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.journey-card-tags {
+  position: relative;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 20px;
+}
+
+
+.journey-card-tags span {
+  padding:
+    7px 10px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.085);
+
+  border-radius: 8px;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+
+  color:
+    rgba(231, 240, 226, 0.74);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+
+.journey-card-tags span:hover {
+  color: #fff;
+
+  border-color:
+    rgba(170, 250, 139, 0.28);
+
+  background:
+    rgba(105, 237, 58, 0.1);
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.journey-card-actions {
+  position: relative;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 22px;
+}
+
+
+.journey-card-actions a {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 40px;
+
+  padding:
+    0 14px;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.25);
+
+  border-radius: 9px;
+
+  background:
+    rgba(105, 237, 58, 0.09);
+
+  color: #e1fed6;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.journey-card-actions a:hover {
+  border-color:
+    rgba(201, 253, 181, 0.45);
+
+  background:
+    rgba(105, 237, 58, 0.16);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.journey-page-empty {
+  min-height: 370px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  border:
+    1px dashed
+    rgba(170, 250, 139, 0.2);
+
+  border-radius: 22px;
+
+  background:
+    rgba(105, 237, 58, 0.035);
+
+  backdrop-filter:
+    blur(15px);
+}
+
+
+.journey-page-empty > svg {
+  color: #aafa8b;
+
+  font-size: 44px;
+}
+
+
+.journey-page-empty h3 {
+  margin:
+    15px 0
+    6px;
+
+  color: #f8fafc;
+
+  font-size: 22px;
+}
+
+
+.journey-page-empty p {
+  margin: 0;
+
+  color:
+    rgba(211, 225, 203, 0.7);
+
+  font-size: 14px;
+}
+
+
+.journey-page-empty button {
+  margin-top: 19px;
+
+  padding:
+    10px 15px;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.28);
+
+  border-radius: 9px;
+
+  background:
+    rgba(105, 237, 58, 0.12);
+
+  color: #e1fed6;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   ENDING
+========================================================= */
+
+.journey-page-ending {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 24px;
+
+  margin-top: 80px;
+
+  padding:
+    31px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.18);
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(105, 237, 58, 0.12),
+      rgba(102, 235, 37, 0.05),
+      rgba(19, 29, 15, 0.62)
+    );
+
+  backdrop-filter:
+    blur(18px);
+}
+
+
+.journey-page-ending::after {
+  content: "";
+
+  position: absolute;
+
+  top: -100px;
+  right: -80px;
+
+  width: 250px;
+  height: 250px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(134, 246, 92, 0.12);
+
+  filter:
+    blur(50px);
+
+  animation:
+    none;
+}
+
+
+.journey-ending-icon {
+  position: relative;
+
+  z-index: 1;
+
+  flex-shrink: 0;
+
+  width: 58px;
+  height: 58px;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.28);
+
+  border-radius: 16px;
+
+  background:
+    rgba(105, 237, 58, 0.12);
+
+  color: #c9fdb5;
+}
+
+
+.journey-ending-icon svg {
+  font-size: 27px;
+}
+
+
+.journey-page-ending > div:last-child {
+  position: relative;
+
+  z-index: 1;
+}
+
+
+.journey-page-ending span {
+  color: #aafa8b;
+
+  font-size: 12px;
+  font-weight: 850;
+
+  letter-spacing: 0.16em;
+}
+
+
+.journey-page-ending h2 {
+  margin:
+    7px 0;
+
+  color: #f8fafc;
+
+  font-size: 27px;
+
+  line-height: 1.2;
+}
+
+
+.journey-page-ending p {
+  margin: 0;
+
+  color:
+    rgba(211, 225, 203, 0.74);
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   CERTIFICATIONS
+========================================================= */
+
+.certifications-section {
+  position: relative;
+
+  margin-top: 110px;
+  padding-top: 68px;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.08);
+}
+
+
+.certifications-section::before {
+  content: "";
+
+  position: absolute;
+
+  top: -1px;
+  left: 0;
+
+  width: 190px;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      to right,
+      #69ed3a,
+      #95fa60,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   CERTIFICATION HEADING
+========================================================= */
+
+.certifications-heading {
+  margin-bottom: 38px;
+}
+
+
+.certifications-eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 13px;
+
+  color: #aafa8b;
+
+  font-size: 12px;
+  font-weight: 850;
+
+  letter-spacing: 0.18em;
+}
+
+
+.certifications-eyebrow svg {
+  font-size: 16px;
+}
+
+
+.certifications-title-row {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 42px;
+}
+
+
+.certifications-title-row h2 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size:
+    clamp(
+      36px,
+      4.3vw,
+      56px
+    );
+
+  font-weight: 820;
+
+  line-height: 1;
+
+  letter-spacing:
+    -0.045em;
+}
+
+
+.certifications-title-row h2 span {
+  background:
+    linear-gradient(
+      120deg,
+      #86f65c,
+      #95fa60,
+      #a2fc84
+    );
+
+  -webkit-background-clip:
+    text;
+
+  background-clip:
+    text;
+
+  color: transparent;
+}
+
+
+.certifications-title-row p {
+  max-width: 610px;
+
+  margin:
+    17px 0 0;
+
+  color:
+    rgba(211, 225, 203, 0.72);
+
+  font-size: 14px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   CERTIFICATION COUNT
+========================================================= */
+
+.certifications-count {
+  flex-shrink: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+}
+
+
+.certifications-count strong {
+  color: #c7feb4;
+
+  font-size: 38px;
+  font-weight: 850;
+
+  line-height: 1;
+}
+
+
+.certifications-count span {
+  margin-top: 7px;
+
+  color:
+    rgba(211, 225, 203, 0.65);
+
+  font-size: 12px;
+  font-weight: 750;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   CERTIFICATION GRID
+========================================================= */
+
+.certifications-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 19px;
+}
+
+
+/* =========================================================
+   CERTIFICATION CARD
+========================================================= */
+
+.certification-card {
+  position: relative;
+
+  min-height: 300px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 26px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.09);
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(25, 38, 19, 0.74),
+      rgba(11, 19, 8, 0.86)
+    );
+
+  backdrop-filter:
+    blur(18px);
+
+  box-shadow:
+    0 20px 58px
+    rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+.certification-card::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 12%;
+
+  width: 42%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      rgba(201, 253, 181, 0.65),
+      transparent
+    );
+}
+
+
+.certification-card-ambient {
+  position: absolute;
+
+  top: -110px;
+  right: -100px;
+
+  width: 250px;
+  height: 250px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(105, 237, 58, 0.1);
+
+  filter:
+    blur(45px);
+
+  animation:
+    none;
+
+  pointer-events: none;
+}
+
+
+.certification-card:hover {
+  transform:
+    translateY(-6px);
+
+  border-color:
+    rgba(170, 250, 139, 0.28);
+
+  box-shadow:
+    0 30px 75px
+    rgba(0, 0, 0, 0.27);
+}
+
+
+/* =========================================================
+   CERT TOP
+========================================================= */
+
+.certification-card-top {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+
+.certification-icon {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.28);
+
+  border-radius: 14px;
+
+  background:
+    rgba(105, 237, 58, 0.12);
+
+  color: #c9fdb5;
+
+  box-shadow:
+    inset 0 0 20px
+    rgba(134, 246, 92, 0.07);
+}
+
+
+.certification-icon svg {
+  font-size: 22px;
+}
+
+
+.certification-year {
+  color: #c9fdb5;
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   CERT BODY
+========================================================= */
+
+.certification-card-body {
+  position: relative;
+
+  margin-top: 22px;
+}
+
+
+.certification-issuer {
+  color: #aafa8b;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.11em;
+}
+
+
+.certification-card h3 {
+  margin:
+    9px 0 0;
+
+  color: #f8fafc;
+
+  font-size: 23px;
+  font-weight: 760;
+
+  line-height: 1.3;
+}
+
+
+.certification-date {
+  margin:
+    8px 0 0;
+
+  color:
+    rgba(211, 225, 203, 0.65);
+
+  font-size: 12px;
+}
+
+
+.certification-description {
+  margin:
+    15px 0 0;
+
+  color:
+    rgba(231, 240, 226, 0.74);
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   CERT SKILLS
+========================================================= */
+
+.certification-skills {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 17px;
+}
+
+
+.certification-skills span {
+  padding:
+    6px 9px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.085);
+
+  border-radius: 7px;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+
+  color:
+    rgba(231, 240, 226, 0.72);
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+/* =========================================================
+   CERT ACTIONS
+========================================================= */
+
+.certification-actions {
+  position: relative;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin-top: auto;
+
+  padding-top: 22px;
+}
+
+
+.certification-actions a {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  min-height: 40px;
+
+  padding:
+    0 13px;
+
+  border:
+    1px solid
+    rgba(170, 250, 139, 0.25);
+
+  border-radius: 9px;
+
+  background:
+    rgba(105, 237, 58, 0.09);
+
+  color: #e1fed6;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.certification-actions a:hover {
+  transform:
+    translateY(-2px);
+
+  border-color:
+    rgba(201, 253, 181, 0.42);
+
+  background:
+    rgba(105, 237, 58, 0.16);
+}
+
+
+.certificate-view-btn {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(105, 237, 58, 0.2),
+      rgba(122, 246, 59, 0.09)
+    ) !important;
+}
+
+
+/* =========================================================
+   CERT EMPTY
+========================================================= */
+
+.certifications-empty {
+  min-height: 240px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  border:
+    1px dashed
+    rgba(170, 250, 139, 0.2);
+
+  border-radius: 20px;
+
+  background:
+    rgba(105, 237, 58, 0.035);
+}
+
+
+.certifications-empty svg {
+  color: #c9fdb5;
+
+  font-size: 38px;
+}
+
+
+.certifications-empty h3 {
+  margin:
+    13px 0
+    5px;
+
+  color: #f8fafc;
+
+  font-size: 20px;
+}
+
+
+.certifications-empty p {
+  margin: 0;
+
+  color:
+    rgba(211, 225, 203, 0.68);
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   LIGHT THEME
+========================================================= */
+
+html[data-theme="light"]
+.journey-page,
+.light
+.journey-page {
+  color: #203317;
+
+  background:
+    radial-gradient(
+      circle at 5% 8%,
+      rgba(134, 246, 92, 0.2),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 92% 22%,
+      rgba(126, 248, 56, 0.2),
+      transparent 29%
+    ),
+    radial-gradient(
+      circle at 24% 68%,
+      rgba(236, 72, 153, 0.12),
+      transparent 29%
+    ),
+    radial-gradient(
+      circle at 88% 82%,
+      rgba(142, 241, 99, 0.15),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #f8f7ff,
+      #f6fff1 46%,
+      #fff7fc
+    );
+}
+
+
+/* LIGHT GRID */
+
+html[data-theme="light"]
+.journey-bg-grid,
+.light
+.journey-bg-grid {
+  opacity: 0.52;
+
+  background-image:
+    linear-gradient(
+      rgba(105, 237, 58, 0.1) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(122, 246, 59, 0.09) 1px,
+      transparent 1px
+    );
+}
+
+
+/* LIGHT AURORAS */
+
+html[data-theme="light"]
+.journey-bg-aurora-one,
+.light
+.journey-bg-aurora-one {
+  background:
+    rgba(134, 246, 92, 0.34);
+
+  opacity: 0.48;
+}
+
+
+html[data-theme="light"]
+.journey-bg-aurora-two,
+.light
+.journey-bg-aurora-two {
+  background:
+    rgba(94, 233, 14, 0.3);
+
+  opacity: 0.45;
+}
+
+
+html[data-theme="light"]
+.journey-bg-aurora-three,
+.light
+.journey-bg-aurora-three {
+  background:
+    rgba(236, 72, 153, 0.22);
+
+  opacity: 0.42;
+}
+
+
+/* HERO */
+
+html[data-theme="light"]
+.journey-page-hero,
+.light
+.journey-page-hero {
+  border-color:
+    rgba(142, 241, 99, 0.12);
+}
+
+
+html[data-theme="light"]
+.journey-page-grid,
+.light
+.journey-page-grid {
+  opacity: 0.38;
+
+  background-image:
+    linear-gradient(
+      rgba(105, 237, 58, 0.1) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(94, 233, 14, 0.09) 1px,
+      transparent 1px
+    );
+}
+
+
+html[data-theme="light"]
+.journey-orb-one,
+.light
+.journey-orb-one {
+  background:
+    rgba(134, 246, 92, 0.3);
+}
+
+
+html[data-theme="light"]
+.journey-orb-two,
+.light
+.journey-orb-two {
+  background:
+    rgba(94, 233, 14, 0.25);
+}
+
+
+/* CLOCK */
+
+html[data-theme="light"]
+.journey-hero-clock,
+.light
+.journey-hero-clock {
+  opacity: 0.28;
+}
+
+
+html[data-theme="light"]
+.journey-clock-ring-outer,
+.light
+.journey-clock-ring-outer {
+  border-color:
+    rgba(87, 217, 40, 0.3);
+}
+
+
+html[data-theme="light"]
+.journey-clock-ring-outer::before,
+.light
+.journey-clock-ring-outer::before {
+  border-color:
+    rgba(73, 199, 2, 0.28);
+}
+
+
+html[data-theme="light"]
+.journey-clock-ring-inner,
+.light
+.journey-clock-ring-inner {
+  border-color:
+    rgba(219, 39, 119, 0.22);
+}
+
+
+html[data-theme="light"]
+.journey-clock-ring-outer span,
+.light
+.journey-clock-ring-outer span {
+  background: #f8f7ff;
+
+  border-color: #69ed3a;
+}
+
+
+/* TEXT */
+
+html[data-theme="light"]
+.journey-page-hero h1,
+.light
+.journey-page-hero h1,
+
+html[data-theme="light"]
+.journey-card-heading h2,
+.light
+.journey-card-heading h2,
+
+html[data-theme="light"]
+.journey-page-ending h2,
+.light
+.journey-page-ending h2,
+
+html[data-theme="light"]
+.certifications-title-row h2,
+.light
+.certifications-title-row h2,
+
+html[data-theme="light"]
+.certification-card h3,
+.light
+.certification-card h3,
+
+html[data-theme="light"]
+.journey-page-empty h3,
+.light
+.journey-page-empty h3 {
+  color: #1b2716;
+}
+
+
+html[data-theme="light"]
+.journey-page-hero-inner > p,
+.light
+.journey-page-hero-inner > p {
+  color: #545d73;
+}
+
+
+html[data-theme="light"]
+.journey-page-back,
+.light
+.journey-page-back {
+  color: #525c72;
+}
+
+
+/* STATS */
+
+html[data-theme="light"]
+.journey-page-stats,
+.light
+.journey-page-stats {
+  border-color:
+    rgba(142, 241, 99, 0.16);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.66),
+      rgba(246, 255, 243, 0.48),
+      rgba(244, 255, 239, 0.5)
+    );
+
+  box-shadow:
+    0 25px 70px
+    rgba(142, 241, 99, 0.1);
+
+  backdrop-filter:
+    blur(25px)
+    saturate(150%);
+}
+
+
+html[data-theme="light"]
+.journey-page-stats strong,
+.light
+.journey-page-stats strong {
+  background:
+    linear-gradient(
+      135deg,
+      #3d951d,
+      #69ed3a,
+      #66eb25
+    );
+
+  -webkit-background-clip:
+    text;
+
+  background-clip:
+    text;
+
+  color: transparent;
+}
+
+
+html[data-theme="light"]
+.journey-page-stats span,
+.light
+.journey-page-stats span {
+  color: #596176;
+}
+
+
+/* CONTROLS */
+
+html[data-theme="light"]
+.journey-page-controls,
+.light
+.journey-page-controls {
+  border-color:
+    rgba(142, 241, 99, 0.16);
+
+  background:
+    rgba(255, 255, 255, 0.62);
+
+  box-shadow:
+    0 18px 55px
+    rgba(117, 229, 70, 0.1);
+
+  backdrop-filter:
+    blur(25px)
+    saturate(160%);
+}
+
+
+html[data-theme="light"]
+.journey-page-filters button,
+.light
+.journey-page-filters button {
+  border-color:
+    rgba(142, 241, 99, 0.12);
+
+  background:
+    rgba(255, 255, 255, 0.5);
+
+  color: #555e73;
+}
+
+
+html[data-theme="light"]
+.journey-page-filters button:hover,
+.light
+.journey-page-filters button:hover {
+  color: #48b621;
+
+  border-color:
+    rgba(105, 237, 58, 0.25);
+
+  background:
+    rgba(134, 246, 92, 0.09);
+}
+
+
+html[data-theme="light"]
+.journey-page-filters button.active,
+.light
+.journey-page-filters button.active {
+  color: #fff;
+
+  border-color:
+    rgba(105, 237, 58, 0.28);
+
+  background:
+    linear-gradient(
+      135deg,
+      #69ed3a,
+      #8ef163,
+      #7af63b
+    );
+
+  box-shadow:
+    0 8px 20px
+    rgba(142, 241, 99, 0.18);
+}
+
+
+/* SEARCH */
+
+html[data-theme="light"]
+.journey-page-search,
+.light
+.journey-page-search {
+  border-color:
+    rgba(142, 241, 99, 0.13);
+
+  background:
+    rgba(255, 255, 255, 0.62);
+}
+
+
+html[data-theme="light"]
+.journey-page-search input,
+.light
+.journey-page-search input {
+  color: #283820;
+}
+
+
+html[data-theme="light"]
+.journey-page-search input::placeholder,
+.light
+.journey-page-search input::placeholder {
+  color: #858ca0;
+}
+
+
+html[data-theme="light"]
+.journey-results,
+.light
+.journey-results {
+  color: #60687c;
+}
+
+
+/* TIMELINE CARD */
+
+html[data-theme="light"]
+.journey-page-card-inner,
+.light
+.journey-page-card-inner {
+  border-color:
+    rgba(142, 241, 99, 0.15);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.67),
+      rgba(246, 255, 243, 0.53) 48%,
+      rgba(244, 255, 239, 0.5)
+    );
+
+  box-shadow:
+    0 20px 55px
+    rgba(117, 229, 70, 0.09);
+
+  backdrop-filter:
+    blur(22px)
+    saturate(155%);
+}
+
+
+html[data-theme="light"]
+.journey-page-card:nth-of-type(3n + 1)
+.journey-page-card-inner,
+.light
+.journey-page-card:nth-of-type(3n + 1)
+.journey-page-card-inner {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.72),
+      rgba(239, 254, 233, 0.58),
+      rgba(244, 255, 239, 0.48)
+    );
+}
+
+
+html[data-theme="light"]
+.journey-page-card:nth-of-type(3n + 2)
+.journey-page-card-inner,
+.light
+.journey-page-card:nth-of-type(3n + 2)
+.journey-page-card-inner {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.72),
+      rgba(235, 254, 224, 0.58),
+      rgba(237, 255, 232, 0.45)
+    );
+}
+
+
+html[data-theme="light"]
+.journey-page-card:nth-of-type(3n)
+.journey-page-card-inner,
+.light
+.journey-page-card:nth-of-type(3n)
+.journey-page-card-inner {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.72),
+      rgba(252, 231, 243, 0.5),
+      rgba(243, 255, 238, 0.56)
+    );
+}
+
+
+html[data-theme="light"]
+.journey-page-card:hover
+.journey-page-card-inner,
+.light
+.journey-page-card:hover
+.journey-page-card-inner {
+  border-color:
+    rgba(105, 237, 58, 0.3);
+
+  box-shadow:
+    0 28px 75px
+    rgba(142, 241, 99, 0.14);
+}
+
+
+/* DOT */
+
+html[data-theme="light"]
+.journey-dot-icon,
+.light
+.journey-dot-icon {
+  border-color:
+    rgba(105, 237, 58, 0.24);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(239, 254, 233, 0.94)
+    );
+
+  color: #69ed3a;
+
+  box-shadow:
+    0 0 0 7px
+    rgba(247, 247, 255, 0.96),
+    0 13px 30px
+    rgba(142, 241, 99, 0.12);
+}
+
+
+/* CARD TEXT */
+
+html[data-theme="light"]
+.journey-card-date,
+.light
+.journey-card-date {
+  color: #687086;
+}
+
+
+html[data-theme="light"]
+.journey-card-year,
+.light
+.journey-card-year {
+  color: #57d928;
+}
+
+
+html[data-theme="light"]
+.journey-page-type,
+.light
+.journey-page-type {
+  border-color:
+    rgba(105, 237, 58, 0.16);
+
+  background:
+    rgba(134, 246, 92, 0.08);
+
+  color: #57d928;
+}
+
+
+html[data-theme="light"]
+.journey-card-subtitle,
+.light
+.journey-card-subtitle {
+  color: #596176;
+}
+
+
+html[data-theme="light"]
+.journey-card-organization,
+.light
+.journey-card-organization {
+  color: #626a7d;
+}
+
+
+html[data-theme="light"]
+.journey-card-organization strong,
+.light
+.journey-card-organization strong {
+  color: #57d928;
+}
+
+
+html[data-theme="light"]
+.journey-card-description,
+.light
+.journey-card-description {
+  color: #525b70;
+}
+
+
+/* TAGS */
+
+html[data-theme="light"]
+.journey-card-tags span,
+.light
+.journey-card-tags span {
+  border-color:
+    rgba(142, 241, 99, 0.13);
+
+  background:
+    rgba(255, 255, 255, 0.55);
+
+  color: #545d72;
+}
+
+
+/* ENDING */
+
+html[data-theme="light"]
+.journey-page-ending,
+.light
+.journey-page-ending {
+  border-color:
+    rgba(142, 241, 99, 0.16);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(239, 254, 233, 0.68),
+      rgba(235, 254, 224, 0.56),
+      rgba(252, 231, 243, 0.45)
+    );
+
+  box-shadow:
+    0 20px 55px
+    rgba(142, 241, 99, 0.08);
+}
+
+
+html[data-theme="light"]
+.journey-page-ending p,
+.light
+.journey-page-ending p {
+  color: #596176;
+}
+
+
+html[data-theme="light"]
+.journey-ending-icon,
+.light
+.journey-ending-icon {
+  border-color:
+    rgba(105, 237, 58, 0.18);
+
+  background:
+    rgba(255, 255, 255, 0.5);
+
+  color: #69ed3a;
+}
+
+
+/* CERT SECTION */
+
+html[data-theme="light"]
+.certifications-section,
+.light
+.certifications-section {
+  border-color:
+    rgba(142, 241, 99, 0.13);
+}
+
+
+html[data-theme="light"]
+.certifications-title-row p,
+.light
+.certifications-title-row p {
+  color: #596176;
+}
+
+
+html[data-theme="light"]
+.certifications-count span,
+.light
+.certifications-count span {
+  color: #6c7488;
+}
+
+
+html[data-theme="light"]
+.certifications-count strong,
+.light
+.certifications-count strong {
+  color: #69ed3a;
+}
+
+
+/* CERT CARDS */
+
+html[data-theme="light"]
+.certification-card,
+.light
+.certification-card {
+  border-color:
+    rgba(142, 241, 99, 0.15);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.68),
+      rgba(246, 255, 243, 0.56),
+      rgba(244, 255, 239, 0.48)
+    );
+
+  box-shadow:
+    0 20px 55px
+    rgba(117, 229, 70, 0.09);
+
+  backdrop-filter:
+    blur(22px)
+    saturate(155%);
+}
+
+
+html[data-theme="light"]
+.certification-card:nth-child(even),
+.light
+.certification-card:nth-child(even) {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.68),
+      rgba(235, 254, 224, 0.54),
+      rgba(252, 231, 243, 0.45)
+    );
+}
+
+
+html[data-theme="light"]
+.certification-card:hover,
+.light
+.certification-card:hover {
+  border-color:
+    rgba(105, 237, 58, 0.27);
+
+  box-shadow:
+    0 28px 70px
+    rgba(142, 241, 99, 0.13);
+}
+
+
+html[data-theme="light"]
+.certification-icon,
+.light
+.certification-icon {
+  border-color:
+    rgba(105, 237, 58, 0.2);
+
+  background:
+    rgba(134, 246, 92, 0.09);
+
+  color: #69ed3a;
+}
+
+
+html[data-theme="light"]
+.certification-year,
+.light
+.certification-year,
+
+html[data-theme="light"]
+.certification-issuer,
+.light
+.certification-issuer {
+  color: #57d928;
+}
+
+
+html[data-theme="light"]
+.certification-date,
+.light
+.certification-date {
+  color: #6d7589;
+}
+
+
+html[data-theme="light"]
+.certification-description,
+.light
+.certification-description {
+  color: #555e72;
+}
+
+
+html[data-theme="light"]
+.certification-skills span,
+.light
+.certification-skills span {
+  border-color:
+    rgba(142, 241, 99, 0.13);
+
+  background:
+    rgba(255, 255, 255, 0.56);
+
+  color: #555e72;
+}
+
+
+html[data-theme="light"]
+.certification-actions a,
+.light
+.certification-actions a,
+
+html[data-theme="light"]
+.journey-card-actions a,
+.light
+.journey-card-actions a {
+  border-color:
+    rgba(105, 237, 58, 0.18);
+
+  background:
+    rgba(134, 246, 92, 0.08);
+
+  color: #57d928;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .journey-page-hero {
+    min-height: 630px;
+
+    padding:
+      135px 20px
+      80px;
+  }
+
+
+  .journey-hero-clock {
+    width: 480px;
+    height: 480px;
+  }
+
+
+  .journey-page-controls {
+    top: 80px;
+
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+
+  .journey-page-search {
+    flex-basis: auto;
+
+    width: 100%;
+  }
+
+
+  .certifications-title-row {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 24px;
+  }
+
+
+  .certifications-count {
+    align-items: flex-start;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .journey-page-hero {
+    min-height: auto;
+
+    padding:
+      120px 16px
+      65px;
+  }
+
+
+  .journey-page-back {
+    top: -37px;
+
+    font-size: 13px;
+  }
+
+
+  .journey-page-eyebrow {
+    gap: 8px;
+
+    font-size: 12px;
+
+    letter-spacing: 0.16em;
+  }
+
+
+  .journey-eyebrow-line {
+    width: 18px;
+  }
+
+
+  .journey-page-hero h1 {
+    font-size:
+      clamp(
+        46px,
+        14vw,
+        66px
+      );
+
+    line-height: 1;
+  }
+
+
+  .journey-page-hero-inner > p {
+    margin-top: 24px;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+  }
+
+
+  .journey-hero-clock {
+    width: 370px;
+    height: 370px;
+
+    opacity: 0.17;
+  }
+
+
+  .journey-clock-hand-one {
+    height: 88px;
+  }
+
+
+  .journey-clock-hand-two {
+    height: 62px;
+  }
+
+
+  /* STATS */
+
+  .journey-page-stats {
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    margin-top: 34px;
+  }
+
+
+  .journey-page-stats > div {
+    padding:
+      21px 10px;
+  }
+
+
+  .journey-page-stats > div:nth-child(2)::after {
+    display: none;
+  }
+
+
+  .journey-page-stats > div:nth-child(-n + 2) {
+    border-bottom:
+      1px solid
+      rgba(134, 246, 92, 0.1);
+  }
+
+
+  .journey-page-stats strong {
+    font-size: 28px;
+  }
+
+
+  .journey-page-stats span {
+    font-size: 12px;
+  }
+
+
+  /* CONTENT */
+
+  .journey-page-content {
+    padding:
+      38px 12px
+      85px;
+  }
+
+
+  .journey-page-controls {
+    top: 72px;
+
+    padding: 11px;
+
+    border-radius: 14px;
+  }
+
+
+  .journey-page-filters button {
+    padding:
+      9px 13px;
+
+    font-size: 12px;
+  }
+
+
+  .journey-page-search {
+    height: 43px;
+  }
+
+
+  .journey-page-search input {
+    font-size: 13px;
+  }
+
+
+  /* TIMELINE */
+
+  .journey-page-timeline {
+    padding-left: 0;
+
+    gap: 17px;
+  }
+
+
+  .journey-page-timeline::before,
+  .journey-timeline-energy {
+    display: none;
+  }
+
+
+  .journey-page-dot {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 48px;
+    height: 48px;
+
+    margin:
+      0 0 -8px
+      15px;
+  }
+
+
+  .journey-dot-icon {
+    border-radius: 14px;
+
+    box-shadow:
+      0 0 0 5px #05060d,
+      0 12px 25px
+      rgba(0, 0, 0, 0.25);
+  }
+
+
+  html[data-theme="light"]
+  .journey-dot-icon,
+  .light
+  .journey-dot-icon {
+    box-shadow:
+      0 0 0 5px
+      rgba(247, 247, 255, 0.95),
+      0 12px 25px
+      rgba(142, 241, 99, 0.1);
+  }
+
+
+  .journey-dot-icon svg {
+    font-size: 19px;
+  }
+
+
+  .journey-card-connector {
+    display: none;
+  }
+
+
+  /* CARD */
+
+  .journey-page-card-inner {
+    padding:
+      21px 18px;
+
+    border-radius: 17px;
+  }
+
+
+  .journey-card-top {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 11px;
+  }
+
+
+  .journey-card-date {
+    font-size: 12px;
+  }
+
+
+  .journey-card-year {
+    font-size: 13px;
+  }
+
+
+  .journey-page-type {
+    padding:
+      6px 9px;
+
+    font-size: 12px;
+  }
+
+
+  .journey-card-heading {
+    flex-direction: column;
+
+    gap: 13px;
+  }
+
+
+  .journey-card-heading h2 {
+    font-size: 22px;
+  }
+
+
+  .journey-card-subtitle {
+    font-size: 13px;
+  }
+
+
+  .journey-page-status {
+    align-self: flex-start;
+
+    font-size: 12px;
+  }
+
+
+  .journey-card-organization {
+    margin-top: 14px;
+
+    font-size: 12px;
+  }
+
+
+  .journey-card-description {
+    margin-top: 14px;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+  }
+
+
+  .journey-card-tags {
+    margin-top: 17px;
+  }
+
+
+  .journey-card-tags span {
+    font-size: 12px;
+  }
+
+
+  .journey-card-actions a {
+    font-size: 12px;
+  }
+
+
+  /* ENDING */
+
+  .journey-page-ending {
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 22px 19px;
+
+    margin-top: 55px;
+  }
+
+
+  .journey-ending-icon {
+    width: 47px;
+    height: 47px;
+
+    border-radius: 13px;
+  }
+
+
+  .journey-ending-icon svg {
+    font-size: 22px;
+  }
+
+
+  .journey-page-ending span {
+    font-size: 12px;
+  }
+
+
+  .journey-page-ending h2 {
+    font-size: 22px;
+  }
+
+
+  .journey-page-ending p {
+    font-size: 13px;
+  }
+
+
+  /* CERTIFICATIONS */
+
+  .certifications-section {
+    margin-top: 75px;
+
+    padding-top: 48px;
+  }
+
+
+  .certifications-heading {
+    margin-bottom: 27px;
+  }
+
+
+  .certifications-eyebrow {
+    font-size: 12px;
+  }
+
+
+  .certifications-title-row {
+    gap: 20px;
+  }
+
+
+  .certifications-title-row h2 {
+    font-size:
+      clamp(
+        32px,
+        10vw,
+        43px
+      );
+  }
+
+
+  .certifications-title-row p {
+    font-size: 13px;
+
+    line-height: 1.7;
+  }
+
+
+  .certifications-count strong {
+    font-size: 32px;
+  }
+
+
+  .certifications-count span {
+    font-size: 12px;
+  }
+
+
+  .certifications-grid {
+    grid-template-columns:
+      1fr;
+
+    gap: 15px;
+  }
+
+
+  .certification-card {
+    min-height: auto;
+
+    padding: 21px 19px;
+
+    border-radius: 17px;
+  }
+
+
+  .certification-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+
+  .certification-issuer {
+    font-size: 12px;
+  }
+
+
+  .certification-card h3 {
+    font-size: 21px;
+  }
+
+
+  .certification-date {
+    font-size: 12px;
+  }
+
+
+  .certification-description {
+    font-size: 13px;
+
+    line-height: 1.7;
+  }
+
+
+  .certification-skills span {
+    font-size: 12px;
+  }
+
+
+  .certification-actions a {
+    font-size: 12px;
+  }
+
+
+  /* REDUCE HUGE BACKGROUND ELEMENTS */
+
+  .journey-time-ring-one {
+    right: -310px;
+  }
+
+
+  .journey-time-ring-two {
+    left: -290px;
+  }
+
+
+  .journey-content-orbit {
+    opacity: 0.55;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .journey-page *,
+  .journey-page *::before,
+  .journey-page *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+  }
+
+}
+
+
+
+
+
+
+
+
+/* =========================================================
+   PERFORMANCE OPTIMIZATION LAYER
+   ---------------------------------------------------------
+   IMPORTANT:
+   - Existing UI unchanged
+   - Existing colors unchanged
+   - Existing animations unchanged
+   - Existing movement unchanged
+   - Existing background unchanged
+
+   This layer only helps browser rendering/painting.
+========================================================= */
+
+
+/* =========================================================
+   1. PAGE ISOLATION
+
+   Journey page ka painting/layout outside application
+   elements ko unnecessarily affect na kare.
+========================================================= */
+
+.journey-page {
+  isolation: isolate;
+
+  contain:
+    style;
+}
+
+
+/* =========================================================
+   2. BACKGROUND ISOLATION
+
+   Animated background ka paint scope page ke bahar
+   leak nahi karega.
+========================================================= */
+
+.journey-background {
+  contain:
+    layout
+    style
+    paint;
+}
+
+
+/* =========================================================
+   3. HERO ISOLATION
+========================================================= */
+
+.journey-page-hero {
+  contain:
+    layout
+    style
+    paint;
+}
+
+
+/* =========================================================
+   4. CONTENT VISIBILITY
+
+   Sabse important optimization.
+
+   Browser viewport se bahut neeche ke sections ko initially
+   fully paint nahi karega.
+
+   Scroll near karte hi browser automatically render karega.
+
+   DOM/data delete nahi hota.
+   UI change nahi hoti.
+========================================================= */
+
+.journey-page-content {
+  content-visibility: auto;
+
+  contain-intrinsic-size:
+    auto 3000px;
+}
+
+
+.certifications-section {
+  content-visibility: auto;
+
+  contain-intrinsic-size:
+    auto 900px;
+}
+
+
+/* =========================================================
+   5. INDIVIDUAL JOURNEY CARDS
+
+   Neeche ke cards browser ko immediately paint karne ki
+   zarurat nahi.
+
+   Especially long journey list par useful.
+========================================================= */
+
+.journey-page-card {
+  content-visibility: auto;
+
+  contain-intrinsic-size:
+    auto 320px;
+
+  contain:
+    layout
+    style
+    paint;
+}
+
+
+/* =========================================================
+   6. CERTIFICATION CARDS
+========================================================= */
+
+.certification-card {
+  content-visibility: auto;
+
+  contain-intrinsic-size:
+    auto 300px;
+
+  contain:
+    layout
+    style
+    paint;
+}
+
+
+/* =========================================================
+   7. ENDING CARD
+========================================================= */
+
+.journey-page-ending {
+  content-visibility: auto;
+
+  contain-intrinsic-size:
+    auto 150px;
+}
+
+
+/* =========================================================
+   8. EMPTY STATE
+========================================================= */
+
+.journey-page-empty {
+  contain:
+    layout
+    style
+    paint;
+}
+
+
+/* =========================================================
+   9. GPU-FRIENDLY ANIMATED ELEMENTS
+
+   NOTE:
+   Har animated element par will-change nahi laga rahe.
+
+   Too many permanent compositor layers bhi performance
+   kharab kar sakti hain.
+
+   Sirf major continuous moving elements.
+========================================================= */
+
+.journey-bg-grid,
+.journey-time-ring,
+.journey-hero-clock,
+.journey-clock-ring,
+.journey-clock-hand,
+.journey-content-orbit {
+  backface-visibility: hidden;
+
+  transform-style:
+    preserve-3d;
+}
+
+
+/* =========================================================
+   10. LARGE AURORAS
+
+   Existing blur exactly same.
+
+   translateZ(0) browser ko compositor path choose karne
+   me help kar sakta hai without changing visual.
+========================================================= */
+
+.journey-bg-aurora,
+.journey-orb {
+  backface-visibility: hidden;
+
+  transform:
+    translateZ(0);
+}
+
+
+/* IMPORTANT
+
+   journey-bg-aurora animations apna transform animate karti
+   hain, isliye permanent will-change avoid kiya hai.
+
+   Existing CSS ke:
+
+   .journey-bg-aurora {
+      will-change: transform;
+   }
+
+   ko override kar rahe hain.
+*/
+
+.journey-bg-aurora {
+  will-change:
+    auto;
+}
+
+
+/* =========================================================
+   11. PARTICLES
+========================================================= */
+
+.journey-time-particle {
+  backface-visibility: hidden;
+}
+
+
+/* =========================================================
+   12. TIMELINE ENERGY
+========================================================= */
+
+.journey-timeline-energy {
+  contain:
+    layout
+    style
+    paint;
+}
+
+
+.journey-timeline-energy::after {
+  backface-visibility: hidden;
+}
+
+
+/* =========================================================
+   13. CARD INNER ISOLATION
+
+   Hover transform/glow ka repaint neighboring cards par
+   unnecessary propagate nahi karega.
+========================================================= */
+
+.journey-page-card-inner {
+  contain:
+    layout
+    style
+    paint;
+
+  backface-visibility:
+    hidden;
+}
+
+
+/* =========================================================
+   14. CARD GLOW
+========================================================= */
+
+.journey-card-glow,
+.certification-card-ambient {
+  backface-visibility:
+    hidden;
+}
+
+
+/* =========================================================
+   15. TIMELINE
+
+   Timeline ke internal layout/painting ko isolate karta hai.
+========================================================= */
+
+.journey-page-timeline {
+  contain:
+    layout
+    style;
+}
+
+
+/* =========================================================
+   16. FILTER CONTROLS
+
+   Sticky controls ko compositor hint.
+
+   IMPORTANT:
+   transform add nahi kar rahe because sticky positioning
+   ke behavior ko affect nahi karna.
+========================================================= */
+
+.journey-page-controls {
+  backface-visibility:
+    hidden;
+}
+
+
+/* =========================================================
+   17. HOVER PERFORMANCE
+
+   will-change permanent nahi.
+
+   User hover kare tab temporarily compositor hint.
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .journey-page-card:hover
+  .journey-page-card-inner {
+    will-change:
+      transform;
+  }
+
+
+  .journey-page-card:hover
+  .journey-dot-icon {
+    will-change:
+      transform;
+  }
+
+
+  .certification-card:hover {
+    will-change:
+      transform;
+  }
+
+
+  .journey-page-back:hover {
+    will-change:
+      transform;
+  }
+
+}
+
+
+/* =========================================================
+   18. IMAGE / SVG SAFETY
+========================================================= */
+
+.journey-page svg {
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   19. MOBILE PERFORMANCE
+
+   Design/effects remove nahi kar rahe.
+
+   Smaller viewport par browser containment stronger.
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .journey-page-card {
+    contain-intrinsic-size:
+      auto 390px;
+  }
+
+
+  .certification-card {
+    contain-intrinsic-size:
+      auto 360px;
+  }
+
+
+  .journey-page-ending {
+    contain-intrinsic-size:
+      auto 190px;
+  }
+
+
+  .certifications-section {
+    contain-intrinsic-size:
+      auto 1200px;
+  }
+
+}
+
+
+/* =========================================================
+   20. REDUCED MOTION
+
+   Tumhara existing reduced-motion block already present hai.
+
+   Ye sirf content visibility ko intact rakhega.
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .journey-page-content,
+  .journey-page-card,
+  .certifications-section,
+  .certification-card,
+  .journey-page-ending {
+    content-visibility:
+      auto;
+  }
+
+}

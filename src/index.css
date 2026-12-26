@@ -1,0 +1,138 @@
+/* =========================================================
+   SARTHAK PORTFOLIO — INDEX.CSS
+   Global Theme + Continuous Animated Atmosphere
+   ========================================================= */
+
+
+/* =========================================================
+   IMPORT DESIGN SYSTEM
+   ========================================================= */
+
+@import "./styles/variables.css";
+@import "./styles/globals.css";
+
+
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+html {
+  background: var(--page-bg);
+}
+
+
+body {
+  position: relative;
+
+  min-width: 320px;
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  background: var(--page-bg);
+}
+
+
+#root {
+  position: relative;
+
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   APP
+   ========================================================= */
+
+.app {
+  position: relative;
+
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  background: transparent;
+}
+
+
+/* =========================================================
+   CONTENT LAYER
+   ========================================================= */
+
+.app-content {
+  position: relative;
+
+  z-index: 1;
+
+  width: 100%;
+  min-height: 100vh;
+}
+
+
+/* =========================================================
+   SECTION BACKGROUND BLENDING
+   ========================================================= */
+
+main {
+  position: relative;
+
+  z-index: 1;
+
+  width: 100%;
+
+  background: transparent;
+}
+
+
+main > section {
+  position: relative;
+
+  isolation: isolate;
+}
+
+
+/* subtle separator between large sections */
+
+main > section:not(:first-child)::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  width:
+    min(
+      calc(
+        100% -
+        (var(--container-padding) * 2)
+      ),
+      var(--container-width)
+    );
+
+  height: 1px;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--divider) 15%,
+      var(--divider) 85%,
+      transparent
+    );
+
+  transform:
+    translateX(-50%);
+}
+
+

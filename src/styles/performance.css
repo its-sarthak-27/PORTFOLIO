@@ -1,0 +1,68 @@
+html {scroll-behavior:auto!important}
+.navbar,.navbar-mobile-menu {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.navbar {box-shadow:0 10px 26px rgba(0,0,0,.17)!important;background:rgba(5,10,18,.96)!important;transition:border-color .2s,background-color .2s!important}
+html[data-theme="light"] .navbar {background:rgba(250,252,247,.97)!important;box-shadow:0 9px 25px rgba(45,60,35,.09)!important}
+.navbar-link__line {left:50%!important;bottom:4px!important;width:24px!important;height:2px!important;transform:translateX(-50%)!important;background:var(--lime)!important;box-shadow:0 0 5px rgba(var(--lime-rgb),.35)!important;pointer-events:none}
+html[data-theme="light"] .navbar-link__line {background:#548b10!important}
+.navbar-link__dot {transform:translateY(-50%)!important;pointer-events:none}
+.hero-background {background:radial-gradient(ellipse at 70% 37%,rgba(117,87,255,.075),transparent 48%),radial-gradient(ellipse at 85% 84%,rgba(157,255,0,.10),transparent 42%)}
+.about-atmosphere {background:radial-gradient(ellipse at 24% 39%,rgba(128,92,255,.09),transparent 45%),radial-gradient(ellipse at 10% 64%,rgba(157,255,0,.065),transparent 40%)}
+:is(.hero-section,.about) * {will-change:auto!important}
+:is(.hero-section,.about) :is(.hero-feature-card,.hero-terminal,.hero-social-button,.about-card,.about-badge,.about-button--secondary) {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-feature-card,.hero-social-button,.hero-terminal {background:var(--glass-strong)!important;box-shadow:0 7px 19px var(--shadow)!important}
+.about-card {box-shadow:0 6px 16px rgba(0,0,0,.10)!important}
+html[data-theme="light"] .about-card {box-shadow:0 6px 16px rgba(35,55,25,.08)!important}
+:is(.hero-background__glow,.hero-orbit__core-green,.hero-orbit__core-violet,.hero-orbit__core-blue,.hero-portrait-lighting__green,.hero-portrait-lighting__violet,.hero-portrait-lighting__floor),.about-card::after{filter:none!important}
+.about::after,.about-visual__mouse-glow,.about-visual__foreground-glow {display:none!important}
+.about-visual,.about-portrait-frame {perspective:none!important;transform-style:flat!important}
+.about-portrait-frame {transition:none!important}
+.about-portrait,.about-visual:hover .about-portrait {transform:none!important;filter:none!important}
+.hero-portrait__image {filter:none!important}
+.hero-orbit-svg,.hero-background__energy,.hero-front-orbit {filter:none!important}
+.about-visual__halo-core {box-shadow:inset 0 0 25px rgba(var(--purple-rgb),.1),0 0 18px rgba(var(--lime-rgb),.07)!important}
+@media(min-width:1051px){
+ [data-home-section="about"] > #about {min-height:100svh!important;padding:92px 0 25px!important;display:flex;align-items:center;box-sizing:border-box}
+ .about-container {width:min(calc(100% - 72px),1300px)!important}
+ .about-layout {grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr)!important;gap:clamp(24px,4vw,58px)!important}
+ .about-visual {min-height:0!important;height:clamp(340px,60vh,530px)!important}
+ .about-portrait-frame {inset:4% 7% 4%!important}
+ .about-portrait-float {width:100%!important;height:100%!important;left:50%!important;bottom:0!important}
+ .about-portrait {object-fit:contain!important;object-position:center bottom!important}
+ .about-badge {min-height:32px!important;margin-bottom:13px!important;padding:0 12px!important}
+ .about-title {margin-bottom:15px!important}
+ [data-home-section="about"] #about .about-title h2 {font-size:clamp(29px,3.25vw,46px)!important;line-height:1.07!important}
+ .about-description {font-size:clamp(14px,1.13vw,16px)!important;line-height:1.6!important;margin:0 0 17px!important}
+ .about-cards {gap:9px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .about-card {min-height:0!important;padding:13px 9px!important;border-radius:15px!important}
+ .about-card__icon {margin:0 0 8px!important;width:34px!important;height:34px!important}
+ .about-card__icon svg {width:22px!important;height:22px!important}
+ .about-card h3 {font-size:14px!important;line-height:1.3!important;margin:0 0 6px!important}
+ .about-card p {font-size:12px!important;line-height:1.5!important}
+ .about-actions {margin-top:16px!important}
+ .about-actions__line {margin-bottom:12px!important}
+ .about-button {min-width:155px!important;min-height:43px!important;padding:0 14px!important;gap:16px!important}
+}
+@media(max-width:1050px){
+ .about-visual {min-height:0!important;height:clamp(330px,68vw,470px)!important}
+ .about-portrait-float {width:100%!important;height:100%!important;left:50%!important;bottom:0!important}
+ .about-portrait {object-fit:contain!important;object-position:center bottom!important}
+ .about-card{min-height:0!important;padding:16px!important}
+ .about-card__icon {margin-bottom:10px!important}
+ .about-description {margin-bottom:20px!important}
+}
+/* Preserve measured geometry while skipping offscreen paint in the two sections without fixed viewers. */
+#home,[data-home-section="about"] > #about {content-visibility:auto!important;contain-intrinsic-block-size:auto 100svh!important}
+[data-performance="lite"] :is(.hero-background__dots,.hero-background__right-energy,.hero-orbit-dots,.hero-geometry,.hero-orbit-particles,.about-geometry,.about-bg-orbit,.about-visual__dots,.about-diamond,.about-node,.hero-portrait-energy) {display:none!important}
+[data-performance="lite"] :is(.hero-section,.about,.photography-section) * {box-shadow:none!important;text-shadow:none!important;filter:none!important}
+[data-performance="lite"] :is(.hero-section,.about,.photography-section) :is(button,a,article) {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Radial gradients avoid abrupt circular cutoffs without a large blur surface. */
+.about-visual__halo-green {background:radial-gradient(circle,rgba(var(--lime-rgb),.19),transparent 70%)!important}
+.about-visual__halo-purple {background:radial-gradient(circle,rgba(var(--purple-rgb),.19),transparent 70%)!important}
+/* A one-viewport desktop section already has a minimum border-box height.
+   Do not add another full viewport of intrinsic content above its padding. */
+@media(min-width:1051px){
+  [data-home-section="about"] > #about {contain-intrinsic-block-size:auto 0px!important}
+}
+@media(max-width:1050px){
+  #home,[data-home-section="about"] > #about {content-visibility:visible!important;contain-intrinsic-size:none!important}
+}

@@ -1,0 +1,2168 @@
+/* =========================================================
+   PHOTOGRAPHY — VISUAL STORIES
+========================================================= */
+
+.photography-section {
+  --photo-bg: #05070b;
+  --photo-bg-2: #0c1408;
+
+  --photo-white: #f3f5f7;
+  --photo-muted: #8b96a5;
+
+  --photo-blue: #a6ff73;
+  --photo-blue-soft: #7ef838;
+
+  --photo-amber: #ffb35c;
+  --photo-amber-soft: #f59e0b;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 105px 0 85px;
+
+  overflow: hidden;
+
+  color: var(--photo-white);
+
+  background:
+    radial-gradient(
+      circle at 14% 22%,
+      rgba(126, 248, 56, 0.08),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 88% 68%,
+      rgba(245, 158, 11, 0.055),
+      transparent 28%
+    ),
+    linear-gradient(
+      180deg,
+      #040609 0%,
+      #091006 45%,
+      #040609 100%
+    );
+
+  content-visibility: auto;
+
+  contain-intrinsic-size:
+    auto 1000px;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.photography-container {
+  position: relative;
+  z-index: 10;
+
+  width: min(1180px, 91%);
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   TOP LINE
+========================================================= */
+
+.photography-top-line {
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  width: min(1180px, 88%);
+  height: 1px;
+
+  transform: translateX(-50%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(166, 255, 115, 0.12),
+      rgba(166, 255, 115, 0.7),
+      rgba(255, 179, 92, 0.32),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.photography-grid {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -10;
+
+  pointer-events: none;
+
+  opacity: 0.32;
+
+  background-image:
+    linear-gradient(
+      rgba(166, 255, 115, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(166, 255, 115, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    64px 64px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   VIGNETTE
+========================================================= */
+
+.photography-vignette {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -3;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 20%,
+      rgba(0, 0, 0, 0.18) 62%,
+      rgba(0, 0, 0, 0.72) 100%
+    );
+}
+
+
+/* =========================================================
+   FILM GRAIN
+========================================================= */
+
+.photography-grain {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 50;
+
+  pointer-events: none;
+
+  opacity: 0.018;
+
+  background-image:
+    repeating-radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 255, 255, 0.9) 0,
+      rgba(255, 255, 255, 0.9) 0.35px,
+      transparent 0.7px,
+      transparent 4px
+    );
+
+  mix-blend-mode: overlay;
+}
+
+
+/* =========================================================
+   AMBIENT LIGHT
+========================================================= */
+
+.photography-ambient {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -8;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  contain:
+    layout
+    paint
+    style;
+}
+
+
+.photo-light {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  backface-visibility: hidden;
+}
+
+
+.photo-light-blue {
+  width: 500px;
+  height: 500px;
+
+  left: -280px;
+  top: 12%;
+
+  opacity: 0.22;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(126, 248, 56, 0.55),
+      transparent 68%
+    );
+
+  animation:
+    none;
+}
+
+
+.photo-light-amber {
+  width: 460px;
+  height: 460px;
+
+  right: -260px;
+  top: 47%;
+
+  opacity: 0.18;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(245, 158, 11, 0.52),
+      transparent 68%
+    );
+
+  animation:
+    none;
+}
+
+
+.photo-light-center {
+  width: 380px;
+  height: 380px;
+
+  left: 42%;
+  bottom: -260px;
+
+  opacity: 0.1;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(166, 255, 115, 0.45),
+      transparent 70%
+    );
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.photography-header {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  align-items: end;
+
+  gap: 60px;
+
+  margin-bottom: 48px;
+}
+
+
+.photography-header-left {
+  max-width: 720px;
+}
+
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.photography-eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin-bottom: 18px;
+
+  color: var(--photo-blue);
+
+  font-size: 12px;
+  font-weight: 750;
+
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+}
+
+
+.photography-eyebrow svg {
+  font-size: 16px;
+
+  filter:
+    drop-shadow(
+      0 0 8px
+      rgba(166, 255, 115, 0.45)
+    );
+}
+
+
+.photography-eyebrow-line {
+  width: 48px;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(166, 255, 115, 0.75),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.photography-header h2 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size:
+    clamp(45px, 5.3vw, 76px);
+
+  font-weight: 760;
+
+  line-height: 0.98;
+
+  letter-spacing: -0.06em;
+}
+
+
+.photography-header h2 span {
+  color: transparent;
+
+  background:
+    linear-gradient(
+      100deg,
+      #f3f5f7,
+      #a6ff73 46%,
+      #ffb35c
+    );
+
+  background-size: 170% 170%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  animation:
+    none;
+}
+
+
+.photography-header p {
+  max-width: 550px;
+
+  margin:
+    20px 0 0;
+
+  color:
+    rgba(211, 225, 203, 0.62);
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   HEADER STATS
+========================================================= */
+
+.photography-header-right {
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+
+  padding-bottom: 7px;
+}
+
+
+.photography-stat {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.photography-stat-value {
+  color: var(--photo-blue);
+
+  font-size: 31px;
+  font-weight: 300;
+
+  line-height: 1;
+
+  letter-spacing: -0.05em;
+}
+
+
+.photography-stat svg {
+  color: var(--photo-amber);
+
+  font-size: 25px;
+}
+
+
+.photography-stat-label {
+  color:
+    rgba(231, 240, 226, 0.45);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.17em;
+}
+
+
+.photography-stat-divider {
+  width: 1px;
+  height: 36px;
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(166, 255, 115, 0.3),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   FILM STAGE
+========================================================= */
+
+.photography-film-stage {
+  position: relative;
+
+  z-index: 10;
+
+  width: 100%;
+
+  padding:
+    12px 0 16px;
+
+  overflow: hidden;
+
+  contain:
+    layout
+    paint;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.photography-strip-label {
+  width: min(1180px, 91%);
+
+  margin:
+    0 auto 8px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  color:
+    rgba(148, 163, 184, 0.42);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+}
+
+
+.photography-strip-label-bottom {
+  margin:
+    9px auto 0;
+}
+
+
+/* =========================================================
+   FILM VIEWPORT
+========================================================= */
+
+.photography-film-viewport {
+  position: relative;
+
+  width: 100%;
+
+  padding:
+    23px 0;
+
+  overflow: hidden;
+
+  cursor: grab;
+
+  touch-action: pan-y;
+
+  user-select: none;
+
+  contain:
+    layout
+    paint;
+}
+
+
+.photography-film-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+
+/* EDGE FADES */
+
+.photography-film-viewport::before,
+.photography-film-viewport::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  z-index: 30;
+
+  width:
+    clamp(55px, 8vw, 150px);
+
+  pointer-events: none;
+}
+
+
+.photography-film-viewport::before {
+  left: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      #05070b,
+      rgba(5, 7, 11, 0.7),
+      transparent
+    );
+}
+
+
+.photography-film-viewport::after {
+  right: 0;
+
+  background:
+    linear-gradient(
+      -90deg,
+      #05070b,
+      rgba(5, 7, 11, 0.7),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   FILM HOLES
+========================================================= */
+
+.photography-film-holes {
+  position: absolute;
+
+  left: 0;
+
+  z-index: 20;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-around;
+
+  gap: 17px;
+
+  padding: 0 10px;
+
+  pointer-events: none;
+}
+
+
+.photography-film-holes-top {
+  top: 5px;
+}
+
+
+.photography-film-holes-bottom {
+  bottom: 5px;
+}
+
+
+.photography-film-holes span {
+  flex: 0 0 auto;
+
+  width: 15px;
+  height: 5px;
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.17);
+
+  border-radius: 1px;
+
+  background:
+    rgba(148, 163, 184, 0.025);
+}
+
+
+/* =========================================================
+   TRACK
+========================================================= */
+
+.photography-film-track {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  width: max-content;
+
+  transform:
+    translate3d(0, 0, 0);
+
+  backface-visibility:
+    hidden;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.photography-card {
+  position: relative;
+
+  flex: 0 0 auto;
+
+  width: 245px;
+  height: 180px;
+
+  padding: 4px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.14);
+
+  border-radius: 7px;
+
+  background:
+    rgba(14, 22, 10, 0.82);
+
+  box-shadow:
+    0 18px 40px
+    rgba(0, 0, 0, 0.38);
+
+  cursor: pointer;
+
+  isolation: isolate;
+
+  contain:
+    layout
+    paint
+    style;
+
+  transition:
+    transform 0.45s
+      cubic-bezier(
+        0.22,
+        1,
+        0.36,
+        1
+      ),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+/* DIFFERENT CINEMATIC RATIOS */
+
+.photography-card-2 {
+  width: 170px;
+}
+
+
+.photography-card-3 {
+  width: 275px;
+}
+
+
+.photography-card-4 {
+  width: 205px;
+}
+
+
+.photography-card-5 {
+  width: 255px;
+}
+
+
+.photography-card-6 {
+  width: 190px;
+}
+
+
+/* SECOND STRIP */
+
+.photography-strip-bottom
+.photography-card {
+  height: 170px;
+}
+
+
+.photography-card:hover {
+  z-index: 25;
+
+  transform:
+    translateY(-5px)
+    scale(1.025);
+
+  border-color:
+    rgba(166, 255, 115, 0.5);
+
+  box-shadow:
+    0 25px 60px
+    rgba(0, 0, 0, 0.55),
+    0 0 25px
+    rgba(126, 248, 56, 0.08);
+}
+
+
+/* =========================================================
+   FRAME
+========================================================= */
+
+.photography-card-frame {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border-radius: 4px;
+
+  background: #090c10;
+}
+
+
+.photography-card img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transform: scale(1.001);
+
+  backface-visibility: hidden;
+
+  transition:
+    transform 0.7s
+      cubic-bezier(
+        0.22,
+        1,
+        0.36,
+        1
+      ),
+    filter 0.5s ease;
+}
+
+
+.photography-card:hover img {
+  transform:
+    scale(1.055);
+}
+
+
+/* =========================================================
+   EXPOSURE
+========================================================= */
+
+.photography-exposure {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.08),
+      transparent 40%,
+      rgba(2, 4, 8, 0.78)
+    );
+}
+
+
+/* =========================================================
+   NUMBER / CATEGORY
+========================================================= */
+
+.photography-number,
+.photography-category {
+  position: absolute;
+
+  z-index: 7;
+
+  top: 11px;
+
+  color:
+    rgba(255, 255, 255, 0.72);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+
+.photography-number {
+  left: 12px;
+}
+
+
+.photography-category {
+  right: 12px;
+
+  color:
+    rgba(166, 255, 115, 0.82);
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   FOCUS CORNERS
+========================================================= */
+
+.photography-focus {
+  position: absolute;
+
+  inset: 25px;
+
+  z-index: 6;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transform: scale(1.08);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s
+      cubic-bezier(
+        0.22,
+        1,
+        0.36,
+        1
+      );
+}
+
+
+.photography-card:hover
+.photography-focus {
+  opacity: 1;
+
+  transform: scale(1);
+}
+
+
+.photography-focus span {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+}
+
+
+.focus-tl {
+  top: 0;
+  left: 0;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.75);
+
+  border-left:
+    1px solid
+    rgba(255, 255, 255, 0.75);
+}
+
+
+.focus-tr {
+  top: 0;
+  right: 0;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.75);
+
+  border-right:
+    1px solid
+    rgba(255, 255, 255, 0.75);
+}
+
+
+.focus-bl {
+  bottom: 0;
+  left: 0;
+
+  border-bottom:
+    1px solid
+    rgba(255, 255, 255, 0.75);
+
+  border-left:
+    1px solid
+    rgba(255, 255, 255, 0.75);
+}
+
+
+.focus-br {
+  bottom: 0;
+  right: 0;
+
+  border-bottom:
+    1px solid
+    rgba(255, 255, 255, 0.75);
+
+  border-right:
+    1px solid
+    rgba(255, 255, 255, 0.75);
+}
+
+
+/* =========================================================
+   CARD INFO
+========================================================= */
+
+.photography-card-info {
+  position: absolute;
+
+  z-index: 8;
+
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+
+  display: flex;
+
+  align-items: end;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+
+.photography-card-location {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color:
+    rgba(255, 255, 255, 0.45);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 0.13em;
+
+  text-transform: uppercase;
+}
+
+
+.photography-card-info h3 {
+  margin: 0;
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.2;
+}
+
+
+.photography-camera-meta {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 2px;
+
+  color:
+    rgba(255, 255, 255, 0.45);
+
+  font-size: 12px;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.photography-film-divider {
+  width: min(1120px, 86%);
+
+  margin: 2px auto;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+
+.photography-film-divider > span {
+  flex: 1;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(166, 255, 115, 0.2),
+      transparent
+    );
+}
+
+
+.photography-film-divider div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color:
+    rgba(148, 163, 184, 0.4);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+}
+
+
+.photography-film-divider i {
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background:
+    var(--photo-amber);
+
+  box-shadow:
+    0 0 8px
+    rgba(255, 179, 92, 0.7);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.photography-footer {
+  margin-top: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;
+}
+
+
+.photography-footer-line {
+  flex: 1;
+
+  max-width: 300px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(166, 255, 115, 0.3)
+    );
+}
+
+
+.photography-footer-line:last-child {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 179, 92, 0.3),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.photography-view-button {
+  min-width: 280px;
+  min-height: 53px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 0 24px;
+
+  border:
+    1px solid
+    rgba(166, 255, 115, 0.24);
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(166, 255, 115, 0.065),
+      rgba(255, 179, 92, 0.025)
+    );
+
+  color:
+    rgba(248, 250, 252, 0.9);
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  backdrop-filter:
+    blur(15px);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+
+.photography-view-button svg {
+  font-size: 21px;
+
+  color: var(--photo-blue);
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+.photography-view-button:hover {
+  transform:
+    translateY(-3px);
+
+  border-color:
+    rgba(166, 255, 115, 0.55);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(166, 255, 115, 0.11),
+      rgba(255, 179, 92, 0.05)
+    );
+}
+
+
+.photography-view-button:hover svg {
+  transform:
+    translateX(6px);
+}
+
+
+/* =========================================================
+   DARKROOM VIEWER
+========================================================= */
+
+.photography-viewer {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    100px 90px
+    35px;
+
+  background:
+    rgba(2, 4, 7, 0.96);
+
+  backdrop-filter:
+    blur(25px);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   VIEWER TOP
+========================================================= */
+
+.viewer-top {
+  position: absolute;
+
+  top: 30px;
+  left: 40px;
+  right: 100px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color:
+    rgba(148, 163, 184, 0.5);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+}
+
+
+/* =========================================================
+   CLOSE
+========================================================= */
+
+.viewer-close {
+  position: absolute;
+
+  top: 22px;
+  right: 28px;
+
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.18);
+
+  border-radius: 50%;
+
+  background:
+    rgba(21, 32, 15, 0.72);
+
+  color: white;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+.viewer-close svg {
+  font-size: 23px;
+}
+
+
+.viewer-close:hover {
+  transform:
+    rotate(90deg);
+
+  border-color:
+    rgba(166, 255, 115, 0.6);
+}
+
+
+/* =========================================================
+   VIEWER CONTENT
+========================================================= */
+
+.viewer-content {
+  width: min(1050px, 82vw);
+  max-height:
+    calc(100vh - 130px);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+
+.viewer-image-frame {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  max-width: 100%;
+
+  overflow: hidden;
+}
+
+
+.viewer-image-frame img {
+  display: block;
+
+  max-width: 100%;
+  max-height:
+    calc(100vh - 220px);
+
+  object-fit: contain;
+
+  border-radius: 4px;
+
+  box-shadow:
+    0 35px 100px
+    rgba(0, 0, 0, 0.7);
+}
+
+
+/* =========================================================
+   VIEWER FOCUS
+========================================================= */
+
+.viewer-focus {
+  position: absolute;
+
+  width: 26px;
+  height: 26px;
+
+  opacity: 0.6;
+}
+
+
+.viewer-focus-tl {
+  top: 14px;
+  left: 14px;
+
+  border-top:
+    1px solid white;
+
+  border-left:
+    1px solid white;
+}
+
+
+.viewer-focus-tr {
+  top: 14px;
+  right: 14px;
+
+  border-top:
+    1px solid white;
+
+  border-right:
+    1px solid white;
+}
+
+
+.viewer-focus-bl {
+  bottom: 14px;
+  left: 14px;
+
+  border-bottom:
+    1px solid white;
+
+  border-left:
+    1px solid white;
+}
+
+
+.viewer-focus-br {
+  bottom: 14px;
+  right: 14px;
+
+  border-bottom:
+    1px solid white;
+
+  border-right:
+    1px solid white;
+}
+
+
+/* =========================================================
+   VIEWER INFO
+========================================================= */
+
+.viewer-info {
+  width: 100%;
+
+  display: flex;
+
+  align-items: end;
+  justify-content: space-between;
+
+  gap: 25px;
+}
+
+
+.viewer-category {
+  color: var(--photo-blue);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+
+  text-transform: uppercase;
+}
+
+
+.viewer-info h3 {
+  margin:
+    4px 0 2px;
+
+  color: white;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+.viewer-info p {
+  margin: 0;
+
+  color:
+    rgba(148, 163, 184, 0.6);
+
+  font-size: 12px;
+}
+
+
+.viewer-camera {
+  display: flex;
+
+  gap: 15px;
+
+  color:
+    rgba(211, 225, 203, 0.55);
+
+  font-size: 12px;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.viewer-nav {
+  position: absolute;
+
+  top: 50%;
+
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+
+  place-items: center;
+
+  transform:
+    translateY(-50%);
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.17);
+
+  border-radius: 50%;
+
+  background:
+    rgba(14, 22, 10, 0.75);
+
+  color: white;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.viewer-nav svg {
+  font-size: 23px;
+}
+
+
+.viewer-prev {
+  left: 27px;
+}
+
+
+.viewer-next {
+  right: 27px;
+}
+
+
+.viewer-nav:hover {
+  transform:
+    translateY(-50%)
+    scale(1.08);
+
+  border-color:
+    rgba(166, 255, 115, 0.55);
+
+  background:
+    rgba(126, 248, 56, 0.1);
+}
+
+
+/* =========================================================
+   LIGHT THEME
+========================================================= */
+
+html[data-theme="light"]
+.photography-section,
+.light
+.photography-section {
+
+  color: #203317;
+
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(94, 233, 14, 0.12),
+      transparent 29%
+    ),
+    radial-gradient(
+      circle at 90% 65%,
+      rgba(245, 158, 11, 0.09),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      #f8fbfd,
+      #f4f8fb 48%,
+      #faf8f4
+    );
+}
+
+
+html[data-theme="light"]
+.photography-header h2,
+.light
+.photography-header h2 {
+  color: #1c2b14;
+}
+
+
+html[data-theme="light"]
+.photography-header h2 span,
+.light
+.photography-header h2 span {
+
+  background:
+    linear-gradient(
+      100deg,
+      #203317,
+      #49c702 55%,
+      #d97706
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+html[data-theme="light"]
+.photography-header p,
+.light
+.photography-header p {
+  color: #667382;
+}
+
+
+html[data-theme="light"]
+.photography-eyebrow,
+.light
+.photography-eyebrow {
+  color: #49c702;
+}
+
+
+html[data-theme="light"]
+.photography-film-viewport::before,
+.light
+.photography-film-viewport::before {
+
+  background:
+    linear-gradient(
+      90deg,
+      #f7fafc,
+      rgba(247, 250, 252, 0.72),
+      transparent
+    );
+}
+
+
+html[data-theme="light"]
+.photography-film-viewport::after,
+.light
+.photography-film-viewport::after {
+
+  background:
+    linear-gradient(
+      -90deg,
+      #f7fafc,
+      rgba(247, 250, 252, 0.72),
+      transparent
+    );
+}
+
+
+html[data-theme="light"]
+.photography-card,
+.light
+.photography-card {
+
+  border-color:
+    rgba(24, 42, 15, 0.1);
+
+  background:
+    rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 15px 40px
+    rgba(24, 42, 15, 0.11);
+}
+
+
+html[data-theme="light"]
+.photography-view-button,
+.light
+.photography-view-button {
+
+  border-color:
+    rgba(73, 199, 2, 0.22);
+
+  background:
+    rgba(255, 255, 255, 0.6);
+
+  color: #203317;
+}
+
+
+/* =========================================================
+   OFFSCREEN PERFORMANCE
+========================================================= */
+
+.photography-inactive
+.photo-light,
+
+.photography-inactive
+.photography-header h2 span {
+  animation-play-state:
+    paused !important;
+}
+
+
+.photography-active
+.photo-light,
+
+.photography-active
+.photography-header h2 span {
+  animation-play-state:
+    running;
+}
+
+
+.photography-inactive
+.photography-film-track {
+  will-change: auto;
+}
+
+
+.photography-active
+.photography-film-track {
+  will-change: transform;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .photography-section {
+    padding:
+      85px 0 70px;
+  }
+
+
+  .photography-header {
+    grid-template-columns: 1fr;
+
+    gap: 28px;
+  }
+
+
+  .photography-header-right {
+    justify-content:
+      flex-start;
+  }
+
+
+  .photography-card {
+    width: 210px;
+    height: 160px;
+  }
+
+
+  .photography-card-2 {
+    width: 155px;
+  }
+
+
+  .photography-card-3 {
+    width: 235px;
+  }
+
+
+  .photography-card-4 {
+    width: 180px;
+  }
+
+
+  .photography-card-5 {
+    width: 220px;
+  }
+
+
+  .photography-card-6 {
+    width: 170px;
+  }
+
+
+  .photography-strip-bottom
+  .photography-card {
+    height: 155px;
+  }
+
+
+  .photography-viewer {
+    padding:
+      90px 65px
+      30px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .photography-section {
+    min-height: auto;
+
+    padding:
+      72px 0 55px;
+  }
+
+
+  .photography-container {
+    width: 89%;
+  }
+
+
+  .photography-header {
+    margin-bottom: 30px;
+  }
+
+
+  .photography-eyebrow {
+    margin-bottom: 13px;
+
+    font-size: 12px;
+
+    letter-spacing: 0.18em;
+  }
+
+
+  .photography-eyebrow-line {
+    width: 25px;
+  }
+
+
+  .photography-header h2 {
+    font-size:
+      clamp(36px, 11vw, 48px);
+  }
+
+
+  .photography-header p {
+    max-width: 340px;
+
+    margin-top: 15px;
+
+    font-size: 12px;
+  }
+
+
+  .photography-header-right {
+    gap: 18px;
+  }
+
+
+  .photography-stat-value {
+    font-size: 25px;
+  }
+
+
+  .photography-stat-label {
+    font-size: 12px;
+  }
+
+
+  .photography-strip-label {
+    width: 89%;
+
+    font-size: 12px;
+
+    letter-spacing: 0.14em;
+  }
+
+
+  .photography-film-viewport {
+    padding:
+      19px 0;
+  }
+
+
+  .photography-film-track {
+    gap: 9px;
+  }
+
+
+  .photography-card {
+    width: 165px;
+    height: 125px;
+
+    padding: 3px;
+  }
+
+
+  .photography-card-2 {
+    width: 120px;
+  }
+
+
+  .photography-card-3 {
+    width: 185px;
+  }
+
+
+  .photography-card-4 {
+    width: 145px;
+  }
+
+
+  .photography-card-5 {
+    width: 175px;
+  }
+
+
+  .photography-card-6 {
+    width: 130px;
+  }
+
+
+  .photography-strip-bottom
+  .photography-card {
+    height: 120px;
+  }
+
+
+  .photography-camera-meta {
+    display: none;
+  }
+
+
+  .photography-card-location {
+    font-size: 12px;
+  }
+
+
+  .photography-card-info h3 {
+    font-size: 12px;
+  }
+
+
+  .photography-number,
+  .photography-category {
+    font-size: 12px;
+  }
+
+
+  .photography-focus {
+    inset: 17px;
+  }
+
+
+  .photography-film-holes span {
+    width: 11px;
+    height: 4px;
+  }
+
+
+  .photography-film-divider {
+    width: 88%;
+
+    gap: 9px;
+  }
+
+
+  .photography-film-divider div {
+    font-size: 12px;
+  }
+
+
+  .photography-footer {
+    margin-top: 30px;
+
+    gap: 10px;
+  }
+
+
+  .photography-footer-line {
+    max-width: 45px;
+  }
+
+
+  .photography-view-button {
+    min-width: 225px;
+    min-height: 49px;
+
+    padding: 0 16px;
+
+    font-size: 12px;
+  }
+
+
+  /* VIEWER */
+
+  .photography-viewer {
+    padding:
+      80px 14px
+      25px;
+  }
+
+
+  .viewer-top {
+    top: 24px;
+    left: 16px;
+    right: 75px;
+
+    font-size: 12px;
+  }
+
+
+  .viewer-close {
+    top: 15px;
+    right: 13px;
+
+    width: 40px;
+    height: 40px;
+  }
+
+
+  .viewer-content {
+    width: 94vw;
+  }
+
+
+  .viewer-image-frame img {
+    max-height:
+      calc(100dvh - 235px);
+  }
+
+
+  .viewer-nav {
+    width: 38px;
+    height: 38px;
+
+    top: auto;
+    bottom: 22px;
+
+    transform: none;
+  }
+
+
+  .viewer-prev {
+    left: 18px;
+  }
+
+
+  .viewer-next {
+    right: 18px;
+  }
+
+
+  .viewer-nav:hover {
+    transform:
+      scale(1.05);
+  }
+
+
+  .viewer-info {
+    padding:
+      0 4px;
+  }
+
+
+  .viewer-info h3 {
+    font-size: 15px;
+  }
+
+
+  .viewer-camera {
+    gap: 7px;
+
+    font-size: 12px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+  .photography-footer-line {
+    display: none;
+  }
+
+
+  .photography-view-button {
+    width:
+      min(100%, 270px);
+  }
+
+
+  .photography-header-right {
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .photo-light,
+  .photography-header h2 span {
+    animation:
+      none !important;
+  }
+
+
+  .photography-card,
+  .photography-card img,
+  .photography-view-button {
+    transition-duration:
+      0.01ms !important;
+  }
+
+}

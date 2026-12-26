@@ -1,0 +1,3928 @@
+/* =========================================================
+   CODING ACTIVITY
+   DEVELOPER COMMAND CENTER
+   BLACK + NEON GREEN
+========================================================= */
+
+.coding-section {
+  --ca-green: #9dff00;
+  --ca-green-bright: #b8ff43;
+  --ca-green-soft: rgba(157, 255, 0, 0.1);
+  --ca-green-border: rgba(157, 255, 0, 0.14);
+
+  --ca-bg: #020403;
+  --ca-bg-2: #050806;
+  --ca-card: rgba(7, 12, 8, 0.82);
+
+  --ca-white: #f4f7f3;
+  --ca-muted: #89928a;
+  --ca-dim: #586159;
+
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 105px 24px 115px;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      circle at 50% 20%,
+      rgba(157, 255, 0, 0.045),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 5% 65%,
+      rgba(157, 255, 0, 0.025),
+      transparent 24%
+    ),
+    linear-gradient(
+      180deg,
+      #020403 0%,
+      #050806 45%,
+      #020403 100%
+    );
+
+  color: var(--ca-white);
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.coding-container {
+  position: relative;
+
+  z-index: 5;
+
+  width: min(1180px, 100%);
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   BLUEPRINT GRID
+========================================================= */
+
+.coding-blueprint-grid {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -5;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(157, 255, 0, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(157, 255, 0, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 54px 54px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      black 15%,
+      black 80%,
+      transparent
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      black 15%,
+      black 80%,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   PERSPECTIVE GRID
+========================================================= */
+
+.coding-perspective-grid {
+  position: absolute;
+
+  z-index: -4;
+
+  left: -20%;
+  right: -20%;
+  bottom: -180px;
+
+  height: 550px;
+
+  pointer-events: none;
+
+  opacity: 0.16;
+
+  transform:
+    perspective(500px)
+    rotateX(63deg);
+
+  transform-origin: bottom;
+
+  background-image:
+    linear-gradient(
+      rgba(157, 255, 0, 0.13) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(157, 255, 0, 0.13) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+
+  mask-image:
+    linear-gradient(
+      to top,
+      black,
+      transparent 78%
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to top,
+      black,
+      transparent 78%
+    );
+}
+
+
+/* =========================================================
+   SCANNER
+========================================================= */
+
+.coding-scanner-line {
+  position: absolute;
+
+  z-index: -2;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(157, 255, 0, 0.06),
+      rgba(157, 255, 0, 0.38),
+      rgba(157, 255, 0, 0.06),
+      transparent
+    );
+
+  box-shadow:
+    0 0 35px
+    rgba(157, 255, 0, 0.08);
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   GIANT CODE WATERMARK
+========================================================= */
+
+.coding-background-code {
+  position: absolute;
+
+  z-index: -3;
+
+  top: 17%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+
+  user-select: none;
+
+  color:
+    rgba(157, 255, 0, 0.018);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size:
+    clamp(180px, 30vw, 450px);
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  letter-spacing: -0.15em;
+}
+
+
+/* =========================================================
+   CIRCUITS
+========================================================= */
+
+.coding-circuit {
+  position: absolute;
+
+  z-index: -2;
+
+  width: 190px;
+  height: 110px;
+
+  pointer-events: none;
+
+  opacity: 0.28;
+}
+
+
+.coding-circuit::before,
+.coding-circuit::after {
+  content: "";
+
+  position: absolute;
+
+  background:
+    rgba(157, 255, 0, 0.2);
+}
+
+
+.coding-circuit::before {
+  left: 0;
+  top: 50%;
+
+  width: 100%;
+  height: 1px;
+}
+
+
+.coding-circuit::after {
+  top: 0;
+  left: 45%;
+
+  width: 1px;
+  height: 50%;
+}
+
+
+.coding-circuit span {
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--ca-green);
+
+  box-shadow:
+    0 0 12px
+    rgba(157, 255, 0, 0.55);
+}
+
+
+.coding-circuit span:nth-child(1) {
+  left: 0;
+  top: calc(50% - 2px);
+}
+
+
+.coding-circuit span:nth-child(2) {
+  left: calc(45% - 2px);
+  top: 0;
+}
+
+
+.coding-circuit span:nth-child(3) {
+  right: 0;
+  top: calc(50% - 2px);
+}
+
+
+.coding-circuit-one {
+  top: 30%;
+  left: -40px;
+}
+
+
+.coding-circuit-two {
+  right: -50px;
+  bottom: 20%;
+
+  transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   COORDINATES
+========================================================= */
+
+.coding-coordinate {
+  position: absolute;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  color:
+    rgba(157, 255, 0, 0.11);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+}
+
+
+.coding-coordinate-one {
+  top: 12%;
+  left: 4%;
+}
+
+
+.coding-coordinate-two {
+  top: 43%;
+  right: 3%;
+
+  writing-mode: vertical-rl;
+}
+
+
+.coding-coordinate-three {
+  left: 5%;
+  bottom: 9%;
+}
+
+
+/* =========================================================
+   AMBIENT GLOW
+========================================================= */
+
+.coding-ambient {
+  position: absolute;
+
+  z-index: -5;
+
+  width: 520px;
+  height: 520px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  filter: blur(100px);
+
+  background:
+    rgba(157, 255, 0, 0.035);
+}
+
+
+.coding-ambient-one {
+  top: 12%;
+  left: -320px;
+}
+
+
+.coding-ambient-two {
+  right: -350px;
+  bottom: 7%;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.coding-heading {
+  position: relative;
+
+  width: 100%;
+
+  margin-bottom: 46px;
+}
+
+
+.coding-label-row {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 25px;
+
+  padding-bottom: 14px;
+
+  border-bottom:
+    1px solid
+    rgba(157, 255, 0, 0.08);
+}
+
+
+.coding-label-left {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--ca-green);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+}
+
+
+.coding-status-dot {
+  position: relative;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--ca-green);
+
+  box-shadow:
+    0 0 13px
+    rgba(157, 255, 0, 0.75);
+}
+
+
+.coding-status-dot::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -5px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.16);
+
+  border-radius: 50%;
+
+  animation:
+    none;
+}
+
+
+.coding-header-id {
+  color: #566158;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+
+.coding-heading-main {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(280px, 0.65fr);
+
+  gap: 60px;
+
+  align-items: end;
+}
+
+
+.coding-heading-kicker {
+  display: block;
+
+  margin-bottom: 11px;
+
+  color: #69736b;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+
+.coding-heading h2 {
+  max-width: 760px;
+
+  margin: 0;
+
+  color: var(--ca-white);
+
+  font-size:
+    clamp(42px, 5.6vw, 77px);
+
+  font-weight: 800;
+
+  line-height: 0.99;
+
+  letter-spacing: -0.055em;
+}
+
+
+.coding-heading h2 span {
+  color: var(--ca-green);
+
+  text-shadow:
+    0 0 30px
+    rgba(157, 255, 0, 0.12);
+}
+
+
+.coding-heading-main > p {
+  max-width: 390px;
+
+  margin: 0 0 6px;
+
+  color: var(--ca-muted);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   HEADER TERMINAL
+========================================================= */
+
+.coding-header-terminal {
+  width: fit-content;
+
+  margin-top: 27px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding:
+    9px 13px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.1);
+
+  border-radius: 8px;
+
+  background:
+    rgba(157, 255, 0, 0.02);
+
+  color: #727e74;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.coding-header-terminal > svg {
+  color: var(--ca-green);
+
+  font-size: 14px;
+}
+
+
+.terminal-prompt {
+  color: var(--ca-green) !important;
+}
+
+
+.coding-header-terminal strong {
+  color:
+    rgba(157, 255, 0, 0.65);
+
+  font-weight: 500;
+}
+
+
+.coding-header-terminal i {
+  width: 5px;
+  height: 11px;
+
+  background: var(--ca-green);
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   COMMAND GRID
+========================================================= */
+
+.coding-command-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.7fr)
+    minmax(280px, 0.7fr);
+
+  gap: 18px;
+}
+
+
+/* =========================================================
+   UNIVERSAL PANEL
+========================================================= */
+
+.coding-panel {
+  position: relative;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    var(--ca-green-border);
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.027),
+      rgba(157, 255, 0, 0.009)
+    ),
+    rgba(5, 10, 6, 0.78);
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.035),
+
+    0 25px 70px
+      rgba(0, 0, 0, 0.28);
+
+  backdrop-filter: blur(18px);
+
+  -webkit-backdrop-filter: blur(18px);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+
+.coding-panel:hover {
+  border-color:
+    rgba(157, 255, 0, 0.24);
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.04),
+
+    0 28px 80px
+      rgba(0, 0, 0, 0.34),
+
+    0 0 45px
+      rgba(157, 255, 0, 0.035);
+}
+
+
+/* =========================================================
+   HUD CORNERS
+========================================================= */
+
+.panel-corner {
+  position: absolute;
+
+  z-index: 8;
+
+  width: 14px;
+  height: 14px;
+
+  pointer-events: none;
+
+  opacity: 0.6;
+}
+
+
+.panel-corner-tl {
+  top: 9px;
+  left: 9px;
+
+  border-top:
+    1px solid var(--ca-green);
+
+  border-left:
+    1px solid var(--ca-green);
+}
+
+
+.panel-corner-tr {
+  top: 9px;
+  right: 9px;
+
+  border-top:
+    1px solid var(--ca-green);
+
+  border-right:
+    1px solid var(--ca-green);
+}
+
+
+.panel-corner-bl {
+  bottom: 9px;
+  left: 9px;
+
+  border-bottom:
+    1px solid var(--ca-green);
+
+  border-left:
+    1px solid var(--ca-green);
+}
+
+
+.panel-corner-br {
+  right: 9px;
+  bottom: 9px;
+
+  border-right:
+    1px solid var(--ca-green);
+
+  border-bottom:
+    1px solid var(--ca-green);
+}
+
+
+/* =========================================================
+   PANEL SCAN
+========================================================= */
+
+.coding-panel-scan {
+  position: absolute;
+
+  z-index: 0;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 80px;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(157, 255, 0, 0.018),
+      transparent
+    );
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   PANEL HEADER
+========================================================= */
+
+.coding-panel-header {
+  position: relative;
+
+  z-index: 3;
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding-bottom: 19px;
+
+  border-bottom:
+    1px solid
+    rgba(157, 255, 0, 0.075);
+}
+
+
+.coding-panel-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+}
+
+
+.coding-panel-icon {
+  width: 39px;
+  height: 39px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.14);
+
+  border-radius: 10px;
+
+  background:
+    rgba(157, 255, 0, 0.045);
+
+  color: var(--ca-green);
+
+  font-size: 18px;
+
+  box-shadow:
+    inset 0 0 15px
+    rgba(157, 255, 0, 0.025);
+}
+
+
+.coding-panel-title span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #657068;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.17em;
+}
+
+
+.coding-panel-title h3 {
+  margin: 0;
+
+  color: var(--ca-white);
+
+  font-size: 17px;
+  font-weight: 700;
+
+  letter-spacing: -0.025em;
+}
+
+
+.coding-panel-action {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.coding-icon-button {
+  width: 35px;
+  height: 35px;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.11);
+
+  border-radius: 9px;
+
+  color: #8c978e;
+
+  background:
+    rgba(255, 255, 255, 0.015);
+
+  font-size: 16px;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.coding-icon-button:hover {
+  color: var(--ca-green);
+
+  border-color:
+    rgba(157, 255, 0, 0.28);
+
+  background:
+    rgba(157, 255, 0, 0.055);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =========================================================
+   GITHUB CORE
+========================================================= */
+
+.coding-github-core {
+  min-width: 0;
+
+  padding: 25px;
+
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+
+/* =========================================================
+   GITHUB PROFILE
+========================================================= */
+
+.github-command-profile {
+  position: relative;
+
+  z-index: 3;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-top: 23px;
+}
+
+
+.github-command-avatar {
+  position: relative;
+
+  width: 52px;
+  height: 52px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+
+  place-items: center;
+
+  overflow: visible;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.18);
+
+  border-radius: 14px;
+
+  background:
+    rgba(157, 255, 0, 0.035);
+
+  color: var(--ca-green);
+
+  font-size: 25px;
+}
+
+
+.github-command-avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: inherit;
+}
+
+
+.github-command-avatar > span {
+  position: absolute;
+
+  right: -3px;
+  bottom: -3px;
+
+  width: 11px;
+  height: 11px;
+
+  border:
+    2px solid #050806;
+
+  border-radius: 50%;
+
+  background: var(--ca-green);
+
+  box-shadow:
+    0 0 12px
+    rgba(157, 255, 0, 0.65);
+}
+
+
+.github-command-user {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.github-command-user span {
+  color: #59635c;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.16em;
+}
+
+
+.github-command-user strong {
+  overflow: hidden;
+
+  color: #edf3eb;
+
+  font-size: 15px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+.github-command-live {
+  margin-left: auto;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color:
+    rgba(157, 255, 0, 0.75);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+}
+
+
+.github-command-live i {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--ca-green);
+
+  box-shadow:
+    0 0 10px
+    rgba(157, 255, 0, 0.75);
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   GITHUB STATS
+========================================================= */
+
+.github-command-stats {
+  position: relative;
+
+  z-index: 3;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  margin-top: 23px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.07);
+
+  border-radius: 13px;
+
+  overflow: hidden;
+
+  background:
+    rgba(157, 255, 0, 0.012);
+}
+
+
+.github-command-stat {
+  position: relative;
+
+  min-width: 0;
+
+  padding:
+    17px 16px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.github-command-stat:not(:last-child) {
+  border-right:
+    1px solid
+    rgba(157, 255, 0, 0.07);
+}
+
+
+.github-command-stat > span {
+  position: absolute;
+
+  top: 8px;
+  right: 10px;
+
+  color:
+    rgba(157, 255, 0, 0.13);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.github-command-stat strong {
+  color: #f2f6f0;
+
+  font-size: 25px;
+
+  line-height: 1;
+}
+
+
+.github-command-stat small {
+  color: #5f6961;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.11em;
+}
+
+
+/* =========================================================
+   CONTRIBUTION MATRIX
+========================================================= */
+
+.github-matrix {
+  position: relative;
+
+  z-index: 3;
+
+  margin-top: 25px;
+
+  padding-top: 20px;
+
+  border-top:
+    1px solid
+    rgba(157, 255, 0, 0.07);
+}
+
+
+.github-matrix-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 20px;
+
+  margin-bottom: 17px;
+}
+
+
+.github-matrix-header > div:first-child {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.github-matrix-header span {
+  color: var(--ca-green);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+
+.github-matrix-header strong {
+  color: #606b62;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.12em;
+}
+
+
+.github-matrix-total {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: #8e9a90;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+
+.github-matrix-total svg {
+  color: var(--ca-green);
+}
+
+
+/* =========================================================
+   CONTRIBUTION CALENDAR
+========================================================= */
+
+.github-calendar-scroll {
+  width: 100%;
+
+  overflow-x: auto;
+
+  padding-bottom: 7px;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    rgba(157, 255, 0, 0.16)
+    transparent;
+}
+
+
+.github-calendar-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+
+.github-calendar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.github-calendar-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+
+  background:
+    rgba(157, 255, 0, 0.16);
+}
+
+
+.github-calendar {
+  min-width: 630px;
+
+  padding:
+    15px 13px 12px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.065);
+
+  border-radius: 12px;
+
+  background:
+    rgba(0, 0, 0, 0.12);
+}
+
+
+.github-calendar-months {
+  display: grid;
+
+  grid-template-columns:
+    28px 1fr;
+
+  gap: 7px;
+
+  margin-bottom: 6px;
+}
+
+
+.github-calendar-label-space {
+  width: 28px;
+}
+
+
+.github-month-grid {
+  display: grid;
+
+  gap: 3px;
+}
+
+
+.github-month-label {
+  min-width: 0;
+
+  overflow: visible;
+
+  color: #566158;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+
+.github-calendar-body {
+  display: grid;
+
+  grid-template-columns:
+    28px 1fr;
+
+  gap: 7px;
+}
+
+
+.github-weekdays {
+  display: grid;
+
+  grid-template-rows:
+    repeat(7, 9px);
+
+  gap: 3px;
+
+  align-items: center;
+}
+
+
+.github-weekdays span {
+  color: #4d574f;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.github-weeks {
+  display: grid;
+
+  gap: 3px;
+}
+
+
+.github-week {
+  display: grid;
+
+  grid-template-rows:
+    repeat(7, 9px);
+
+  gap: 3px;
+}
+
+
+.github-day {
+  position: relative;
+
+  width: 9px;
+  height: 9px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.015);
+
+  border-radius: 2px;
+
+  cursor: default;
+
+  opacity: 0;
+
+  transform: scale(0.65);
+
+  animation:
+    codingContributionAppear
+    0.4s forwards;
+}
+
+
+.contribution-level-0 {
+  background: #0a100c;
+}
+
+
+.contribution-level-1 {
+  background: #17391c;
+
+  border-color:
+    rgba(157, 255, 0, 0.04);
+}
+
+
+.contribution-level-2 {
+  background: #296f25;
+
+  border-color:
+    rgba(157, 255, 0, 0.08);
+}
+
+
+.contribution-level-3 {
+  background: #63b929;
+
+  border-color:
+    rgba(157, 255, 0, 0.12);
+}
+
+
+.contribution-level-4 {
+  background: #9dff00;
+
+  border-color:
+    rgba(199, 255, 112, 0.35);
+
+  box-shadow:
+    0 0 5px
+    rgba(157, 255, 0, 0.12);
+}
+
+
+.github-day:hover {
+  z-index: 20;
+
+  transform: scale(1.35) !important;
+
+  border-color:
+    rgba(157, 255, 0, 0.7);
+}
+
+
+/* =========================================================
+   CALENDAR TOOLTIP
+========================================================= */
+
+.github-day-tooltip {
+  position: absolute;
+
+  z-index: 30;
+
+  left: 50%;
+  bottom: calc(100% + 10px);
+
+  width: max-content;
+
+  max-width: 190px;
+
+  padding:
+    8px 10px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.13);
+
+  border-radius: 7px;
+
+  background:
+    rgba(3, 7, 4, 0.98);
+
+  box-shadow:
+    0 12px 30px
+    rgba(0, 0, 0, 0.4);
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transform:
+    translateX(-50%)
+    translateY(4px);
+
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+
+.github-day-tooltip::after {
+  content: "";
+
+  position: absolute;
+
+  top: 100%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  border: 5px solid transparent;
+
+  border-top-color:
+    rgba(3, 7, 4, 0.98);
+}
+
+
+.github-day:hover
+.github-day-tooltip {
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+
+.github-day-tooltip strong {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #dfffc0;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+
+.github-day-tooltip span {
+  color: #778078;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   CALENDAR FOOTER
+========================================================= */
+
+.github-calendar-footer {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 12px;
+}
+
+
+.github-calendar-year {
+  color: #515b53;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.08em;
+}
+
+
+.github-contribution-legend {
+  display: flex;
+
+  align-items: center;
+
+  gap: 4px;
+}
+
+
+.github-contribution-legend span {
+  color: #515b53;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.github-contribution-legend i {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 2px;
+}
+
+
+/* =========================================================
+   GITHUB TERMINAL
+========================================================= */
+
+.github-core-terminal {
+  position: relative;
+
+  z-index: 3;
+
+  margin-top: 17px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding:
+    11px 13px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.07);
+
+  border-radius: 9px;
+
+  background:
+    rgba(0, 0, 0, 0.16);
+}
+
+
+.github-terminal-controls {
+  display: flex;
+
+  gap: 4px;
+}
+
+
+.github-terminal-controls i {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.13);
+}
+
+
+.github-terminal-controls i:last-child {
+  background: var(--ca-green);
+
+  box-shadow:
+    0 0 7px
+    rgba(157, 255, 0, 0.55);
+}
+
+
+.github-terminal-line {
+  min-width: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.github-terminal-line > span {
+  color: var(--ca-green);
+}
+
+
+.github-terminal-line p {
+  margin: 0;
+
+  color: #8a958c;
+}
+
+
+.github-terminal-line strong {
+  overflow: hidden;
+
+  color:
+    rgba(157, 255, 0, 0.55);
+
+  font-weight: 500;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SYSTEM MONITOR
+========================================================= */
+
+.coding-system-monitor {
+  grid-column: 2;
+  grid-row: 1;
+
+  padding: 24px;
+}
+
+
+.system-primary-status {
+  position: relative;
+
+  z-index: 3;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  margin-top: 24px;
+
+  padding-bottom: 22px;
+
+  border-bottom:
+    1px solid
+    rgba(157, 255, 0, 0.07);
+}
+
+
+/* =========================================================
+   SYSTEM ORBIT
+========================================================= */
+
+.system-orbit {
+  position: relative;
+
+  width: 83px;
+  height: 83px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+
+  place-items: center;
+}
+
+
+.system-orbit-ring {
+  position: absolute;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.13);
+
+  border-radius: 50%;
+}
+
+
+.system-orbit-ring-one {
+  inset: 0;
+
+  border-top-color:
+    rgba(157, 255, 0, 0.55);
+
+  animation:
+    none;
+}
+
+
+.system-orbit-ring-two {
+  inset: 10px;
+
+  border-right-color:
+    rgba(157, 255, 0, 0.45);
+
+  animation:
+    none;
+}
+
+
+.system-core {
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.24);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(157, 255, 0, 0.12),
+      rgba(157, 255, 0, 0.025)
+    );
+
+  color: var(--ca-green);
+
+  font-size: 20px;
+
+  box-shadow:
+    0 0 30px
+    rgba(157, 255, 0, 0.08);
+}
+
+
+.system-primary-status > div:last-child {
+  min-width: 0;
+}
+
+
+.system-primary-status span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #59635b;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.15em;
+}
+
+
+.system-primary-status strong {
+  display: block;
+
+  color: var(--ca-green);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 19px;
+
+  letter-spacing: 0.08em;
+}
+
+
+.system-primary-status p {
+  margin:
+    5px 0 0;
+
+  color: #768078;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   SYSTEM CONNECTIONS
+========================================================= */
+
+.system-connections {
+  position: relative;
+
+  z-index: 3;
+
+  margin-top: 18px;
+}
+
+
+.system-connection {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+
+  padding:
+    10px 0;
+
+  border-bottom:
+    1px solid
+    rgba(157, 255, 0, 0.055);
+}
+
+
+.system-connection > span {
+  color: #858f87;
+
+  font-size: 12px;
+}
+
+
+.system-connection > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color:
+    rgba(157, 255, 0, 0.75);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.09em;
+}
+
+
+.system-connection > div i {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--ca-green);
+
+  box-shadow:
+    0 0 8px
+    rgba(157, 255, 0, 0.6);
+}
+
+
+.system-connection-loading {
+  color: #b6a965 !important;
+}
+
+
+.system-connection-loading i {
+  background: #e7c84b !important;
+
+  box-shadow:
+    0 0 8px
+    rgba(231, 200, 75, 0.4) !important;
+}
+
+
+.system-connection-error {
+  color: #b77979 !important;
+}
+
+
+.system-connection-error i {
+  background: #d66b6b !important;
+
+  box-shadow:
+    0 0 8px
+    rgba(214, 107, 107, 0.4) !important;
+}
+
+
+/* =========================================================
+   SYSTEM INFO
+========================================================= */
+
+.system-information {
+  position: relative;
+
+  z-index: 3;
+
+  display: grid;
+
+  gap: 9px;
+
+  margin-top: 19px;
+}
+
+
+.system-info-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  padding:
+    11px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.055);
+
+  border-radius: 10px;
+
+  background:
+    rgba(157, 255, 0, 0.012);
+}
+
+
+.system-info-icon {
+  width: 29px;
+  height: 29px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.1);
+
+  border-radius: 7px;
+
+  color: var(--ca-green);
+
+  font-size: 13px;
+}
+
+
+.system-info-item > div:last-child {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.system-info-item span {
+  color: #525d54;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.12em;
+}
+
+
+.system-info-item strong {
+  overflow: hidden;
+
+  color: #aab4ac;
+
+  font-size: 12px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SYSTEM NODE
+========================================================= */
+
+.system-node {
+  position: relative;
+
+  z-index: 3;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 17px;
+
+  padding-top: 16px;
+
+  border-top:
+    1px solid
+    rgba(157, 255, 0, 0.07);
+}
+
+
+.system-node > div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.system-node span {
+  color: #505951;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.13em;
+}
+
+
+.system-node strong {
+  color: #8e9990;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.system-ready {
+  color: var(--ca-green) !important;
+}
+
+
+/* =========================================================
+   LEETCODE PANEL
+========================================================= */
+
+.coding-leetcode-panel {
+  grid-column: 2;
+  grid-row: 2;
+
+  padding: 24px;
+}
+
+
+.coding-panel-header-leetcode
+.coding-panel-icon {
+  color: #ffa116;
+
+  border-color:
+    rgba(255, 161, 22, 0.16);
+
+  background:
+    rgba(255, 161, 22, 0.045);
+}
+
+
+.leetcode-command-content {
+  position: relative;
+
+  z-index: 3;
+
+  display: grid;
+
+  grid-template-columns:
+    145px 1fr;
+
+  gap: 17px;
+
+  align-items: center;
+
+  margin-top: 24px;
+}
+
+
+/* =========================================================
+   LEETCODE RING
+========================================================= */
+
+.leetcode-command-ring {
+  position: relative;
+
+  width: 140px;
+  height: 140px;
+
+  display: grid;
+
+  place-items: center;
+}
+
+
+.leetcode-command-ring svg {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  transform: rotate(-90deg);
+}
+
+
+.leetcode-command-ring-bg,
+.leetcode-command-ring-progress {
+  fill: none;
+
+  stroke-width: 5;
+}
+
+
+.leetcode-command-ring-bg {
+  stroke:
+    rgba(255, 255, 255, 0.045);
+}
+
+
+.leetcode-command-ring-progress {
+  stroke: #ffa116;
+
+  stroke-linecap: round;
+
+  filter:
+    drop-shadow(
+      0 0 5px
+      rgba(255, 161, 22, 0.2)
+    );
+}
+
+
+.leetcode-ring-radar {
+  position: absolute;
+
+  inset: 13px;
+
+  border:
+    1px dashed
+    rgba(157, 255, 0, 0.1);
+
+  border-radius: 50%;
+
+  animation:
+    none;
+}
+
+
+.leetcode-command-center {
+  position: relative;
+
+  z-index: 3;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+
+.leetcode-command-center span,
+.leetcode-command-center small {
+  color: #606a62;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.12em;
+}
+
+
+.leetcode-command-center strong {
+  margin: 3px 0;
+
+  color: #f1f4ef;
+
+  font-size: 28px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   PROBLEM LEVELS
+========================================================= */
+
+.leetcode-command-levels {
+  min-width: 0;
+
+  display: grid;
+
+  gap: 7px;
+}
+
+
+.problem-level {
+  display: grid;
+
+  grid-template-columns:
+    25px 1fr;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+
+.problem-level-number {
+  color: #4f5951;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.problem-level-main {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 8px;
+
+  padding:
+    9px 10px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.055);
+
+  border-radius: 8px;
+
+  background:
+    rgba(157, 255, 0, 0.01);
+}
+
+
+.problem-level-main > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+}
+
+
+.problem-level-main strong {
+  color: #89938b;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.problem-level-main > span {
+  color: #dce3da;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+.problem-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+}
+
+
+.problem-dot-easy {
+  background: #4ab800;
+}
+
+
+.problem-dot-medium {
+  background: #ffc01e;
+}
+
+
+.problem-dot-hard {
+  background: #ef4743;
+}
+
+
+/* =========================================================
+   LEETCODE LINK
+========================================================= */
+
+.leetcode-command-link {
+  position: relative;
+
+  z-index: 3;
+
+  margin-top: 19px;
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  padding:
+    11px 13px;
+
+  border:
+    1px solid
+    rgba(255, 161, 22, 0.1);
+
+  border-radius: 9px;
+
+  background:
+    rgba(255, 161, 22, 0.018);
+
+  text-decoration: none;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.leetcode-command-link:hover {
+  border-color:
+    rgba(255, 161, 22, 0.27);
+
+  background:
+    rgba(255, 161, 22, 0.045);
+}
+
+
+.leetcode-command-link > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+
+.leetcode-command-link > div:first-child {
+  min-width: 0;
+
+  color: #9b958c;
+
+  font-size: 12px;
+}
+
+
+.leetcode-command-link > div:first-child svg {
+  flex: 0 0 auto;
+
+  color: #ffa116;
+
+  font-size: 14px;
+}
+
+
+.leetcode-command-link > div:first-child span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+.leetcode-command-link > div:last-child {
+  flex: 0 0 auto;
+
+  color: #b7a172;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.1em;
+}
+
+
+/* =========================================================
+   LANGUAGE PANEL
+========================================================= */
+
+.coding-language-panel {
+  grid-column: 1;
+  grid-row: 3;
+
+  padding: 25px;
+}
+
+
+.language-watermark-icon {
+  color:
+    rgba(157, 255, 0, 0.15);
+
+  font-size: 30px;
+}
+
+
+.language-matrix-list {
+  position: relative;
+
+  z-index: 3;
+
+  display: grid;
+
+  gap: 3px;
+
+  margin-top: 21px;
+}
+
+
+.language-matrix-row {
+  display: grid;
+
+  grid-template-columns:
+    35px 1fr;
+
+  gap: 10px;
+
+  align-items: center;
+
+  padding:
+    11px 0;
+
+  border-bottom:
+    1px solid
+    rgba(157, 255, 0, 0.055);
+}
+
+
+.language-index {
+  color:
+    rgba(157, 255, 0, 0.25);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.language-main {
+  min-width: 0;
+}
+
+
+.language-name-row {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 8px;
+}
+
+
+.language-name-row > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+.language-matrix-icon {
+  display: grid;
+
+  place-items: center;
+
+  color: var(--ca-green);
+
+  font-size: 13px;
+}
+
+
+.language-name-row strong {
+  color: #aab4ac;
+
+  font-size: 12px;
+}
+
+
+.language-name-row > span {
+  color: #68736a;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.language-matrix-track {
+  position: relative;
+
+  height: 4px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+}
+
+
+.language-matrix-track::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 12px,
+      rgba(0, 0, 0, 0.45) 12px,
+      rgba(0, 0, 0, 0.45) 14px
+    );
+
+  pointer-events: none;
+}
+
+
+.language-matrix-track > span {
+  display: block;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #5aa800,
+      var(--ca-green),
+      #c7ff78
+    );
+
+  box-shadow:
+    0 0 12px
+    rgba(157, 255, 0, 0.16);
+}
+
+
+.language-footer {
+  position: relative;
+
+  z-index: 3;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 15px;
+
+  color: #5e6860;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+.language-footer svg {
+  flex: 0 0 auto;
+
+  color:
+    rgba(157, 255, 0, 0.45);
+}
+
+
+/* =========================================================
+   ACTIVITY TRANSMISSION
+========================================================= */
+
+.coding-transmission {
+  grid-column:
+    1 / -1;
+
+  grid-row: 4;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(350px, 1.15fr);
+
+  gap: 35px;
+
+  align-items: center;
+
+  padding:
+    23px 25px;
+}
+
+
+.transmission-left {
+  min-width: 0;
+}
+
+
+.transmission-heading {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+
+.transmission-heading span {
+  color: var(--ca-green);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+
+.transmission-heading strong {
+  color: #edf2eb;
+
+  font-size: 17px;
+}
+
+
+.transmission-statuses {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 16px;
+}
+
+
+.transmission-status {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding:
+    6px 8px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.08);
+
+  border-radius: 6px;
+
+  background:
+    rgba(157, 255, 0, 0.018);
+
+  color: #7c887e;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.08em;
+}
+
+
+.transmission-status i {
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: var(--ca-green);
+
+  box-shadow:
+    0 0 7px
+    rgba(157, 255, 0, 0.55);
+}
+
+
+/* =========================================================
+   TRANSMISSION TERMINAL
+========================================================= */
+
+.transmission-terminal {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.09);
+
+  border-radius: 11px;
+
+  background:
+    rgba(0, 0, 0, 0.2);
+}
+
+
+.transmission-terminal-top {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  padding:
+    8px 11px;
+
+  border-bottom:
+    1px solid
+    rgba(157, 255, 0, 0.06);
+
+  color: #555f57;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.transmission-terminal-top > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color:
+    rgba(157, 255, 0, 0.65);
+}
+
+
+.transmission-terminal-top i {
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: var(--ca-green);
+
+  box-shadow:
+    0 0 7px
+    rgba(157, 255, 0, 0.6);
+}
+
+
+.transmission-command {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding:
+    12px 13px 4px;
+
+  color: #929d94;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.transmission-command svg {
+  color:
+    rgba(157, 255, 0, 0.7);
+}
+
+
+.transmission-output {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding:
+    5px 13px 13px;
+
+  color: #59645b;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+}
+
+
+.transmission-output strong {
+  color:
+    rgba(157, 255, 0, 0.68);
+
+  font-weight: 500;
+}
+
+
+.transmission-output i {
+  color: #3f4841;
+}
+
+
+.terminal-cursor {
+  width: 5px;
+  height: 10px;
+
+  background: var(--ca-green);
+
+  animation:
+    none;
+}
+
+
+/* =========================================================
+   LOADING / ERROR
+========================================================= */
+
+.coding-loading-message,
+.coding-error-message {
+  position: relative;
+
+  z-index: 3;
+
+  min-height: 100px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  color: #727d74;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  text-align: center;
+}
+
+
+.coding-error-message {
+  color: #a57878;
+}
+
+
+.coding-loader {
+  width: 13px;
+  height: 13px;
+
+  border:
+    1px solid
+    rgba(157, 255, 0, 0.14);
+
+  border-top-color:
+    var(--ca-green);
+
+  border-radius: 50%;
+
+  animation:
+    codingOrbit 0.8s linear infinite;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+
+@keyframes codingOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes codingContributionAppear {
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================================
+   OFF-SCREEN PERFORMANCE
+========================================================= */
+
+.coding-section-inactive
+.coding-scanner-line,
+
+.coding-section-inactive
+.coding-panel-scan,
+
+.coding-section-inactive
+.coding-status-dot::after,
+
+.coding-section-inactive
+.github-command-live i,
+
+.coding-section-inactive
+.system-orbit-ring,
+
+.coding-section-inactive
+.leetcode-ring-radar,
+
+.coding-section-inactive
+.terminal-cursor,
+
+.coding-section-inactive
+.coding-header-terminal i,
+
+.coding-section-inactive
+.coding-loader {
+  animation-play-state: paused !important;
+}
+
+
+/* =========================================================
+   LIGHT MODE
+   Supports common theme implementations
+========================================================= */
+
+html[data-theme="light"]
+.coding-section,
+
+body[data-theme="light"]
+.coding-section,
+
+.light
+.coding-section {
+  --ca-green: #4f9400;
+  --ca-green-bright: #62a900;
+
+  --ca-green-soft:
+    rgba(79, 148, 0, 0.07);
+
+  --ca-green-border:
+    rgba(79, 148, 0, 0.16);
+
+  --ca-white: #182015;
+  --ca-muted: #687165;
+  --ca-dim: #7a8378;
+
+  background:
+    radial-gradient(
+      circle at 50% 20%,
+      rgba(106, 173, 22, 0.08),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      #fbfdf9 0%,
+      #f3f7ef 50%,
+      #fbfdf9 100%
+    );
+}
+
+
+/* GRID */
+
+html[data-theme="light"]
+.coding-blueprint-grid,
+
+body[data-theme="light"]
+.coding-blueprint-grid,
+
+.light
+.coding-blueprint-grid {
+  background-image:
+    linear-gradient(
+      rgba(66, 112, 18, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(66, 112, 18, 0.055) 1px,
+      transparent 1px
+    );
+}
+
+
+/* PANELS */
+
+html[data-theme="light"]
+.coding-panel,
+
+body[data-theme="light"]
+.coding-panel,
+
+.light
+.coding-panel {
+  border-color:
+    rgba(72, 120, 20, 0.15);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(246, 250, 241, 0.88)
+    );
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.8),
+
+    0 22px 60px
+      rgba(50, 72, 34, 0.075);
+}
+
+
+html[data-theme="light"]
+.coding-panel:hover,
+
+body[data-theme="light"]
+.coding-panel:hover,
+
+.light
+.coding-panel:hover {
+  border-color:
+    rgba(79, 148, 0, 0.3);
+
+  box-shadow:
+    0 26px 65px
+    rgba(50, 72, 34, 0.1);
+}
+
+
+/* MAIN TEXT */
+
+html[data-theme="light"]
+.coding-heading h2,
+
+body[data-theme="light"]
+.coding-heading h2,
+
+.light
+.coding-heading h2,
+
+html[data-theme="light"]
+.coding-panel-title h3,
+
+body[data-theme="light"]
+.coding-panel-title h3,
+
+.light
+.coding-panel-title h3,
+
+html[data-theme="light"]
+.github-command-user strong,
+
+body[data-theme="light"]
+.github-command-user strong,
+
+.light
+.github-command-user strong,
+
+html[data-theme="light"]
+.github-command-stat strong,
+
+body[data-theme="light"]
+.github-command-stat strong,
+
+.light
+.github-command-stat strong,
+
+html[data-theme="light"]
+.leetcode-command-center strong,
+
+body[data-theme="light"]
+.leetcode-command-center strong,
+
+.light
+.leetcode-command-center strong,
+
+html[data-theme="light"]
+.transmission-heading strong,
+
+body[data-theme="light"]
+.transmission-heading strong,
+
+.light
+.transmission-heading strong {
+  color: #182015;
+}
+
+
+/* MUTED */
+
+html[data-theme="light"]
+.coding-heading-main > p,
+
+body[data-theme="light"]
+.coding-heading-main > p,
+
+.light
+.coding-heading-main > p {
+  color: #657064;
+}
+
+
+/* INNER BOXES */
+
+html[data-theme="light"]
+.github-command-stats,
+
+body[data-theme="light"]
+.github-command-stats,
+
+.light
+.github-command-stats,
+
+html[data-theme="light"]
+.system-info-item,
+
+body[data-theme="light"]
+.system-info-item,
+
+.light
+.system-info-item,
+
+html[data-theme="light"]
+.problem-level-main,
+
+body[data-theme="light"]
+.problem-level-main,
+
+.light
+.problem-level-main {
+  background:
+    rgba(76, 133, 18, 0.025);
+
+  border-color:
+    rgba(76, 133, 18, 0.1);
+}
+
+
+/* CALENDAR */
+
+html[data-theme="light"]
+.github-calendar,
+
+body[data-theme="light"]
+.github-calendar,
+
+.light
+.github-calendar {
+  background:
+    rgba(245, 249, 241, 0.82);
+
+  border-color:
+    rgba(76, 133, 18, 0.11);
+}
+
+
+html[data-theme="light"]
+.contribution-level-0,
+
+body[data-theme="light"]
+.contribution-level-0,
+
+.light
+.contribution-level-0 {
+  background: #e9eee6;
+}
+
+
+html[data-theme="light"]
+.contribution-level-1,
+
+body[data-theme="light"]
+.contribution-level-1,
+
+.light
+.contribution-level-1 {
+  background: #d1e8ba;
+}
+
+
+html[data-theme="light"]
+.contribution-level-2,
+
+body[data-theme="light"]
+.contribution-level-2,
+
+.light
+.contribution-level-2 {
+  background: #9bc66b;
+}
+
+
+html[data-theme="light"]
+.contribution-level-3,
+
+body[data-theme="light"]
+.contribution-level-3,
+
+.light
+.contribution-level-3 {
+  background: #6aa528;
+}
+
+
+html[data-theme="light"]
+.contribution-level-4,
+
+body[data-theme="light"]
+.contribution-level-4,
+
+.light
+.contribution-level-4 {
+  background: #4f9400;
+}
+
+
+/* TERMINALS */
+
+html[data-theme="light"]
+.github-core-terminal,
+
+body[data-theme="light"]
+.github-core-terminal,
+
+.light
+.github-core-terminal,
+
+html[data-theme="light"]
+.transmission-terminal,
+
+body[data-theme="light"]
+.transmission-terminal,
+
+.light
+.transmission-terminal {
+  background:
+    rgba(241, 246, 236, 0.78);
+
+  border-color:
+    rgba(79, 148, 0, 0.11);
+}
+
+
+/* AVATAR STATUS BORDER */
+
+html[data-theme="light"]
+.github-command-avatar > span,
+
+body[data-theme="light"]
+.github-command-avatar > span,
+
+.light
+.github-command-avatar > span {
+  border-color: #ffffff;
+}
+
+
+/* =========================================================
+   LARGE TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+  .coding-section {
+    padding:
+      95px 22px 105px;
+  }
+
+
+  .coding-command-grid {
+    grid-template-columns:
+      minmax(0, 1.35fr)
+      minmax(280px, 0.8fr);
+  }
+
+
+  .leetcode-command-content {
+    grid-template-columns: 1fr;
+
+    justify-items: center;
+  }
+
+
+  .leetcode-command-levels {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+  .coding-section {
+    min-height: auto;
+  }
+
+
+  .coding-heading-main {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+
+  .coding-heading-main > p {
+    max-width: 600px;
+  }
+
+
+  .coding-command-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .coding-github-core,
+  .coding-system-monitor,
+  .coding-leetcode-panel,
+  .coding-language-panel,
+  .coding-transmission {
+    grid-column: 1;
+
+    grid-row: auto;
+  }
+
+
+  .coding-system-monitor {
+    display: grid;
+
+    grid-template-columns:
+      1fr 1fr;
+
+    column-gap: 24px;
+  }
+
+
+  .coding-system-monitor
+  .coding-panel-header {
+    grid-column:
+      1 / -1;
+  }
+
+
+  .system-primary-status {
+    grid-column: 1;
+
+    align-self: start;
+  }
+
+
+  .system-connections {
+    grid-column: 2;
+
+    margin-top: 24px;
+  }
+
+
+  .system-information {
+    grid-column:
+      1 / -1;
+
+    grid-template-columns:
+      repeat(3, 1fr);
+  }
+
+
+  .system-node {
+    grid-column:
+      1 / -1;
+  }
+
+
+  .leetcode-command-content {
+    grid-template-columns:
+      160px 1fr;
+
+    justify-items: stretch;
+  }
+
+
+  .coding-transmission {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+
+  .coding-coordinate-two {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .coding-section {
+    padding:
+      80px 15px 90px;
+  }
+
+
+  .coding-label-row {
+    margin-bottom: 20px;
+  }
+
+
+  .coding-header-id {
+    display: none;
+  }
+
+
+  .coding-heading h2 {
+    font-size:
+      clamp(38px, 12vw, 55px);
+  }
+
+
+  .coding-heading-main > p {
+    font-size: 13px;
+  }
+
+
+  .coding-header-terminal {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+  }
+
+
+  .coding-header-terminal strong {
+    display: none;
+  }
+
+
+  .coding-command-grid {
+    gap: 14px;
+  }
+
+
+  .coding-github-core,
+  .coding-system-monitor,
+  .coding-leetcode-panel,
+  .coding-language-panel {
+    padding: 19px;
+  }
+
+
+  .coding-panel {
+    border-radius: 16px;
+  }
+
+
+  .coding-panel-header {
+    padding-bottom: 15px;
+  }
+
+
+  .coding-panel-icon {
+    width: 35px;
+    height: 35px;
+
+    font-size: 16px;
+  }
+
+
+  .coding-panel-title h3 {
+    font-size: 15px;
+  }
+
+
+  .github-command-profile {
+    align-items: flex-start;
+  }
+
+
+  .github-command-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+
+  .github-command-live {
+    position: absolute;
+
+    top: -4px;
+    right: 0;
+  }
+
+
+  .github-command-user {
+    padding-top: 4px;
+  }
+
+
+  .github-command-stats {
+    grid-template-columns: 1fr;
+  }
+
+
+  .github-command-stat {
+    padding:
+      14px 15px;
+  }
+
+
+  .github-command-stat:not(:last-child) {
+    border-right: 0;
+
+    border-bottom:
+      1px solid
+      rgba(157, 255, 0, 0.07);
+  }
+
+
+  .github-command-stat strong {
+    font-size: 21px;
+  }
+
+
+  .github-matrix-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 9px;
+  }
+
+
+  .github-calendar {
+    min-width: 620px;
+  }
+
+
+  .github-core-terminal {
+    gap: 9px;
+  }
+
+
+  .github-terminal-controls {
+    display: none;
+  }
+
+
+  .coding-system-monitor {
+    display: block;
+  }
+
+
+  .system-primary-status {
+    margin-top: 20px;
+  }
+
+
+  .system-connections {
+    margin-top: 18px;
+  }
+
+
+  .system-information {
+    display: grid;
+
+    grid-template-columns: 1fr;
+  }
+
+
+  .leetcode-command-content {
+    grid-template-columns: 1fr;
+
+    justify-items: center;
+  }
+
+
+  .leetcode-command-levels {
+    width: 100%;
+  }
+
+
+  .leetcode-command-link {
+    align-items: flex-start;
+  }
+
+
+  .leetcode-command-link
+  > div:last-child {
+    font-size: 12px;
+  }
+
+
+  .language-matrix-row {
+    grid-template-columns:
+      25px 1fr;
+
+    gap: 7px;
+  }
+
+
+  .coding-transmission {
+    padding:
+      20px 18px;
+  }
+
+
+  .transmission-statuses {
+    gap: 6px;
+  }
+
+
+  .transmission-output {
+    line-height: 1.7;
+  }
+
+
+  .coding-circuit,
+  .coding-coordinate {
+    display: none;
+  }
+
+
+  .coding-background-code {
+    top: 25%;
+
+    font-size: 220px;
+  }
+
+
+  .coding-perspective-grid {
+    opacity: 0.09;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 390px) {
+  .coding-section {
+    padding-inline: 12px;
+  }
+
+
+  .coding-github-core,
+  .coding-system-monitor,
+  .coding-leetcode-panel,
+  .coding-language-panel {
+    padding:
+      17px 15px;
+  }
+
+
+  .github-command-live {
+    display: none;
+  }
+
+
+  .system-primary-status {
+    gap: 13px;
+  }
+
+
+  .system-orbit {
+    width: 72px;
+    height: 72px;
+  }
+
+
+  .leetcode-command-link
+  > div:last-child {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .coding-section *,
+  .coding-section *::before,
+  .coding-section *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+  }
+
+
+  .coding-scanner-line,
+  .coding-panel-scan {
+    display: none;
+  }
+}

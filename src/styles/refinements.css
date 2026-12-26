@@ -1,0 +1,35 @@
+/* Compact public sections, retain original composition and color scheme. */
+:root[data-theme="light"] { --readable-accent:#367000; --readable-muted:#435747; }
+:root[data-theme="dark"] { --readable-accent:#b8ef80; --readable-muted:#b9c3b5; }
+[data-home-section] { overflow-anchor:none; }
+[data-home-section] > section { scroll-margin-top:78px; }
+[data-home-section] > section:not(#contact) { padding-top:64px!important; padding-bottom:64px!important; }
+[data-home-section] :is(h2):not(.viewer-info h2) { font-size:clamp(30px,4vw,52px)!important; line-height:1.12!important; }
+[data-home-section] :is(.journey-heading,.projects-heading,.coding-heading,.photography-header,.skills-header) { margin-bottom:32px!important; }
+[data-home-section] :is(.journey-system-header,.journey-system-footer,.projects-system-status,.coding-header-terminal,.coding-coordinate,.coding-header-id,.journey-coordinate,.journey-terminal,.journey-dashboard-status,.journey-dashboard-bars,.photography-strip-label-bottom,.photography-film-divider,.coding-heading-kicker) { display:none!important; }
+.journey-dashboard { grid-template-columns:repeat(3,minmax(0,1fr))!important; margin:0 auto 26px!important; }
+.journey-dashboard-stat { display:flex!important; min-height:54px!important; }
+.journey-dashboard-stat span,.journey-dashboard-stat small,.journey-dashboard-stat strong { font-size:13px!important;letter-spacing:.035em!important; }
+[data-home-section] :is(.journey-status,.journey-card-type,.journey-card-category,.photography-stat-label,.coding-label-left,.photography-eyebrow,.journey-eyebrow,.projects-eyebrow,.skills-eyebrow) {font-size:13px!important;letter-spacing:.055em!important; }
+[data-theme="light"] [data-home-section] :is(.journey-status,.journey-card-type,.journey-card-category,.photography-stat-label,.coding-label-left,.photography-eyebrow,.journey-eyebrow,.projects-eyebrow,.skills-eyebrow,.journey-dashboard-stat,.projects-view-button,.photography-view-button) { color:var(--readable-accent)!important; }
+[data-theme="light"] :is(.gallery-page,.journey-page,.projects-page,[data-home-section]) :is(h1,h2,h3) > span { color:var(--readable-accent)!important; -webkit-text-fill-color:currentColor!important; }
+.film-pause {position:absolute;right:12px;top:10px;z-index:20;border:1px solid #72904c;border-radius:8px;background:#182217;color:#f2ffe8;padding:6px 12px;font:600 13px system-ui;cursor:pointer}
+.photography-film-viewport {position:relative}
+.photography-film-track {will-change:auto!important;}
+:focus-visible {outline:2px solid #69a52c!important;outline-offset:3px;}
+@media(max-width:768px){[data-home-section]>section:not(#contact){padding-top:44px!important;padding-bottom:44px!important;}[data-home-section] :is(.journey-heading,.projects-heading,.coding-heading,.photography-header,.skills-header){margin-bottom:24px!important;}}
+[data-theme="light"] :is(.journey-type,.journey-card-icon,.journey-status,.journey-heading .journey-heading-label,.journey-heading-badge,.journey-eyebrow,.journey-dashboard-stat span,.journey-dashboard-stat small,.projects-eyebrow,.projects-heading-label,.projects-card-category,.project-category,.projects-view-all,.photography-eyebrow,.photography-stat-label,.coding-heading-kicker,.coding-label-left,.coding-panel-eyebrow,.skills-header-label,.skills-eyebrow,.about-eyebrow) {color:#386700!important; -webkit-text-fill-color:currentColor!important;}
+[data-theme="light"] :is(.journey-type,.journey-status) {font-weight:700!important;}
+.journey-type,.journey-status{font-size:12px!important;letter-spacing:.04em!important;}
+[data-theme="light"] :is(.journey-heading,.projects-heading,.coding-heading,.photography-header,.skills-header) p{color:#44534a!important;}
+.certificate-image-preview{display:block;margin-bottom:12px;max-height:190px;overflow:hidden;border-radius:10px}
+.certificate-image-preview img{display:block;width:100%;height:190px;object-fit:contain}
+[data-theme="light"] :is(.journey-label,.projects-label,.skills-header__eyebrow,.contact-eyebrow,.gallery-eyebrow,.certifications-eyebrow,.certification-issuer,.journey-tags span) {color:#386700!important;-webkit-text-fill-color:currentColor!important;}
+.journey-label,.projects-label,.skills-header__eyebrow{font-size:13px!important;letter-spacing:.08em!important;}
+[data-home-section] > section {content-visibility:visible!important;contain-intrinsic-size:none!important;}
+/* Avoid inner scrolling containers stealing a hash navigation's scroll. */
+#root {overflow-x:clip;overflow-y:visible;}
+[data-home-section="contact"]>section{scroll-margin-top:0}
+[data-theme="light"] :is(.journey-status,.journey-type,.journey-label,.projects-label,.skills-header__eyebrow){text-shadow:none!important}
+[data-theme="light"] :is(.journey-year,.journey-year span:not(.journey-year-signal),.journey-card .journey-organization,.project-status,.project-coming-status) {color:#386700!important;-webkit-text-fill-color:currentColor!important}
+.journey-year{font-size:13px!important;font-weight:700!important}
