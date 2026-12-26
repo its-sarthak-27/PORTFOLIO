@@ -1,0 +1,177 @@
+[
+  {
+    "id": "react",
+    "title": "React",
+    "category": "Frontend",
+    "type": "Frontend Library",
+    "order": 1
+  },
+  {
+    "id": "nextjs",
+    "title": "Next.js",
+    "category": "Frontend",
+    "type": "React Framework",
+    "order": 2
+  },
+  {
+    "id": "tailwind",
+    "title": "Tailwind CSS",
+    "category": "Frontend",
+    "type": "CSS Framework",
+    "order": 3
+  },
+  {
+    "id": "javascript",
+    "title": "JavaScript",
+    "category": "Frontend",
+    "type": "Programming Language",
+    "order": 4
+  },
+  {
+    "id": "typescript",
+    "title": "TypeScript",
+    "category": "Frontend",
+    "type": "Typed JavaScript",
+    "order": 5
+  },
+  {
+    "id": "html",
+    "title": "HTML5",
+    "category": "Languages",
+    "type": "Markup Language",
+    "order": 6
+  },
+  {
+    "id": "css",
+    "title": "CSS3",
+    "category": "Languages",
+    "type": "Style Language",
+    "order": 7
+  },
+  {
+    "id": "cplusplus",
+    "title": "C++",
+    "category": "Languages",
+    "type": "Programming Language",
+    "order": 8
+  },
+  {
+    "id": "python",
+    "title": "Python",
+    "category": "Languages",
+    "type": "Programming Language",
+    "order": 9
+  },
+  {
+    "id": "java",
+    "title": "Java",
+    "category": "Languages",
+    "type": "Programming Language",
+    "order": 10
+  },
+  {
+    "id": "node",
+    "title": "Node.js",
+    "category": "Backend",
+    "type": "Backend Runtime",
+    "order": 11
+  },
+  {
+    "id": "express",
+    "title": "Express.js",
+    "category": "Backend",
+    "type": "Backend Framework",
+    "order": 12
+  },
+  {
+    "id": "rest-api",
+    "title": "REST API",
+    "category": "Backend",
+    "type": "API Architecture",
+    "order": 13
+  },
+  {
+    "id": "mongodb",
+    "title": "MongoDB",
+    "category": "Databases",
+    "type": "NoSQL Database",
+    "order": 14
+  },
+  {
+    "id": "mysql",
+    "title": "MySQL",
+    "category": "Databases",
+    "type": "Relational Database",
+    "order": 15
+  },
+  {
+    "id": "firebase",
+    "title": "Firebase",
+    "category": "Databases",
+    "type": "Backend Platform",
+    "order": 16
+  },
+  {
+    "id": "sqlite",
+    "title": "SQLite",
+    "category": "Databases",
+    "type": "Embedded Database",
+    "order": 17
+  },
+  {
+    "id": "git",
+    "title": "Git",
+    "category": "Tools",
+    "type": "Version Control",
+    "order": 18
+  },
+  {
+    "id": "github",
+    "title": "GitHub",
+    "category": "Tools",
+    "type": "Code Hosting",
+    "order": 19
+  },
+  {
+    "id": "vscode",
+    "title": "VS Code",
+    "category": "Tools",
+    "type": "Code Editor",
+    "order": 20
+  },
+  {
+    "id": "postman",
+    "title": "Postman",
+    "category": "Tools",
+    "type": "API Platform",
+    "order": 21
+  },
+  {
+    "id": "docker",
+    "title": "Docker",
+    "category": "Tools",
+    "type": "Containers",
+    "order": 22
+  },
+  {
+    "id": "figma",
+    "title": "Figma",
+    "category": "Tools",
+    "type": "Design Tool",
+    "order": 23
+  },
+  {
+    "id": "vercel",
+    "title": "Vercel",
+    "category": "Tools",
+    "type": "Deployment Platform",
+    "order": 24
+  },
+  {
+    "id": "netlify",
+    "title": "Netlify",
+    "category": "Tools",
+    "type": "Deployment Platform",
+    "order": 25
+  }
+]

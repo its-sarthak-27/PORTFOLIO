@@ -1,0 +1,162 @@
+[
+  {
+    "id": "capture-01",
+    "number": "01",
+    "title": "Captured Moment 01",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art1.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-02",
+    "number": "02",
+    "title": "Captured Moment 02",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art2.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-03",
+    "number": "03",
+    "title": "Captured Moment 03",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art3.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-04",
+    "number": "04",
+    "title": "Captured Moment 04",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art4.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-05",
+    "number": "05",
+    "title": "Captured Moment 05",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art5.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-06",
+    "number": "06",
+    "title": "Captured Moment 06",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art6.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-07",
+    "number": "07",
+    "title": "Captured Moment 07",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art7.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-08",
+    "number": "08",
+    "title": "Captured Moment 08",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art8.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-09",
+    "number": "09",
+    "title": "Captured Moment 09",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art9.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-10",
+    "number": "10",
+    "title": "Captured Moment 10",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art10.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-11",
+    "number": "11",
+    "title": "Captured Moment 11",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art11.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-12",
+    "number": "12",
+    "title": "Captured Moment 12",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art12.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-13",
+    "number": "13",
+    "title": "Captured Moment 13",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art13.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-14",
+    "number": "14",
+    "title": "Captured Moment 14",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art14.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-15",
+    "number": "15",
+    "title": "Captured Moment 15",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art15.jpeg",
+    "featured": true
+  },
+  {
+    "id": "capture-16",
+    "number": "16",
+    "title": "Captured Moment 16",
+    "type": "photo",
+    "category": "Photography",
+    "year": "2025",
+    "image": "art16.jpeg",
+    "featured": true
+  }
+]

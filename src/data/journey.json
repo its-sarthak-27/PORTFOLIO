@@ -1,0 +1,215 @@
+[
+  {
+    "id": "high-school",
+    "order": 1,
+    "type": "education",
+    "year": "2021",
+    "date": "",
+    "title": "High School",
+    "subtitle": "St. Stephen's School, Varanasi",
+    "description": "Completed High School with a strong academic foundation across Mathematics, Science, Social Studies and English.",
+    "organization": "St. Stephen's School",
+    "location": "Varanasi",
+    "icon": "school",
+    "featured": true,
+    "status": "completed",
+    "tags": [
+      "Mathematics",
+      "Science",
+      "Social Studies",
+      "English"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  },
+
+  {
+    "id": "intermediate",
+    "order": 2,
+    "type": "education",
+    "year": "2023",
+    "date": "",
+    "title": "Intermediate",
+    "subtitle": "Tulsi Vidya Niketan, Varanasi",
+    "description": "Completed Intermediate with Mathematics, Physics, Chemistry and English, strengthening my analytical and problem-solving foundation.",
+    "organization": "Tulsi Vidya Niketan",
+    "location": "Varanasi",
+    "icon": "graduation",
+    "featured": true,
+    "status": "completed",
+    "tags": [
+      "Mathematics",
+      "Physics",
+      "Chemistry",
+      "English"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  },
+
+  {
+    "id": "undergraduate",
+    "order": 3,
+    "type": "education",
+    "year": "2024",
+    "date": "2024 - Present",
+    "title": "B.Tech CSE - AIML",
+    "subtitle": "Noida Institute of Engineering & Technology",
+    "description": "Pursuing B.Tech in Computer Science and Engineering with specialization in Artificial Intelligence and Machine Learning, building a strong foundation in core computer science and AI technologies.",
+    "organization": "Noida Institute of Engineering & Technology",
+    "location": "Greater Noida",
+    "icon": "college",
+    "featured": true,
+    "status": "ongoing",
+    "tags": [
+      "AIML",
+      "DBMS",
+      "Deep Learning",
+      "DSA"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  },
+
+  {
+    "id": "katalyst-women-in-stem",
+    "order": 4,
+    "type": "scholarship",
+    "year": "2025",
+    "date": "Feb 2025 - Present",
+    "title": "Women in STEM Scholar & Leadership Development",
+    "subtitle": "KATALYST India",
+    "description": "Selected for leadership development, mentorship and industry exposure under the prestigious Women in STEM initiative.",
+    "organization": "KATALYST India",
+    "location": "",
+    "icon": "leadership",
+    "featured": true,
+    "status": "ongoing",
+    "tags": [
+      "Leadership Program",
+      "Mentorship",
+      "Women in STEM",
+      "Industry Exposure"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  },
+
+  {
+    "id": "codsoft-python-internship",
+    "order": 5,
+    "type": "internship",
+    "year": "2025",
+    "date": "July 2025",
+    "title": "Python Programming Intern",
+    "subtitle": "CodSoft",
+    "description": "Worked on Python projects while improving programming logic, OOP concepts and practical software development skills.",
+    "organization": "CodSoft",
+    "location": "",
+    "icon": "code",
+    "featured": true,
+    "status": "completed",
+    "tags": [
+      "Python",
+      "OOP",
+      "Programming Logic",
+      "Software Development"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  },
+
+  {
+    "id": "smart-india-hackathon-2025",
+    "order": 6,
+    "type": "hackathon",
+    "year": "2025",
+    "date": "September 2025",
+    "title": "Smart India Hackathon (SIH) 2025",
+    "subtitle": "AI Powered Health Chatbot",
+    "description": "Built an intelligent healthcare chatbot focused on improving medical assistance using Artificial Intelligence and Natural Language Processing.",
+    "organization": "Smart India Hackathon",
+    "location": "",
+    "icon": "hackathon",
+    "featured": true,
+    "status": "completed",
+    "tags": [
+      "Artificial Intelligence",
+      "NLP",
+      "Healthcare",
+      "Chatbot"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  },
+
+  {
+    "id": "codealpha-ml-internship",
+    "order": 7,
+    "type": "internship",
+    "year": "2026",
+    "date": "June 2026",
+    "title": "Machine Learning Intern",
+    "subtitle": "CodeAlpha",
+    "description": "Worked on real-world Machine Learning projects while strengthening model development, evaluation and deployment skills.",
+    "organization": "CodeAlpha",
+    "location": "",
+    "icon": "brain",
+    "featured": true,
+    "status": "completed",
+    "tags": [
+      "Machine Learning",
+      "Python",
+      "Model Development",
+      "Model Deployment"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  },
+
+  {
+    "id": "dreamy-drapes",
+    "order": 8,
+    "type": "milestone",
+    "year": "2026",
+    "date": "Ongoing",
+    "title": "Building Dreamy Drapes",
+    "subtitle": "Turning an idea into a real product",
+    "description": "Started building Dreamy Drapes, a fashion affiliate platform focused on outfit inspiration, product discovery, modern UI/UX and scalable full-stack architecture.",
+    "organization": "Dreamy Drapes",
+    "location": "",
+    "icon": "rocket",
+    "featured": true,
+    "status": "ongoing",
+    "tags": [
+      "MERN",
+      "Product Development",
+      "UI/UX"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  },
+
+  {
+    "id": "portfolio",
+    "order": 9,
+    "type": "achievement",
+    "year": "2026",
+    "date": "Ongoing",
+    "title": "Creating My Digital Space",
+    "subtitle": "Designing more than a portfolio",
+    "description": "Designed and developed an interactive portfolio to bring together my projects, skills, experiments and development journey in one experience.",
+    "organization": "",
+    "location": "",
+    "icon": "spark",
+    "featured": true,
+    "status": "ongoing",
+    "tags": [
+      "React",
+      "Framer Motion",
+      "Creative Development"
+    ],
+    "certificate": "",
+    "credentialUrl": ""
+  }
+]

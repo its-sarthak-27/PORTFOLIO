@@ -26,7 +26,7 @@ dist-ssr
 .vercel
 
 node_modules/
-data/
+/data/
 *.sqlite*
 .env*
 

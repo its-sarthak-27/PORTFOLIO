@@ -1,0 +1,299 @@
+[
+  {
+    "id": "dreamy-drapes",
+    "number": "01",
+    "title": "Dreamy Drapes",
+    "shortTitle": "Dreamy Drapes",
+    "category": "Full Stack",
+    "type": "Fashion Affiliate Platform",
+    "year": "2026",
+
+    "featured": true,
+    "status": "In Development",
+
+    "description": "A modern fashion affiliate platform built around outfit inspiration, product discovery and a premium shopping experience.",
+
+    "longDescription": "Dreamy Drapes is a Pinterest-inspired fashion affiliate platform where users can discover curated outfits, explore individual products and navigate to external stores through affiliate links. The project focuses on modern UI/UX, responsive layouts, scalable product architecture and a smooth discovery experience.",
+
+    "image": "dreamy-drapes.png",
+
+    "gallery": [
+      "dreamy-drapes.png"
+    ],
+
+    "technologies": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+
+    "highlights": [
+      "Pinterest-style outfit discovery",
+      "Responsive fashion-focused UI",
+      "Affiliate product architecture",
+      "Dynamic product and outfit system",
+      "Full-stack MERN architecture"
+    ],
+
+    "github": "https://github.com/its-sarthak-27/Dreamy-Drapes",
+    "live": "https://dreamy-drapes-klgx.vercel.app",
+
+    "order": 1
+  },
+
+  {
+    "id": "portfolio",
+    "number": "02",
+    "title": "Developer Portfolio",
+    "shortTitle": "Portfolio",
+    "category": "Frontend",
+    "type": "Personal Portfolio",
+    "year": "2026",
+
+    "featured": true,
+    "status": "In Development",
+
+    "description": "An immersive developer portfolio combining modern UI, motion, interactive components and responsive design.",
+
+    "longDescription": "A personal developer portfolio designed to showcase my projects, skills and development journey through an immersive interface. It combines glassmorphism, interactive animations, responsive layouts, 3D-inspired elements and reusable React components.",
+
+    "image": "portfolio.png",
+
+    "gallery": [
+      "portfolio.png"
+    ],
+
+    "technologies": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+
+    "highlights": [
+      "Animated hero experience",
+      "Interactive technology universe",
+      "Responsive project showcase",
+      "Reusable React architecture",
+      "Modern motion-driven UI"
+    ],
+
+    "github": "#",
+    "live": "#",
+
+    "order": 2
+  },
+
+  {
+    "id": "malaria-detection-system",
+    "number": "0",
+    "title": "Malaria Detection System",
+    "shortTitle": "Malaria Detection",
+    "category": "Machine Learning",
+    "type": "Medical Image Classification",
+    "year": "2026",
+
+    "featured": true,
+    "status": "Completed",
+
+    "description": "A CNN-based malaria detection system that classifies blood cell images as infected or uninfected.",
+
+    "longDescription": "A machine learning project designed to detect malaria from blood cell images using a Convolutional Neural Network. The system classifies cell images as infected or uninfected and includes a Streamlit interface for image upload and instant prediction display.",
+
+    "image": "malaria-detection.png",
+
+    "gallery": [
+      "malaria-detection.png"
+    ],
+
+    "technologies": [
+      "Python",
+      "TensorFlow",
+      "CNN",
+      "Streamlit"
+    ],
+
+    "highlights": [
+      "CNN-based blood cell image classification",
+      "Infected and uninfected cell prediction",
+      "Interactive Streamlit interface",
+      "Image upload and instant prediction",
+      "Machine learning based healthcare application"
+    ],
+
+    "github": "",
+    "live": "",
+
+    "order": 5
+  },
+
+  {
+    "id": "student-management-system",
+    "number": "04",
+    "title": "Student Management System",
+    "shortTitle": "Student Management",
+    "category": "Java",
+    "type": "Management System",
+    "year": "2025",
+
+    "featured": true,
+    "status": "Completed",
+
+    "description": "A role-based Java management system designed for Admin, Teacher, Student and Director modules.",
+
+    "longDescription": "A Java-based Student Management System developed using Object Oriented Programming concepts. The application provides dedicated modules for Admin, Teacher, Student and Director roles while supporting attendance, assignments, results, fees and notices.",
+
+    "image": "student-management.png",
+
+    "gallery": [
+      "student-management.png"
+    ],
+
+    "technologies": [
+      "Java",
+      "OOP"
+    ],
+
+    "highlights": [
+      "Role-based user modules",
+      "Admin, Teacher, Student and Director access",
+      "Attendance management",
+      "Assignments and result management",
+      "Fees and notice management"
+    ],
+
+    "github": "",
+    "live": "",
+
+    "order": 4
+  },
+
+  {
+    "id": "sehat-saathi",
+    "number": "03",
+    "title": "Sehat Saathi - AI Health Chatbot",
+    "shortTitle": "Sehat Saathi",
+    "category": "AI",
+    "type": "Healthcare Chatbot",
+    "year": "2025",
+
+    "featured": true,
+    "status": "Completed",
+
+    "description": "A healthcare support chatbot designed to provide doctor support, hospital information and emergency assistance.",
+
+    "longDescription": "Sehat Saathi is an AI-powered healthcare chatbot developed to provide accessible health-related support through an interactive web experience. It includes doctor support, hospital information, emergency assistance, reminders, yoga guidance, quizzes and interactive user pages using APIs and JavaScript.",
+
+    "image": "sehat-saathi.png",
+
+    "gallery": [
+      "sehat-saathi.png"
+    ],
+
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "API"
+    ],
+
+    "highlights": [
+      "Healthcare support chatbot",
+      "Doctor and hospital information",
+      "Emergency assistance features",
+      "Reminders and yoga guidance",
+      "Interactive quizzes and user pages"
+    ],
+
+    "github": "",
+    "live": "",
+
+    "order": 3
+  },
+
+  {
+    "id": "employee-management-gui",
+    "number": "06",
+    "title": "Employee Management GUI",
+    "shortTitle": "Employee Management",
+    "category": "Python",
+    "type": "Desktop Management Application",
+    "year": "2025",
+
+    "featured": false,
+    "status": "Completed",
+
+    "description": "A GUI-based employee management system built using Python, OOP concepts, NumPy and Pandas.",
+
+    "longDescription": "A Python-based GUI employee management application developed to manage employee records efficiently. The project applies Object Oriented Programming concepts and uses Pandas for employee record handling and salary calculations, along with NumPy for data operations.",
+
+    "image": "employee-management.png",
+
+    "gallery": [
+      "employee-management.png"
+    ],
+
+    "technologies": [
+      "Python",
+      "NumPy",
+      "Pandas",
+      "OOP"
+    ],
+
+    "highlights": [
+      "GUI-based employee management",
+      "Employee record handling",
+      "Salary calculation",
+      "Object Oriented Programming",
+      "Pandas-based data management"
+    ],
+
+    "github": "",
+    "live": "",
+
+    "order": 6
+  },
+
+  {
+    "id": "electricity-bill-generator",
+    "number": "07",
+    "title": "Electricity Bill Generator",
+    "shortTitle": "Bill Generator",
+    "category": "Java",
+    "type": "Utility Application",
+    "year": "2025",
+
+    "featured": false,
+    "status": "Completed",
+
+    "description": "A Java-based application designed to calculate and generate electricity bills using slab-based unit rates.",
+
+    "longDescription": "A Java utility application developed to calculate electricity charges and generate bills based on slab-based unit rates. The project applies core Java programming concepts to process electricity consumption and determine the corresponding bill amount.",
+
+    "image": "electricity-bill.png",
+
+    "gallery": [
+      "electricity-bill.png"
+    ],
+
+    "technologies": [
+      "Java"
+    ],
+
+    "highlights": [
+      "Electricity bill calculation",
+      "Slab-based unit rates",
+      "Consumption-based billing",
+      "Automated bill generation",
+      "Core Java implementation"
+    ],
+
+    "github": "",
+    "live": "",
+
+    "order": 7
+  }
+]

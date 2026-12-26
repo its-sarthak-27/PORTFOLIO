@@ -1,0 +1,243 @@
+[
+  {
+    "id": "next-gen-technologies",
+    "order": 1,
+    "title": "Next Gen Technologies",
+    "issuer": "Infosys Springboard",
+    "date": "October 27, 2024",
+    "year": "2024",
+    "description": "Completed the Next Gen Technologies course, gaining exposure to emerging technologies and modern digital concepts.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Emerging Technologies",
+      "Technology Fundamentals",
+      "Digital Skills"
+    ]
+  },
+  {
+    "id": "programming-fundamentals-python",
+    "order": 2,
+    "title": "Programming Fundamentals using Python",
+    "issuer": "Infosys Springboard",
+    "date": "October 27, 2024",
+    "year": "2024",
+    "description": "Completed foundational training in Python programming, strengthening programming fundamentals and problem-solving skills.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Python",
+      "Programming Fundamentals",
+      "Problem Solving"
+    ]
+  },
+  {
+    "id": "productivity-time-management",
+    "order": 3,
+    "title": "Productivity and Time Management",
+    "issuer": "Udemy",
+    "date": "February 28, 2025",
+    "year": "2025",
+    "description": "Completed training focused on productivity, effective time management and organizing work efficiently.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Time Management",
+      "Productivity",
+      "Organization"
+    ]
+  },
+  {
+    "id": "programming-in-c",
+    "order": 4,
+    "title": "Programming in C",
+    "issuer": "Infosys Springboard",
+    "date": "April 6, 2025",
+    "year": "2025",
+    "description": "Completed training in C programming fundamentals and strengthened core programming and problem-solving skills.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "C",
+      "Programming Fundamentals",
+      "Problem Solving"
+    ]
+  },
+  {
+    "id": "microsoft-office-2016",
+    "order": 5,
+    "title": "Microsoft Office 2016",
+    "issuer": "Infosys Springboard",
+    "date": "April 17, 2025",
+    "year": "2025",
+    "description": "Completed training in Microsoft Office 2016 and essential productivity tools for academic and professional work.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Microsoft Office",
+      "Productivity Tools",
+      "Digital Skills"
+    ]
+  },
+  {
+    "id": "oop-using-python",
+    "order": 6,
+    "title": "Object Oriented Programming using Python",
+    "issuer": "Infosys Springboard",
+    "date": "September 23, 2025",
+    "year": "2025",
+    "description": "Completed training in Object Oriented Programming using Python, strengthening understanding of object-oriented programming concepts.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Python",
+      "OOP",
+      "Object-Oriented Programming"
+    ]
+  },
+  {
+    "id": "dsa-using-python-part-1",
+    "order": 7,
+    "title": "Data Structures and Algorithms using Python - Part 1",
+    "issuer": "Infosys Springboard",
+    "date": "September 23, 2025",
+    "year": "2025",
+    "description": "Completed foundational training in Data Structures and Algorithms using Python, strengthening algorithmic thinking and problem-solving skills.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Data Structures",
+      "Algorithms",
+      "Python"
+    ]
+  },
+  {
+    "id": "probability-statistics-python",
+    "order": 8,
+    "title": "Probability and Statistics using Python",
+    "issuer": "Infosys Springboard",
+    "date": "September 23, 2025",
+    "year": "2025",
+    "description": "Completed training in probability and statistics using Python, building mathematical foundations for data analysis and machine learning.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Probability",
+      "Statistics",
+      "Python"
+    ]
+  },
+  {
+    "id": "english-master-course",
+    "order": 9,
+    "title": "The English Master Course",
+    "issuer": "Udemy",
+    "date": "September 26, 2025",
+    "year": "2025",
+    "description": "Completed comprehensive training in English grammar and spoken English to strengthen communication skills.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "English Grammar",
+      "English Speaking",
+      "Communication"
+    ]
+  },
+  {
+    "id": "quantitative-aptitude",
+    "order": 10,
+    "title": "Quantitative Aptitude for Placements",
+    "issuer": "Udemy",
+    "date": "November 21, 2025",
+    "year": "2025",
+    "description": "Completed quantitative aptitude training focused on placement preparation, numerical reasoning and problem-solving techniques.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Quantitative Aptitude",
+      "Numerical Reasoning",
+      "Problem Solving"
+    ]
+  },
+  {
+    "id": "sql-bootcamp",
+    "order": 11,
+    "title": "The Complete SQL Bootcamp",
+    "issuer": "Udemy",
+    "date": "February 2, 2026",
+    "year": "2026",
+    "description": "Completed practical SQL training covering database querying and essential relational database concepts.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "SQL",
+      "Database",
+      "Data Querying"
+    ]
+  },
+  {
+    "id": "data-structures-algorithms",
+    "order": 12,
+    "title": "Mastering Data Structures & Algorithms using C and C++",
+    "issuer": "Udemy",
+    "date": "March 19, 2026",
+    "year": "2026",
+    "description": "Completed comprehensive training in Data Structures and Algorithms using C and C++, strengthening algorithmic thinking and problem-solving skills.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Data Structures",
+      "Algorithms",
+      "C",
+      "C++"
+    ]
+  },
+  {
+    "id": "ml-systems-tensorflow",
+    "order": 13,
+    "title": "Building Machine Learning Systems with TensorFlow",
+    "issuer": "Infosys Springboard",
+    "date": "March 19, 2026",
+    "year": "2026",
+    "description": "Completed training focused on building Machine Learning systems with TensorFlow and applying ML concepts to practical development workflows.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Machine Learning",
+      "TensorFlow",
+      "Python"
+    ]
+  },
+  {
+    "id": "unix-linux-os-fundamentals",
+    "order": 14,
+    "title": "Comprehensive Training on Unix and Linux OS Fundamentals",
+    "issuer": "Infosys Springboard",
+    "date": "March 19, 2026",
+    "year": "2026",
+    "description": "Completed comprehensive training in Unix and Linux operating system fundamentals and command-line environments.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Linux",
+      "Unix",
+      "Operating Systems"
+    ]
+  },
+  {
+    "id": "logical-reasoning",
+    "order": 15,
+    "title": "Reasoning Aptitude for Placements 2026",
+    "issuer": "Udemy",
+    "date": "June 3, 2026",
+    "year": "2026",
+    "description": "Completed logical reasoning training focused on placement preparation and strengthening analytical problem-solving abilities.",
+    "certificateUrl": "https://drive.google.com/file/d/FILE_ID/view",
+    "credentialUrl": "",
+    "skills": [
+      "Logical Reasoning",
+      "Analytical Thinking",
+      "Problem Solving"
+    ]
+  }
+]
