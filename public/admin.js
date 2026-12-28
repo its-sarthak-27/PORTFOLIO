@@ -1,4 +1,4 @@
-import {schema,sectionKeys} from './schema.js';
+import {schema,sectionKeys,cleanLeetCodeUsername,leetCodeUsernameFromUrl,resolveLeetCodeUsername} from './schema.js';
 import {api,e,safe,date,moneySize,theme} from './common.js';
 const app=document.querySelector('#admin-app'),toggleTheme=theme('dark');
 const groups=[['Workspace',['overview','messages','media','performance']],['Website',['profile','header','navigation','sections','contact','socials','footer','settings']],['Content',['projects','skills','journey','certifications','achievements','photography','activity']],['Account',['security']]];
@@ -87,12 +87,28 @@ function fieldHtml(f,row){
 }
 function mountForm(root,k,row,modal){const def=schema[k];root.innerHTML=`<form class="content-form"><div class="field-grid">${def.fields.map(f=>fieldHtml(f,row)).join('')}${!def.single?`<label class="check field"><input name="archived" type="checkbox" ${row.archived?'checked':''}>Archive / hide from public site</label>`:''}</div><div class="form-footer"><p class="muted small" role="status" id="form-status"></p>${modal?'<button type="button" class="button secondary" data-cancel>Cancel</button>':''}<button class="button primary" type="submit">Save changes</button></div></form>`;
  const form=root.querySelector('form'),status=form.querySelector('#form-status'),save=form.querySelector('[type=submit]');
+ const activityForm=k==='activity';
+ if(activityForm){
+  const {title,value,href,githubUsername,leetcodeUsername}=form.elements;
+  const platform=()=>title.value.trim().toLowerCase();
+  const show=(input,visible)=>{input.closest('label').style.display=visible?'':'none'};
+  const syncLeetCode=name=>{if(!name)return;leetcodeUsername.value=name;value.value=name;href.value='https://leetcode.com/u/'+name+'/'};
+  const refreshFields=()=>{
+   const lc=platform()==='leetcode',gh=platform()==='github';
+   show(leetcodeUsername,lc);show(githubUsername,gh);show(value,!lc);
+   if(lc){const name=resolveLeetCodeUsername({leetcodeUsername:leetcodeUsername.value,href:href.value,githubUsername:githubUsername.value,value:value.value});if(name)syncLeetCode(name)}
+  };
+  title.addEventListener('change',refreshFields);
+  leetcodeUsername.addEventListener('input',()=>{if(platform()==='leetcode'){const name=cleanLeetCodeUsername(leetcodeUsername.value);if(name){value.value=name;href.value='https://leetcode.com/u/'+name+'/'}}});
+  href.addEventListener('change',()=>{if(platform()==='leetcode')syncLeetCode(leetCodeUsernameFromUrl(href.value))});
+  refreshFields();
+ }
  const setValue=(key,value)=>{form.elements[key].value=value;const p=form.querySelector('[data-preview="'+key+'"]');if(p)p.innerHTML=safe(value)?def.fields.find(f=>f.key===key).type==='image'?`<img src="${safe(value)}" alt="Preview">`:`<a href="${safe(value)}" target="_blank" rel="noopener">Open file ↗</a>`:''};
  form.querySelector('[data-cancel]')?.addEventListener('click',()=>{if(!busy)document.querySelector('#editor').close()});
  form.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>setValue(b.dataset.clear,''));
  form.querySelectorAll('[data-upload]').forEach(input=>input.onchange=async()=>{if(!input.files[0])return;save.disabled=true;busy=true;status.textContent='Optimizing and uploading…';try{const result=await upload(input.files[0]);setValue(input.dataset.upload,result.url);status.textContent='Uploaded. Save to apply.'}catch(err){status.textContent=err.message}finally{busy=false;save.disabled=false;input.value=''}});
  form.querySelectorAll('[data-library]').forEach(b=>b.onclick=async()=>{try{const files=await call('media');const field=def.fields.find(f=>f.key===b.dataset.library),list=files.filter(x=>field.type!=='image'||x.mime.startsWith('image/'));const picker=document.createElement('dialog');picker.className='media-picker';picker.innerHTML=`<div class="editor-title"><h2>Choose media</h2><button class="close-dialog">×</button></div><div class="picker-grid">${list.map(x=>`<button data-url="${e(x.url)}">${x.mime.startsWith('image/')?`<img src="${safe(x.url)}?size=small" alt="" loading="lazy">`:'PDF'}<span>${e(x.name)}</span></button>`).join('')||'<p>No matching files uploaded.</p>'}</div>`;document.body.append(picker);picker.querySelector('.close-dialog').onclick=()=>picker.close();picker.onclose=()=>picker.remove();picker.onclick=ev=>{const btn=ev.target.closest('[data-url]');if(btn){setValue(b.dataset.library,btn.dataset.url);picker.close()}};picker.showModal()}catch(err){flash(err.message,true)}});
- form.onsubmit=async ev=>{ev.preventDefault();if(busy)return;busy=true;save.disabled=true;status.textContent='Saving…';const body={};for(const f of def.fields){const x=form.elements[f.key];body[f.key]=f.type==='bool'?x.checked:f.type==='list'?x.value.split('\n').map(s=>s.trim()).filter(Boolean):f.type==='number'?Number(x.value):x.value.trim()}if(!def.single)body.archived=form.elements.archived.checked;try{await call('content/'+k+(row.id?'/'+row.id:''),row.id?'PUT':'POST',body);await load();if(modal)document.querySelector('#editor').close();renderContent(k);flash('Saved successfully.')}catch(err){status.textContent=err.message}finally{busy=false;save.disabled=false}};
+ form.onsubmit=async ev=>{ev.preventDefault();if(busy)return;busy=true;save.disabled=true;status.textContent='Saving…';const body={};for(const f of def.fields){const x=form.elements[f.key];body[f.key]=f.type==='bool'?x.checked:f.type==='list'?x.value.split('\n').map(s=>s.trim()).filter(Boolean):f.type==='number'?Number(x.value):x.value.trim()}if(!def.single)body.archived=form.elements.archived.checked;try{if(k==='activity'&&body.title.trim().toLowerCase()==='leetcode'){const name=cleanLeetCodeUsername(body.leetcodeUsername);if(!name)throw Error('Enter a valid LeetCode username.');body.leetcodeUsername=name;body.value=name;body.href='https://leetcode.com/u/'+name+'/';body.githubUsername='';}await call('content/'+k+(row.id?'/'+row.id:''),row.id?'PUT':'POST',body);await load();if(modal)document.querySelector('#editor').close();renderContent(k);flash('Saved successfully.')}catch(err){status.textContent=err.message}finally{busy=false;save.disabled=false}};
 }
 async function upload(file){
  if(file.size>20*1024*1024)throw Error('File exceeds 20 MB input limit.');

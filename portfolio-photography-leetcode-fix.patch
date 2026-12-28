@@ -1,0 +1,261 @@
+diff --git a/cloudflare/migrations/0003_correct_leetcode_seed.sql b/cloudflare/migrations/0003_correct_leetcode_seed.sql
+new file mode 100644
+index 0000000..29715f6
+--- /dev/null
++++ b/cloudflare/migrations/0003_correct_leetcode_seed.sql
+@@ -0,0 +1,9 @@
++-- Correct only the untouched original seed; preserve user-edited profiles.
++UPDATE content
++SET body=json_set(body,'$.value','Sarthak27_','$.leetcodeUsername','Sarthak27_','$.href','https://leetcode.com/u/Sarthak27_/')
++WHERE section='activity' AND id='activity-2'
++  AND json_extract(body,'$.title')='LeetCode'
++  AND json_extract(body,'$.value')='priyaayadav'
++  AND json_extract(body,'$.href')='https://leetcode.com/u/priyaayadav/'
++  AND coalesce(json_extract(body,'$.leetcodeUsername'),'')=''
++  AND coalesce(json_extract(body,'$.githubUsername'),'')='';
+diff --git a/public/admin.js b/public/admin.js
+index 56afc29..377b195 100644
+--- a/public/admin.js
++++ b/public/admin.js
+@@ -1,4 +1,4 @@
+-import {schema,sectionKeys} from './schema.js';
++import {schema,sectionKeys,cleanLeetCodeUsername,leetCodeUsernameFromUrl,resolveLeetCodeUsername} from './schema.js';
+ import {api,e,safe,date,moneySize,theme} from './common.js';
+ const app=document.querySelector('#admin-app'),toggleTheme=theme('dark');
+ const groups=[['Workspace',['overview','messages','media','performance']],['Website',['profile','header','navigation','sections','contact','socials','footer','settings']],['Content',['projects','skills','journey','certifications','achievements','photography','activity']],['Account',['security']]];
+@@ -87,12 +87,28 @@ function fieldHtml(f,row){
+ }
+ function mountForm(root,k,row,modal){const def=schema[k];root.innerHTML=`<form class="content-form"><div class="field-grid">${def.fields.map(f=>fieldHtml(f,row)).join('')}${!def.single?`<label class="check field"><input name="archived" type="checkbox" ${row.archived?'checked':''}>Archive / hide from public site</label>`:''}</div><div class="form-footer"><p class="muted small" role="status" id="form-status"></p>${modal?'<button type="button" class="button secondary" data-cancel>Cancel</button>':''}<button class="button primary" type="submit">Save changes</button></div></form>`;
+  const form=root.querySelector('form'),status=form.querySelector('#form-status'),save=form.querySelector('[type=submit]');
++ const activityForm=k==='activity';
++ if(activityForm){
++  const {title,value,href,githubUsername,leetcodeUsername}=form.elements;
++  const platform=()=>title.value.trim().toLowerCase();
++  const show=(input,visible)=>{input.closest('label').style.display=visible?'':'none'};
++  const syncLeetCode=name=>{if(!name)return;leetcodeUsername.value=name;value.value=name;href.value='https://leetcode.com/u/'+name+'/'};
++  const refreshFields=()=>{
++   const lc=platform()==='leetcode',gh=platform()==='github';
++   show(leetcodeUsername,lc);show(githubUsername,gh);show(value,!lc);
++   if(lc){const name=resolveLeetCodeUsername({leetcodeUsername:leetcodeUsername.value,href:href.value,githubUsername:githubUsername.value,value:value.value});if(name)syncLeetCode(name)}
++  };
++  title.addEventListener('change',refreshFields);
++  leetcodeUsername.addEventListener('input',()=>{if(platform()==='leetcode'){const name=cleanLeetCodeUsername(leetcodeUsername.value);if(name){value.value=name;href.value='https://leetcode.com/u/'+name+'/'}}});
++  href.addEventListener('change',()=>{if(platform()==='leetcode')syncLeetCode(leetCodeUsernameFromUrl(href.value))});
++  refreshFields();
++ }
+  const setValue=(key,value)=>{form.elements[key].value=value;const p=form.querySelector('[data-preview="'+key+'"]');if(p)p.innerHTML=safe(value)?def.fields.find(f=>f.key===key).type==='image'?`<img src="${safe(value)}" alt="Preview">`:`<a href="${safe(value)}" target="_blank" rel="noopener">Open file ↗</a>`:''};
+  form.querySelector('[data-cancel]')?.addEventListener('click',()=>{if(!busy)document.querySelector('#editor').close()});
+  form.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>setValue(b.dataset.clear,''));
+  form.querySelectorAll('[data-upload]').forEach(input=>input.onchange=async()=>{if(!input.files[0])return;save.disabled=true;busy=true;status.textContent='Optimizing and uploading…';try{const result=await upload(input.files[0]);setValue(input.dataset.upload,result.url);status.textContent='Uploaded. Save to apply.'}catch(err){status.textContent=err.message}finally{busy=false;save.disabled=false;input.value=''}});
+  form.querySelectorAll('[data-library]').forEach(b=>b.onclick=async()=>{try{const files=await call('media');const field=def.fields.find(f=>f.key===b.dataset.library),list=files.filter(x=>field.type!=='image'||x.mime.startsWith('image/'));const picker=document.createElement('dialog');picker.className='media-picker';picker.innerHTML=`<div class="editor-title"><h2>Choose media</h2><button class="close-dialog">×</button></div><div class="picker-grid">${list.map(x=>`<button data-url="${e(x.url)}">${x.mime.startsWith('image/')?`<img src="${safe(x.url)}?size=small" alt="" loading="lazy">`:'PDF'}<span>${e(x.name)}</span></button>`).join('')||'<p>No matching files uploaded.</p>'}</div>`;document.body.append(picker);picker.querySelector('.close-dialog').onclick=()=>picker.close();picker.onclose=()=>picker.remove();picker.onclick=ev=>{const btn=ev.target.closest('[data-url]');if(btn){setValue(b.dataset.library,btn.dataset.url);picker.close()}};picker.showModal()}catch(err){flash(err.message,true)}});
+- form.onsubmit=async ev=>{ev.preventDefault();if(busy)return;busy=true;save.disabled=true;status.textContent='Saving…';const body={};for(const f of def.fields){const x=form.elements[f.key];body[f.key]=f.type==='bool'?x.checked:f.type==='list'?x.value.split('\n').map(s=>s.trim()).filter(Boolean):f.type==='number'?Number(x.value):x.value.trim()}if(!def.single)body.archived=form.elements.archived.checked;try{await call('content/'+k+(row.id?'/'+row.id:''),row.id?'PUT':'POST',body);await load();if(modal)document.querySelector('#editor').close();renderContent(k);flash('Saved successfully.')}catch(err){status.textContent=err.message}finally{busy=false;save.disabled=false}};
++ form.onsubmit=async ev=>{ev.preventDefault();if(busy)return;busy=true;save.disabled=true;status.textContent='Saving…';const body={};for(const f of def.fields){const x=form.elements[f.key];body[f.key]=f.type==='bool'?x.checked:f.type==='list'?x.value.split('\n').map(s=>s.trim()).filter(Boolean):f.type==='number'?Number(x.value):x.value.trim()}if(!def.single)body.archived=form.elements.archived.checked;try{if(k==='activity'&&body.title.trim().toLowerCase()==='leetcode'){const name=cleanLeetCodeUsername(body.leetcodeUsername);if(!name)throw Error('Enter a valid LeetCode username.');body.leetcodeUsername=name;body.value=name;body.href='https://leetcode.com/u/'+name+'/';body.githubUsername='';}await call('content/'+k+(row.id?'/'+row.id:''),row.id?'PUT':'POST',body);await load();if(modal)document.querySelector('#editor').close();renderContent(k);flash('Saved successfully.')}catch(err){status.textContent=err.message}finally{busy=false;save.disabled=false}};
+ }
+ async function upload(file){
+  if(file.size>20*1024*1024)throw Error('File exceeds 20 MB input limit.');
+diff --git a/public/schema.js b/public/schema.js
+index 7edffb2..7f4bb77 100644
+--- a/public/schema.js
++++ b/public/schema.js
+@@ -14,9 +14,35 @@ export const schema={
+  photography:{label:'Photography',fields:[title,f('number','Photo number'),f('type','Media type'),category,year,description,image,f('alt','Image description'),featured,order]},
+  contact:{label:'Contact settings',single:true,fields:[f('headingAccent','Contact heading'),description,f('responseTime_value','Response time note'),f('formEnabled','Enable contact form','bool')]},
+  socials:{label:'Social links',fields:[title,f('href','URL','link'),order]},
+- activity:{label:'Coding activity',fields:[title,f('value','Metric or username'),description,f('href','Profile URL','link'),f('githubUsername','GitHub username (optional live stats)'),order]},
++ activity:{label:'Coding activity',fields:[title,f('value','Metric or username'),description,f('href','Profile URL','link'),f('githubUsername','GitHub username (optional live stats)'),f('leetcodeUsername','LeetCode username'),order]},
+  footer:{label:'Footer',single:true,fields:[f('brand','Footer brand'),f('initials','Footer initials'),f('subtitle','Footer subtitle'),f('text','Footer message'),f('copyright','Copyright name')]},
+  settings:{label:'SEO & appearance',single:true,fields:[title,description,{...f('seoImage','Social share / SEO image','image'),default:'/seo-share.png'},f('defaultTheme','Default theme','theme'),f('performanceMode','Visual performance mode','performance'),f('indexable','Allow search engine indexing','bool')]}
+ };
+ export const sectionKeys=['about','skills','projects','journey','activity','photography','contact'];
+ export const listKeys=Object.keys(schema).filter(k=>!schema[k].single);
++
++// Resolve the configured account, not the legacy display value. A profile link
++// also supports CMS records saved before the dedicated username field existed.
++export const cleanLeetCodeUsername = value => {
++  const name = typeof value === "string" ? value.trim().replace(/^@/, "") : "";
++  return /^[A-Za-z0-9_-]{1,100}$/.test(name) ? name : "";
++};
++
++export function leetCodeUsernameFromUrl(value) {
++  try {
++    const url = new URL(value);
++    if (url.protocol !== "https:" || !["leetcode.com", "www.leetcode.com"].includes(url.hostname)) return "";
++    const match = url.pathname.match(/^\/u\/([A-Za-z0-9_-]+)\/?$/i);
++    return cleanLeetCodeUsername(match?.[1]);
++  } catch {
++    return "";
++  }
++}
++
++export function resolveLeetCodeUsername(row, fallback = "") {
++  if (!row) return fallback;
++  return cleanLeetCodeUsername(row.leetcodeUsername) ||
++    leetCodeUsernameFromUrl(row.href) ||
++    cleanLeetCodeUsername(row.githubUsername) ||
++    cleanLeetCodeUsername(row.value) || fallback;
++}
+diff --git a/server/seed.json b/server/seed.json
+index 514f3ed..69840ca 100644
+--- a/server/seed.json
++++ b/server/seed.json
+@@ -1206,8 +1206,9 @@
+     {
+       "id": "activity-2",
+       "title": "LeetCode",
+-      "value": "priyaayadav",
+-      "href": "https://leetcode.com/u/priyaayadav/",
++      "value": "Sarthak27_",
++      "leetcodeUsername": "Sarthak27_",
++      "href": "https://leetcode.com/u/Sarthak27_/",
+       "order": 2
+     }
+   ],
+diff --git a/src/sections/CodingActivity/CodingActivity.jsx b/src/sections/CodingActivity/CodingActivity.jsx
+index bf9f6a2..50f8682 100644
+--- a/src/sections/CodingActivity/CodingActivity.jsx
++++ b/src/sections/CodingActivity/CodingActivity.jsx
+@@ -1,4 +1,5 @@
+ import {useContent} from "../../data/liveContent";
++import {resolveLeetCodeUsername} from "../../utils/portfolioContent";
+ import {
+   useEffect,
+   useMemo,
+@@ -42,7 +43,7 @@ import "./codingActivity.css";
+ ========================================================= */
+ 
+ const DEFAULT_GITHUB = "its-sarthak-27";
+-const DEFAULT_LEETCODE = "priyaayadav";
++const DEFAULT_LEETCODE = "Sarthak27_";
+ 
+ /* =========================================================
+    LANGUAGE ICONS
+@@ -169,7 +170,7 @@ function getMonthLabels(weeks = []) {
+ export default function CodingActivity() {
+  const profiles=useContent("activity",null);
+  const GITHUB_USERNAME=profiles?.find(x=>x.title==="GitHub")?.value || DEFAULT_GITHUB;
+- const LEETCODE_USERNAME=profiles?.find(x=>x.title==="LeetCode")?.value || DEFAULT_LEETCODE;
++ const LEETCODE_USERNAME=resolveLeetCodeUsername(profiles?.find(x=>x.title?.trim().toLowerCase()==="leetcode"), DEFAULT_LEETCODE);
+   const sectionRef = useRef(null);
+ 
+   /* =======================================================
+@@ -370,6 +371,7 @@ export default function CodingActivity() {
+       try {
+         setLeetcodeLoading(true);
+         setLeetcodeError(false);
++        setLeetcode(null);
+ 
+         const data =
+           await getLeetCodeData(
+@@ -1055,8 +1057,7 @@ export default function CodingActivity() {
+ 
+             <a
+               href={
+-                leetcode?.profile?.profileUrl ||
+-                `https://leetcode.com/u/${LEETCODE_USERNAME}/`
++                `https://leetcode.com/u/${encodeURIComponent(LEETCODE_USERNAME)}/`
+               }
+               target="_blank"
+               rel="noreferrer"
+@@ -1067,8 +1068,7 @@ export default function CodingActivity() {
+ 
+                 <span>
+                   @
+-                  {leetcode?.profile?.username ||
+-                    LEETCODE_USERNAME}
++                  {LEETCODE_USERNAME}
+                 </span>
+               </div>
+ 
+diff --git a/src/sections/Photography/Photography.jsx b/src/sections/Photography/Photography.jsx
+index 40fb05e..56116a3 100644
+--- a/src/sections/Photography/Photography.jsx
++++ b/src/sections/Photography/Photography.jsx
+@@ -1,5 +1,6 @@
+ import {photoImage,photoSet} from "../../utils/photoImages";
+-import {useContent, mediaUrl} from "../../data/liveContent";
++import {useContent} from "../../data/liveContent";
++import {selectHomePhotos} from "../../utils/portfolioContent";
+ import {
+   AnimatePresence,
+   m as motion,
+@@ -547,10 +548,7 @@ export default function Photography() {
+   ======================================================= */
+ 
+   const featured = useMemo(
+-    () =>
+-      photographyData.filter(
+-        (item) => item.featured
+-      ),
++    () => selectHomePhotos(photographyData, item => Boolean(photoImage(item.image, "small"))),
+     [photographyData]
+   );
+ 
+diff --git a/src/utils/portfolioContent.js b/src/utils/portfolioContent.js
+new file mode 100644
+index 0000000..92766a6
+--- /dev/null
++++ b/src/utils/portfolioContent.js
+@@ -0,0 +1,33 @@
++// Resolve the configured account, not the legacy display value. A profile link
++// also supports CMS records saved before the dedicated username field existed.
++export const cleanLeetCodeUsername = value => {
++  const name = typeof value === "string" ? value.trim().replace(/^@/, "") : "";
++  return /^[A-Za-z0-9_-]{1,100}$/.test(name) ? name : "";
++};
++
++export function leetCodeUsernameFromUrl(value) {
++  try {
++    const url = new URL(value);
++    if (url.protocol !== "https:" || !["leetcode.com", "www.leetcode.com"].includes(url.hostname)) return "";
++    const match = url.pathname.match(/^\/u\/([A-Za-z0-9_-]+)\/?$/i);
++    return cleanLeetCodeUsername(match?.[1]);
++  } catch {
++    return "";
++  }
++}
++
++export function resolveLeetCodeUsername(row, fallback = "") {
++  if (!row) return fallback;
++  return cleanLeetCodeUsername(row.leetcodeUsername) ||
++    leetCodeUsernameFromUrl(row.href) ||
++    cleanLeetCodeUsername(row.githubUsername) ||
++    cleanLeetCodeUsername(row.value) || fallback;
++}
++
++export function selectHomePhotos(rows, hasImage, fallbackLimit = 8) {
++  const available = (Array.isArray(rows) ? rows : []).filter(
++    item => item && !item.archived && hasImage(item)
++  );
++  const featured = available.filter(item => item.featured === true);
++  return featured.length ? featured : available.slice(0, fallbackLimit);
++}
+diff --git a/tests/portfolio-content.test.mjs b/tests/portfolio-content.test.mjs
+new file mode 100644
+index 0000000..811677f
+--- /dev/null
++++ b/tests/portfolio-content.test.mjs
+@@ -0,0 +1,24 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {selectHomePhotos,resolveLeetCodeUsername,leetCodeUsernameFromUrl} from '../src/utils/portfolioContent.js';
++import {resolveLeetCodeUsername as adminResolve,schema} from '../public/schema.js';
++
++test('homepage shows a bounded fallback when imported photos are not featured',()=>{
++ const photos=Array.from({length:54},(_,i)=>({id:i,image:'photo.webp',featured:false}));
++ assert.deepEqual(selectHomePhotos(photos,p=>!!p.image).map(x=>x.id),[0,1,2,3,4,5,6,7]);
++ photos[15].featured=true;photos[20].featured=true;
++ assert.deepEqual(selectHomePhotos(photos,p=>!!p.image).map(x=>x.id),[15,20]);
++ assert.deepEqual(selectHomePhotos([{archived:true,image:'a'},{image:''}],p=>!!p.image),[]);
++});
++test('LeetCode uses own username from profile URL instead of stale metric',()=>{
++ const row={title:'LeetCode',value:'priyaayadav',githubUsername:'Sarthak27_',href:'https://leetcode.com/u/Sarthak27_/'};
++ for(const resolve of [resolveLeetCodeUsername,adminResolve]){
++  assert.equal(resolve(row),'Sarthak27_');
++  assert.equal(resolve({...row,leetcodeUsername:'new_name'}),'new_name');
++  assert.equal(resolve({githubUsername:'legacy_name'}),'legacy_name');
++  assert.equal(resolve(null,'Sarthak27_'),'Sarthak27_');
++ }
++ assert.equal(leetCodeUsernameFromUrl('https://example.com/u/fake/'),'');
++ assert.equal(leetCodeUsernameFromUrl('https://leetcode.com/u/Sarthak27_/'),'Sarthak27_');
++ assert.ok(schema.activity.fields.some(f=>f.key==='leetcodeUsername'&&f.label==='LeetCode username'));
++});

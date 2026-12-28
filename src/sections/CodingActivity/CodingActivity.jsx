@@ -1,4 +1,5 @@
 import {useContent} from "../../data/liveContent";
+import {resolveLeetCodeUsername} from "../../utils/portfolioContent";
 import {
   useEffect,
   useMemo,
@@ -42,7 +43,7 @@ import "./codingActivity.css";
 ========================================================= */
 
 const DEFAULT_GITHUB = "its-sarthak-27";
-const DEFAULT_LEETCODE = "priyaayadav";
+const DEFAULT_LEETCODE = "Sarthak27_";
 
 /* =========================================================
    LANGUAGE ICONS
@@ -169,7 +170,7 @@ function getMonthLabels(weeks = []) {
 export default function CodingActivity() {
  const profiles=useContent("activity",null);
  const GITHUB_USERNAME=profiles?.find(x=>x.title==="GitHub")?.value || DEFAULT_GITHUB;
- const LEETCODE_USERNAME=profiles?.find(x=>x.title==="LeetCode")?.value || DEFAULT_LEETCODE;
+ const LEETCODE_USERNAME=resolveLeetCodeUsername(profiles?.find(x=>x.title?.trim().toLowerCase()==="leetcode"), DEFAULT_LEETCODE);
   const sectionRef = useRef(null);
 
   /* =======================================================
@@ -370,6 +371,7 @@ export default function CodingActivity() {
       try {
         setLeetcodeLoading(true);
         setLeetcodeError(false);
+        setLeetcode(null);
 
         const data =
           await getLeetCodeData(
@@ -1055,8 +1057,7 @@ export default function CodingActivity() {
 
             <a
               href={
-                leetcode?.profile?.profileUrl ||
-                `https://leetcode.com/u/${LEETCODE_USERNAME}/`
+                `https://leetcode.com/u/${encodeURIComponent(LEETCODE_USERNAME)}/`
               }
               target="_blank"
               rel="noreferrer"
@@ -1067,8 +1068,7 @@ export default function CodingActivity() {
 
                 <span>
                   @
-                  {leetcode?.profile?.username ||
-                    LEETCODE_USERNAME}
+                  {LEETCODE_USERNAME}
                 </span>
               </div>
 

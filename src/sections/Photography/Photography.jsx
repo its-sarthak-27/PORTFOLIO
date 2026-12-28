@@ -1,5 +1,6 @@
 import {photoImage,photoSet} from "../../utils/photoImages";
-import {useContent, mediaUrl} from "../../data/liveContent";
+import {useContent} from "../../data/liveContent";
+import {selectHomePhotos} from "../../utils/portfolioContent";
 import {
   AnimatePresence,
   m as motion,
@@ -547,10 +548,7 @@ export default function Photography() {
   ======================================================= */
 
   const featured = useMemo(
-    () =>
-      photographyData.filter(
-        (item) => item.featured
-      ),
+    () => selectHomePhotos(photographyData, item => Boolean(photoImage(item.image, "small"))),
     [photographyData]
   );
 
