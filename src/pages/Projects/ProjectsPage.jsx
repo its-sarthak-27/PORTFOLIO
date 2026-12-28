@@ -1,4 +1,5 @@
 import {useContent, mediaUrl} from "../../data/liveContent";
+import {publicSocials} from "../../utils/cmsDisplay";
 import {
   memo,
   useDeferredValue,
@@ -1124,6 +1125,7 @@ const FeaturedProject = memo(
 
 function ProjectsPage() {
   const projectsData=useContent("projects",original_projectsData);
+  const githubLink=publicSocials(useContent("socials",null)).find(row=>row.kind==="github")?.href;
 
   const navigate =
     useNavigate();
@@ -2104,8 +2106,8 @@ function ProjectsPage() {
           </div>
 
 
-          <a
-            href="https://github.com/its-sarthak-27"
+          {githubLink&&<a
+            href={githubLink}
 
             target="_blank"
 
@@ -2118,7 +2120,7 @@ function ProjectsPage() {
 
             <HiArrowUpRight />
 
-          </a>
+          </a>}
 
         </motion.section>
 

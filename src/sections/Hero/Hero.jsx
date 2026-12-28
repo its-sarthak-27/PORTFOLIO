@@ -1,4 +1,5 @@
 import {useSettings,useContent} from "../../data/liveContent";
+import {publicSocials} from "../../utils/cmsDisplay";
 import { m as motion } from "framer-motion";
 
 import {
@@ -60,41 +61,10 @@ const contentItem = {
 /* =========================================================
    SOCIAL LINKS
    ---------------------------------------------------------
-   Replace URLs with your final accounts if required.
+   Published CMS connections
    ========================================================= */
 
-const SOCIAL_LINKS = [
-  {
-    label: "GitHub",
-    href: "https://github.com/",
-    icon: FaGithub,
-  },
-
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/",
-    icon: FaLinkedinIn,
-  },
-
-  {
-    label: "X",
-    href: "https://x.com/",
-    icon: FaXTwitter,
-  },
-
-  {
-    label: "Email",
-    href: "mailto:your-email@example.com",
-    icon: HiOutlineEnvelope,
-  },
-
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/",
-    icon: FaInstagram,
-  },
-];
-
+const socialIcons={github:FaGithub,linkedin:FaLinkedinIn,instagram:FaInstagram,x:FaXTwitter,email:HiOutlineEnvelope,link:HiOutlineLink};
 
 /* =========================================================
    HERO
@@ -102,9 +72,8 @@ const SOCIAL_LINKS = [
 
 export default function Hero() {
  const profile=useSettings("profile",null), header=useSettings("header",null);
- const socialIcon=(label,href)=>{const v=String(label||"").toLowerCase().replace(/[^a-z]/g,""),u=String(href||"").toLowerCase();return /github/.test(u)||["git","github"].includes(v)?FaGithub:/linkedin/.test(u)||["in","linkedin"].includes(v)?FaLinkedinIn:/instagram/.test(u)||["insta","instagram"].includes(v)?FaInstagram:/twitter\.com|x\.com/.test(u)||["x","twitter"].includes(v)?FaXTwitter:u.startsWith("mailto:")||["mail","email"].includes(v)?HiOutlineEnvelope:HiOutlineLink};
  const socialRows=useContent("socials",null);
- const socials=socialRows?socialRows.filter(x=>typeof x.href==="string"&&x.href.trim()).map(x=>({label:x.title||"Social profile",href:x.href,icon:socialIcon(x.title,x.href)})):SOCIAL_LINKS;
+ const socials=publicSocials(socialRows).map(row=>({...row,icon:socialIcons[row.kind]}));
   return (
     <section
       id="home"
@@ -147,12 +116,10 @@ export default function Hero() {
               className="hero-availability"
               variants={contentItem}
             >
-              <span className="hero-availability__dot">
-                <span />
-              </span>
+              {profile?.available!==false&&<span className="hero-availability__dot"><span /></span>}
 
               <span className="hero-availability__text">
-                {profile?.availability ?? "Available for new opportunities"}
+                {profile?.available===false ? "Not currently available" : (profile?.availability ?? "Available for new opportunities")}
               </span>
             </motion.div>
 
@@ -246,12 +213,13 @@ export default function Hero() {
 
                 {socials.map(
                   ({
+                    key,
                     label,
                     href,
                     icon: Icon,
                   }) => (
                     <motion.a
-                      key={href}
+                      key={key}
                       href={href}
                       className="hero-social-button"
                       aria-label={label}

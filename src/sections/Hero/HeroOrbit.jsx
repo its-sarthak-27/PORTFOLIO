@@ -430,7 +430,7 @@ export default function HeroOrbit() {
           srcSet={!mediaUrl(profile?.image)?heroSmall+" 768w, "+heroMedium+" 1152w, "+myPhoto+" 1536w":undefined}
           sizes="(max-width: 768px) 100vw, 50vw"
           fetchPriority="high" decoding="async"
-          alt="Sarthak Kumar Srivastav"
+          alt={profile?.name || "Portfolio portrait"}
           className="hero-portrait__image"
           draggable="false"
         />

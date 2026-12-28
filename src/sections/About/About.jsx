@@ -432,7 +432,7 @@ const About = () => {
                     src={mediaUrl(profile?.aboutImage)||myPhoto}
                     srcSet={!mediaUrl(profile?.aboutImage)?aboutSmall+" 480w, "+myPhoto+" 896w":undefined}
                     sizes="(max-width: 800px) 90vw, 400px" loading="lazy" decoding="async"
-                    alt="Sarthak Kumar Srivastav"
+                    alt={profile?.name || "Portfolio portrait"}
                     className="about-portrait"
                     draggable="false"
                   />

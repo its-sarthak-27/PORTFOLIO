@@ -1,5 +1,6 @@
 import {useContent} from "../../data/liveContent";
 import {resolveLeetCodeUsername} from "../../utils/portfolioContent";
+import {resolveGitHubUsername} from "../../utils/cmsDisplay";
 import {
   useEffect,
   useMemo,
@@ -169,7 +170,7 @@ function getMonthLabels(weeks = []) {
 
 export default function CodingActivity() {
  const profiles=useContent("activity",null);
- const GITHUB_USERNAME=profiles?.find(x=>x.title==="GitHub")?.value || DEFAULT_GITHUB;
+ const GITHUB_USERNAME=resolveGitHubUsername(profiles?.find(x=>x.title?.trim().toLowerCase()==="github"),DEFAULT_GITHUB);
  const LEETCODE_USERNAME=resolveLeetCodeUsername(profiles?.find(x=>x.title?.trim().toLowerCase()==="leetcode"), DEFAULT_LEETCODE);
   const sectionRef = useRef(null);
 
@@ -282,6 +283,7 @@ export default function CodingActivity() {
       try {
         setGithubLoading(true);
         setGithubError(false);
+        setGithub(null);
 
         const data = await getGitHubData(
           GITHUB_USERNAME

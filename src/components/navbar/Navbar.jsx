@@ -46,7 +46,12 @@ const Navbar = () => {
     return config?.defaultTheme==="light"?"light":"dark";
   });
 
-  useEffect(()=>{if(config?.defaultTheme&&localStorage.getItem("portfolio-theme")==null)setTheme(config.defaultTheme==="light"?"light":"dark")},[config]);
+  useEffect(()=>{
+    if(localStorage.getItem("portfolio-theme")!==null)return;
+    const media=window.matchMedia("(prefers-color-scheme: light)");
+    const apply=()=>setTheme(config?.defaultTheme==="system"?(media.matches?"light":"dark"):(config?.defaultTheme==="light"?"light":"dark"));
+    apply();media.addEventListener("change",apply);return ()=>media.removeEventListener("change",apply);
+  },[config?.defaultTheme]);
   const [activeSection, setActiveSection] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -58,13 +63,12 @@ const Navbar = () => {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
 
-    localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((current) =>
-      current === "dark" ? "light" : "dark"
-    );
+    const next=theme==="dark"?"light":"dark";
+    localStorage.setItem("portfolio-theme",next);
+    setTheme(next);
   };
 
   /* =====================================================
@@ -226,7 +230,7 @@ const Navbar = () => {
               <FiArrowUpRight />
             </a>
 
-            <button
+            {header?.showTheme!==false&&<button
               type="button"
               className="navbar-theme-toggle"
               onClick={toggleTheme}
@@ -272,7 +276,7 @@ const Navbar = () => {
                   <FiMoon />
                 </span>
               </span>
-            </button>
+            </button>}
 
             <button
               type="button"

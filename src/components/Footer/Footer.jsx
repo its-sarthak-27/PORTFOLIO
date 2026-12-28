@@ -1,4 +1,6 @@
-import {useSettings} from "../../data/liveContent";
+import {useSettings,useContent} from "../../data/liveContent";
+import {homeSectionId,homeIds} from "../ScrollToTop";
+import {publicSocials,footerNavigation} from "../../utils/cmsDisplay";
 import { m as motion, useReducedMotion } from "framer-motion";
 
 import {
@@ -7,13 +9,16 @@ import {
   HiCodeBracket,
   HiEnvelope,
   HiMapPin,
+  HiOutlineLink,
   HiOutlineBriefcase,
 } from "react-icons/hi2";
 
 import {
   FaGithub,
   FaLinkedinIn,
-} from "react-icons/fa";
+  FaInstagram,
+  FaXTwitter,
+} from "react-icons/fa6";
 
 import {
   useLocation,
@@ -27,7 +32,7 @@ import "./footer.css";
    NAVIGATION
 ========================================================= */
 
-const footerLinks = [
+const defaultFooterLinks = [
   { number: "01", label: "Home", id: "home" },
   { number: "02", label: "About", id: "about" },
   { number: "03", label: "Skills", id: "skills" },
@@ -52,41 +57,21 @@ const footerLinks = [
 
 
 /* =========================================================
-   SOCIALS
-
-   LinkedIn + Email apna actual daal dena
+   SOCIALS — CMS records
 ========================================================= */
 
-const socialLinks = [
-  {
-    label: "GitHub",
-    username: "its-sarthak-27",
-    href: "https://github.com/its-sarthak-27",
-    icon: FaGithub,
-  },
-
-  {
-    label: "LinkedIn",
-    username: "Connect on LinkedIn",
-    href: "#",
-    icon: FaLinkedinIn,
-  },
-
-  {
-    label: "Email",
-    username: "your-email@gmail.com",
-    href: "mailto:your-email@gmail.com",
-    icon: HiEnvelope,
-  },
-];
-
+const socialIcons = {github:FaGithub,linkedin:FaLinkedinIn,instagram:FaInstagram,x:FaXTwitter,email:HiEnvelope,link:HiOutlineLink};
 
 /* =========================================================
    FOOTER
 ========================================================= */
 
 export default function Footer() {
- const footer=useSettings("footer",null);
+ const footer=useSettings("footer",null),profile=useSettings("profile",null);
+ const rows=useContent("socials",null),navRows=useContent("navigation",null),sectionRows=useContent("sections",null);
+ const socialLinks=publicSocials(rows);
+ const footerLinks=footerNavigation(navRows??defaultFooterLinks.map((row,i)=>({title:row.label,href:"#"+row.id,order:i})),sectionRows,homeSectionId,homeIds);
+ const available=profile?.available!==false;
   const location = useLocation();
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
@@ -246,9 +231,9 @@ export default function Footer() {
             </span>
 
             <span className="footer-available">
-              <i />
+              {available&&<i />}
 
-              AVAILABLE FOR OPPORTUNITIES
+              {available ? (profile?.availability || "AVAILABLE FOR OPPORTUNITIES") : "NOT CURRENTLY AVAILABLE"}
             </span>
 
           </div>
@@ -271,7 +256,7 @@ export default function Footer() {
           <div className="footer-intro">
 
             <span className="footer-section-number">
-              00 / DEVELOPER
+              00 / {profile?.role || "DEVELOPER"}
             </span>
 
             <h2>
@@ -339,18 +324,9 @@ export default function Footer() {
             >
               {footerLinks.map((link) => (
                 <a
-                  key={link.id}
-                  href={
-                    link.id === "home"
-                      ? "/"
-                      : `/#${link.id}`
-                  }
-                  onClick={(event) =>
-                    handleNavigation(
-                      event,
-                      link.id
-                    )
-                  }
+                  key={link.key}
+                  href={link.href}
+                  onClick={link.id ? (event)=>handleNavigation(event,link.id) : undefined}
                 >
                   <span>
                     {link.number}
@@ -388,38 +364,7 @@ export default function Footer() {
             <div className="footer-socials">
 
               {socialLinks.map((social) => {
-                const Icon = social.icon;
-
-                const disabled =
-                  social.href === "#";
-
-                if (disabled) {
-                  return (
-                    <div
-                      className="footer-social footer-social-disabled"
-                      key={social.label}
-                    >
-                      <span className="footer-social-icon">
-                        <Icon />
-                      </span>
-
-                      <span className="footer-social-text">
-                        <small>
-                          {social.label}
-                        </small>
-
-                        <strong>
-                          {social.username}
-                        </strong>
-                      </span>
-
-                      <span className="footer-soon">
-                        SOON
-                      </span>
-                    </div>
-                  );
-                }
-
+                const Icon = socialIcons[social.kind] || HiOutlineLink;
 
                 const external =
                   social.href.startsWith("http");
@@ -428,8 +373,9 @@ export default function Footer() {
                 return (
                   <a
                     className="footer-social"
-                    key={social.label}
+                    key={social.key}
                     href={social.href}
+                    title={social.username}
                     target={
                       external
                         ? "_blank"
@@ -495,8 +441,8 @@ export default function Footer() {
                     AVAILABILITY
                   </small>
 
-                  <strong className="footer-status-active">
-                    OPEN TO WORK
+                  <strong className={available ? "footer-status-active" : undefined}>
+                    {available ? "OPEN TO WORK" : "NOT AVAILABLE"}
                   </strong>
                 </div>
 
@@ -515,7 +461,7 @@ export default function Footer() {
                   </small>
 
                   <strong>
-                    INDIA
+                    {profile?.location || "INDIA"}
                   </strong>
                 </div>
 
